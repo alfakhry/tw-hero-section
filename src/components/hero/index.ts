@@ -530,7 +530,7 @@ export default class Hero extends LitElement {
             ? html`<salla-product-options product-id="${c.productId}" options="${JSON.stringify(p.options)}"></salla-product-options>`
             : nothing}
           <div class="wahaj-row">
-            ${c.showQty && !tiers.length
+            ${c.showQty && !tiers.length && !appOffers
               ? html`<select class="wahaj-qty" name="quantity" aria-label="${t("quantity")}">
                   ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => html`<option value="${n}">${n}</option>`)}
                 </select>`

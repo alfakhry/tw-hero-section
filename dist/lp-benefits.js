@@ -29,7 +29,7 @@ function x(t, e) {
 function A(t, e) {
   const r = Array.isArray(t) ? t[0] : t;
   if (r && typeof r == "object") {
-    const i = r.value ?? r.key;
+    const i = r.value ?? r.key ?? r.id;
     return i ? String(i) : e;
   }
   return r ? String(r) : e;
