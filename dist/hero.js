@@ -1,7 +1,7 @@
-import { html as n, LitElement as i2, render as r2, nothing as u, css as a2 } from "lit";
+import { html as s, LitElement as i2, render as r2, nothing as u, css as a2 } from "lit";
 function S() {
-  var e, i, a, l, o, s, d, c, h;
-  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((s = (o = (l = r.Salla) == null ? void 0 : l.lang) == null ? void 0 : o.getLocale) == null ? void 0 : s.call(o)) || ((h = (c = (d = r.salla) == null ? void 0 : d.config) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "user.language_code"));
+  var e, i, a, l, n, o, d, c, h;
+  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((o = (n = (l = r.Salla) == null ? void 0 : l.lang) == null ? void 0 : n.getLocale) == null ? void 0 : o.call(n)) || ((h = (c = (d = r.salla) == null ? void 0 : d.config) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "user.language_code"));
   return String(t || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
 function I() {
@@ -61,7 +61,7 @@ const P = {
     save: "Save"
   }
 };
-function b(r, t = {}) {
+function w(r, t = {}) {
   let i = (P[S()] || P.en)[r] ?? P.en[r] ?? r;
   return Object.entries(t).forEach(([a, l]) => i = i.replace(`{${a}}`, String(l))), i;
 }
@@ -122,9 +122,9 @@ function X(r, t) {
 }
 function Q(r) {
   let t = r.replace("#", "");
-  t.length === 3 && (t = t.split("").map((s) => s + s).join(""));
-  const e = Number.parseInt(t, 16), [i, a, l] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((s) => {
-    const d = s / 255;
+  t.length === 3 && (t = t.split("").map((o) => o + o).join(""));
+  const e = Number.parseInt(t, 16), [i, a, l] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((o) => {
+    const d = o / 255;
     return d <= 0.03928 ? d / 12.92 : ((d + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * i + 0.7152 * a + 0.0722 * l > 0.45 ? "#111827" : "#ffffff";
@@ -233,10 +233,10 @@ const l2 = {
 };
 function U(r, t) {
   const e = `lp-star-${t.replace("#", "")}`;
-  return n`<span class="stars" aria-hidden="true">
+  return s`<span class="stars" aria-hidden="true">
     ${[0, 1, 2, 3, 4].map((i) => {
     const a = Math.round(Math.max(0, Math.min(1, r - i)) * 100);
-    return n`<svg viewBox="0 0 20 20">
+    return s`<svg viewBox="0 0 20 20">
         <defs>
           <linearGradient id="${e}-${a}">
             <stop offset="${a}%" stop-color="${t}"></stop>
@@ -297,21 +297,21 @@ function J(r) {
   }
   t ? D(t) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const K = n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+const K = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, t2 = n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+</svg>`, t2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`, E = {
-  شحن: () => n`<svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  شحن: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
   توصيل: () => E.شحن(),
-  استرجاع: () => n`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  ضمان: () => n`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  امان: () => n`<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  دعم: () => n`<svg viewBox="0 0 24 24" fill="none"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  هدية: () => n`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.8-3.2-5.5-3.4-5.5-1 0 1.6 3 1 5.5 1zm0 0c1.8-3.2 5.5-3.4 5.5-1 0 1.6-3 1-5.5 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  وقت: () => n`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
-  تقييم: () => n`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
-}, u2 = () => n`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, p2 = [
+  استرجاع: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ضمان: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  امان: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  دعم: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  هدية: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.8-3.2-5.5-3.4-5.5-1 0 1.6 3 1 5.5 1zm0 0c1.8-3.2 5.5-3.4 5.5-1 0 1.6-3 1-5.5 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  وقت: () => s`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  تقييم: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
+}, u2 = () => s`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, p2 = [
   ["mada", "mada"],
   ["applepay", "Apple Pay"],
   ["stcpay", "STC Pay"],
@@ -371,7 +371,7 @@ function g2(r) {
 }
 const Z = class Z extends i2 {
   constructor() {
-    super(), this.loadedId = "", this.lightRoot = null, this.topTimer = 0, this.topPaused = !1, this.topStopped = !1, this.uid = `wahaj-${Math.random().toString(36).slice(2, 8)}`, this.sdkTries = 0, this.bundleWatch = 0, this.activeImage = 0, this.activeTab = 0, this.activeTier = -1, this.topIndex = 0, this.product = null;
+    super(), this.loadedId = "", this.lightRoot = null, this.topTimer = 0, this.topPaused = !1, this.topStopped = !1, this.uid = `wahaj-${Math.random().toString(36).slice(2, 8)}`, this.sdkTries = 0, this.bundleWatch = 0, this.bundleArmedAt = 0, this.activeImage = 0, this.activeTab = 0, this.activeTier = -1, this.topIndex = 0, this.product = null;
   }
   connectedCallback() {
     super.connectedCallback(), o2(), this.topTimer = window.setInterval(() => {
@@ -385,21 +385,21 @@ const Z = class Z extends i2 {
   }
   /* ----------------------------------------------------------------- data */
   get c() {
-    const t = this.config || {}, e = (o, s) => o == null ? s : C(o).trim(), i = (o, s, d) => z(o).map((c) => Object.fromEntries(d.map((h) => [h, h === "icon" ? v(c, s, h) : C(v(c, s, h))]))), a = V(t.product, "").trim(), l = z(t.tiers).map((o) => ({
-      title: C(v(o, "tiers", "title")).trim(),
-      subtitle: C(v(o, "tiers", "subtitle")).trim(),
-      qty: Math.max(1, Math.round(q(v(o, "tiers", "qty"), 1, 1, 99))),
-      price: C(v(o, "tiers", "price")).trim(),
-      compare: C(v(o, "tiers", "compare")).trim(),
-      badge: C(v(o, "tiers", "badge")).trim()
-    })).filter((o) => o.title);
+    const t = this.config || {}, e = (n, o) => n == null ? o : C(n).trim(), i = (n, o, d) => z(n).map((c) => Object.fromEntries(d.map((h) => [h, h === "icon" ? v(c, o, h) : C(v(c, o, h))]))), a = V(t.product, "").trim(), l = z(t.tiers).map((n) => ({
+      title: C(v(n, "tiers", "title")).trim(),
+      subtitle: C(v(n, "tiers", "subtitle")).trim(),
+      qty: Math.max(1, Math.round(q(v(n, "tiers", "qty"), 1, 1, 99))),
+      price: C(v(n, "tiers", "price")).trim(),
+      compare: C(v(n, "tiers", "compare")).trim(),
+      badge: C(v(n, "tiers", "badge")).trim()
+    })).filter((n) => n.title);
     return {
       productId: /^\d+$/.test(a) ? a : "",
       bg: j(t.bg_color, "#ffffff"),
       accent: j(t.accent_color, "#1a8917"),
       showTopBar: y(t.show_top_bar, !0),
-      topBar: i(t.top_bar, "top_bar", ["icon", "text"]).filter((o) => o.text),
-      gallery: i(t.gallery, "gallery", ["image"]).map((o) => x(o.image)).filter(Boolean),
+      topBar: i(t.top_bar, "top_bar", ["icon", "text"]).filter((n) => n.text),
+      gallery: i(t.gallery, "gallery", ["image"]).map((n) => x(n.image)).filter(Boolean),
       ratingValue: q(t.rating_value, 4.8, 0, 5),
       ratingCount: e(t.rating_count, "5000"),
       starsColor: j(t.stars_color, "#f5a623"),
@@ -410,7 +410,7 @@ const Z = class Z extends i2 {
       priceBefore: e(t.price_before, "249"),
       savings: e(t.savings_label, ""),
       stock: e(t.stock_label, H("الكمية محدودة")),
-      points: i(t.points, "points", ["text"]).map((o) => o.text).filter(Boolean),
+      points: i(t.points, "points", ["text"]).map((n) => n.text).filter(Boolean),
       offersMode: V(t.offers_mode, "auto"),
       offersTitle: e(t.offers_title, H("اختر العرض المناسب")),
       tiers: l,
@@ -422,17 +422,17 @@ const Z = class Z extends i2 {
       ctaLink: x(t.cta_link),
       showQuickOrder: y(t.show_quick_order, !0),
       showSallaOffers: y(t.show_salla_offers, !0),
-      secureLabel: e(t.secure_label, b("secureCheckout")),
-      payments: p2.filter(([o]) => y(t[`pay_${o}`], ["mada", "applepay", "stcpay", "tabby", "mastercard"].includes(o))),
+      secureLabel: e(t.secure_label, w("secureCheckout")),
+      payments: p2.filter(([n]) => y(t[`pay_${n}`], ["mada", "applepay", "stcpay", "tabby", "mastercard"].includes(n))),
       showTrust: y(t.show_trust, !0),
-      trust: i(t.trust, "trust", ["icon", "text"]).filter((o) => o.text),
+      trust: i(t.trust, "trust", ["icon", "text"]).filter((n) => n.text),
       showReview: y(t.show_review, !0),
-      review: i(t.reviews, "reviews", ["avatar", "name", "text"]).find((o) => o.text),
+      review: i(t.reviews, "reviews", ["avatar", "name", "text"]).find((n) => n.text),
       showTabs: y(t.show_tabs, !0),
-      tabs: i(t.tabs, "tabs", ["title", "content"]).filter((o) => o.title && o.content),
+      tabs: i(t.tabs, "tabs", ["title", "content"]).filter((n) => n.title && n.content),
       showLogos: y(t.show_logos, !0),
-      logosTitle: e(t.logos_title, b("recommendedBy")),
-      logos: i(t.logos, "logos", ["name", "image"]).filter((o) => o.name || o.image)
+      logosTitle: e(t.logos_title, w("recommendedBy")),
+      logos: i(t.logos, "logos", ["name", "image"]).filter((n) => n.name || n.image)
     };
   }
   /** Arrow keys move between radio cards / tabs (focus follows the selection). */
@@ -440,16 +440,16 @@ const Z = class Z extends i2 {
     const l = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
     if (!(t.key in l) || e < 2) return;
     t.preventDefault();
-    const o = I() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -l[t.key] : l[t.key], s = (Math.max(a, 0) + o + e) % e;
-    i(s);
+    const n = I() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -l[t.key] : l[t.key], o = (Math.max(a, 0) + n + e) % e;
+    i(o);
     const d = t.currentTarget;
     requestAnimationFrame(() => {
       var c;
-      return (c = d.querySelectorAll('[role="radio"],[role="tab"]')[s]) == null ? void 0 : c.focus();
+      return (c = d.querySelectorAll('[role="radio"],[role="tab"]')[o]) == null ? void 0 : c.focus();
     });
   }
   async loadProduct(t) {
-    var i, a, l, o, s;
+    var i, a, l, n, o;
     const e = window.salla;
     if (!((i = e == null ? void 0 : e.product) != null && i.getDetails)) {
       this.sdkTries++ < 20 && window.setTimeout(() => this.loadProduct(t), 500);
@@ -460,9 +460,9 @@ const Z = class Z extends i2 {
       await ((a = e.onReady) == null ? void 0 : a.call(e));
       const d = await e.product.getDetails(t, ["images", "options"]), c = (d == null ? void 0 : d.data) ?? d;
       if (!c || this.loadedId !== t) return;
-      const h = M(c.sale_price) || M(c.price), m = M(c.regular_price) || M(c.price), p = (Array.isArray(c.images) ? c.images : []).map((w) => {
+      const h = M(c.sale_price) || M(c.price), m = M(c.regular_price) || M(c.price), p = (Array.isArray(c.images) ? c.images : []).map((b) => {
         var k;
-        return x((w == null ? void 0 : w.url) ?? ((k = w == null ? void 0 : w.image) == null ? void 0 : k.url) ?? w);
+        return x((b == null ? void 0 : b.url) ?? ((k = b == null ? void 0 : b.image) == null ? void 0 : k.url) ?? b);
       }).filter(Boolean), f = x(((l = c.image) == null ? void 0 : l.url) ?? c.thumbnail);
       this.product = {
         id: t,
@@ -474,7 +474,7 @@ const Z = class Z extends i2 {
         hasOptions: Array.isArray(c.options) && c.options.length > 0,
         options: c.options,
         // Amounts come back in the visitor's selected currency.
-        currency: C(((s = (o = e.config) == null ? void 0 : o.get) == null ? void 0 : s.call(o, "user.currency_code")) || c.currency || "SAR")
+        currency: C(((o = (n = e.config) == null ? void 0 : n.get) == null ? void 0 : o.call(n, "user.currency_code")) || c.currency || "SAR")
       };
     } catch {
       this.product = null;
@@ -518,46 +518,46 @@ const Z = class Z extends i2 {
       const f = p.match(/^options\[(\d+)\]$/);
       f && typeof m == "string" && m && (l[f[1]] = m);
     });
-    const o = this.selectedQuantity(a);
+    const n = this.selectedQuantity(a);
     if (e.ctaAction === "buy_now" && !_() && W()) {
-      J(o);
+      J(n);
       return;
     }
-    const s = a.querySelector(".wahaj-cta");
-    s == null || s.setAttribute("disabled", ""), s == null || s.setAttribute("aria-busy", "true");
+    const o = a.querySelector(".wahaj-cta");
+    o == null || o.setAttribute("disabled", ""), o == null || o.setAttribute("aria-busy", "true");
     try {
-      if (e.ctaAction === "buy_now" && await this.quickCheckout(a, o)) return;
-      await i.cart.addItem({ id: e.productId, quantity: o, options: l }), e.ctaAction === "buy_now" ? window.location.href = ((h = (c = i.url) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "cart")) || "/cart" : e.ctaAction === "link" && e.ctaLink && (window.location.href = e.ctaLink);
+      if (e.ctaAction === "buy_now" && await this.quickCheckout(a, n)) return;
+      await i.cart.addItem({ id: e.productId, quantity: n, options: l }), e.ctaAction === "buy_now" ? window.location.href = ((h = (c = i.url) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "cart")) || "/cart" : e.ctaAction === "link" && e.ctaLink && (window.location.href = e.ctaLink);
     } catch {
     } finally {
-      s == null || s.removeAttribute("disabled"), s == null || s.removeAttribute("aria-busy");
+      o == null || o.removeAttribute("disabled"), o == null || o.removeAttribute("aria-busy");
     }
   }
   /** Returns true when the customer is on the way to checkout (or the login window opened). */
   async quickCheckout(t, e) {
-    var d, c, h, m, p, f, w, k, $, R;
+    var d, c, h, m, p, f, b, k, L, R;
     const i = window.salla, a = (d = i == null ? void 0 : i.api) == null ? void 0 : d.request;
     if (typeof a != "function") return !1;
     const l = t.querySelector("salla-product-options");
     if (l && typeof l.reportValidity == "function" && !await l.reportValidity() || !t.reportValidity()) return !0;
-    const o = new FormData(t);
-    o.set("id", this.c.productId), o.set("quantity", String(e)), o.set("source", "buy_now");
-    const s = (g) => {
-      var L, F, Y, A, G;
-      const B = ((L = g == null ? void 0 : g.data) == null ? void 0 : L.url) || ((F = g == null ? void 0 : g.data) == null ? void 0 : F.redirect);
-      return B ? (window.location.href = B, !0) : ((Y = g == null ? void 0 : g.data) == null ? void 0 : Y.to) === "login" ? ((G = (A = i.event) == null ? void 0 : A.dispatch) == null || G.call(A, "login::open"), !0) : !1;
+    const n = new FormData(t);
+    n.set("id", this.c.productId), n.set("quantity", String(e)), n.set("source", "buy_now");
+    const o = (g) => {
+      var A, F, Y, $, G;
+      const B = ((A = g == null ? void 0 : g.data) == null ? void 0 : A.url) || ((F = g == null ? void 0 : g.data) == null ? void 0 : F.redirect);
+      return B ? (window.location.href = B, !0) : ((Y = g == null ? void 0 : g.data) == null ? void 0 : Y.to) === "login" ? ((G = ($ = i.event) == null ? void 0 : $.dispatch) == null || G.call($, "login::open"), !0) : !1;
     };
     try {
-      return s(await a.call(i.api, "checkout/mini", o, "post"));
+      return o(await a.call(i.api, "checkout/mini", n, "post"));
     } catch (g) {
       if (((m = (h = (c = g == null ? void 0 : g.response) == null ? void 0 : c.data) == null ? void 0 : h.error) == null ? void 0 : m.code) === "token_not_provided")
         try {
-          return s(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, o, "post"));
+          return o(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, n, "post"));
         } catch {
           return !1;
         }
-      const L = (w = (f = (p = g == null ? void 0 : g.response) == null ? void 0 : p.data) == null ? void 0 : f.error) == null ? void 0 : w.message;
-      return L && ((k = g == null ? void 0 : g.response) == null ? void 0 : k.status) === 422 ? ((R = ($ = i.notify) == null ? void 0 : $.error) == null || R.call($, L), !0) : !1;
+      const A = (b = (f = (p = g == null ? void 0 : g.response) == null ? void 0 : p.data) == null ? void 0 : f.error) == null ? void 0 : b.message;
+      return A && ((k = g == null ? void 0 : g.response) == null ? void 0 : k.status) === 422 ? ((R = (L = i.notify) == null ? void 0 : L.error) == null || R.call(L, A), !0) : !1;
     }
   }
   /** Manual mode button: use the page's own purchase control, else follow the merchant link. */
@@ -610,58 +610,61 @@ const Z = class Z extends i2 {
     var h, m, p;
     if (this.c.ctaAction !== "buy_now" || !_() || !((m = (h = t.target) == null ? void 0 : h.closest) != null && m.call(h, ".wahaj-cta"))) return;
     const i = window.salla, a = (p = i == null ? void 0 : i.cart) == null ? void 0 : p.event;
-    if (typeof (a == null ? void 0 : a.onItemAdded) != "function") return;
+    if (typeof (a == null ? void 0 : a.onItemAdded) != "function" || Date.now() - this.bundleArmedAt < 1500) return;
+    this.bundleArmedAt = Date.now();
     const l = ++this.bundleWatch;
-    let o = 0;
-    const s = () => {
+    let n = 0;
+    const o = () => {
       var f;
       (f = a.offItemAdded) == null || f.call(a, d), window.clearTimeout(c);
     }, d = () => {
-      if (l !== this.bundleWatch) return s();
-      window.clearTimeout(o), o = window.setTimeout(() => {
-        var f, w;
-        s(), typeof i.cart.submit == "function" ? i.cart.submit() : window.location.href = ((w = (f = i.url) == null ? void 0 : f.get) == null ? void 0 : w.call(f, "cart")) || "/cart";
+      if (l !== this.bundleWatch) return o();
+      window.clearTimeout(n), n = window.setTimeout(() => {
+        var f, b;
+        o(), typeof i.cart.submit == "function" ? i.cart.submit() : window.location.href = ((b = (f = i.url) == null ? void 0 : f.get) == null ? void 0 : b.call(f, "cart")) || "/cart";
       }, 800);
-    }, c = window.setTimeout(s, 2e4);
+    }, c = window.setTimeout(o, 2e4);
     a.onItemAdded(d);
   }
   lightTemplate() {
     const t = this.c, e = this.product;
-    e ? e.regular && (t.savings || n`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
-    const i = e ? !e.available : !1, a = this.tierIndex(), l = a >= 0 ? t.tiers : [], o = t.offersMode !== "none" && !this.useTiers() && N();
-    return n`
+    e ? e.regular && (t.savings || s`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
+    const i = e ? !e.available : !1, a = this.tierIndex(), l = a >= 0 ? t.tiers : [], n = t.offersMode !== "none" && !this.useTiers() && N();
+    return s`
       <div
         class="wahaj-buy"
-        @click=${{ handleEvent: (s) => this.watchBundleAdd(s), capture: !0 }}
+        @pointerdown=${{ handleEvent: (o) => this.watchBundleAdd(o), capture: !0 }}
+        @keydown=${{ handleEvent: (o) => (o.key === "Enter" || o.key === " ") && this.watchBundleAdd(o), capture: !0 }}
+        @click=${{ handleEvent: (o) => this.watchBundleAdd(o), capture: !0 }}
         dir="${I()}"
         style="--wahaj-accent:${t.accent};--wahaj-accent-soft:${X(t.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(l.length, 1), 3)}"
       >
-        ${o ? n`<div id="bundle-pro-widget" class="bp-widget-mount"></div>` : u}
-        ${l.length ? n`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
-              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(s) => this.arrowKeys(s, l.length, (d) => this.activeTier = d, this.tierIndex())}>
+        ${n ? s`<div id="bundle-pro-widget" class="bp-widget-mount"></div>` : u}
+        ${l.length ? s`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
+              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(o) => this.arrowKeys(o, l.length, (d) => this.activeTier = d, this.tierIndex())}>
                 ${l.map(
-      (s, d) => n`<button type="button" class="wahaj-tier" role="radio" aria-checked="${d === a}" tabindex="${d === a ? 0 : -1}" @click=${() => this.activeTier = d}>
-                    ${s.badge ? n`<span class="wahaj-badge">${s.badge}</span>` : u}
-                    <strong>${s.title}</strong>
-                    ${this.tierPrice(s) !== u ? n`<span class="wahaj-tier-price">${this.tierPrice(s)}</span>` : u}
-                    ${s.subtitle ? n`<small>${s.subtitle}</small>` : u}
+      (o, d) => s`<button type="button" class="wahaj-tier" role="radio" aria-checked="${d === a}" tabindex="${d === a ? 0 : -1}" @click=${() => this.activeTier = d}>
+                    ${o.badge ? s`<span class="wahaj-badge">${o.badge}</span>` : u}
+                    <strong>${o.title}</strong>
+                    ${this.tierPrice(o) !== u ? s`<span class="wahaj-tier-price">${this.tierPrice(o)}</span>` : u}
+                    ${o.subtitle ? s`<small>${o.subtitle}</small>` : u}
                   </button>`
     )}
               </div>` : u}
-        <form class="wahaj-form product-form" @submit=${(s) => this.submit(s)}>
+        <form class="wahaj-form product-form" @submit=${(o) => this.submit(o)}>
           <input type="hidden" name="id" .value=${t.productId} />
-          ${e != null && e.hasOptions ? n`<salla-product-options product-id="${t.productId}" options="${JSON.stringify(e.options)}"></salla-product-options>` : u}
+          ${e != null && e.hasOptions ? s`<salla-product-options product-id="${t.productId}" options="${JSON.stringify(e.options)}"></salla-product-options>` : u}
           <div class="wahaj-row">
-            ${t.showQty && !l.length && !o ? n`<select class="wahaj-qty" name="quantity" aria-label="${b("quantity")}">
-                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s) => n`<option value="${s}">${s}</option>`)}
+            ${t.showQty && !l.length && !n ? s`<select class="wahaj-qty" name="quantity" aria-label="${w("quantity")}">
+                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((o) => s`<option value="${o}">${o}</option>`)}
                 </select>` : u}
             <button class="wahaj-cta" type="submit" style="background:${t.ctaColor};color:${Q(t.ctaColor)}" ?disabled=${i}>
-              ${i ? b("outOfStock") : t.ctaText}
+              ${i ? w("outOfStock") : t.ctaText}
             </button>
           </div>
         </form>
-        ${t.showQuickOrder && !i ? n`<salla-quick-order product-id="${t.productId}"></salla-quick-order>` : u}
-        ${t.showSallaOffers ? n`<salla-offer product-id="${t.productId}"></salla-offer>` : u}
+        ${t.showQuickOrder && !i ? s`<salla-quick-order product-id="${t.productId}"></salla-quick-order>` : u}
+        ${t.showSallaOffers ? s`<salla-offer product-id="${t.productId}"></salla-offer>` : u}
       </div>
     `;
   }
@@ -674,7 +677,7 @@ const Z = class Z extends i2 {
   money(t) {
     var l;
     const e = ((l = this.product) == null ? void 0 : l.currency) || "SAR", i = typeof t == "number" ? t : O(t), a = i !== null ? g2(i) : t;
-    return e.toUpperCase() === "SAR" ? n`<span class="money" dir="ltr"><i class="sar sicon-sar" aria-hidden="true"></i>${a}<span class="sr-only"> SAR</span></span>` : n`<span class="money" dir="ltr">${a} ${e}</span>`;
+    return e.toUpperCase() === "SAR" ? s`<span class="money" dir="ltr"><i class="sar sicon-sar" aria-hidden="true"></i>${a}<span class="sr-only"> SAR</span></span>` : s`<span class="money" dir="ltr">${a} ${e}</span>`;
   }
   /**
    * Price line of a quantity card. The merchant types plain numbers; with a linked product an
@@ -688,41 +691,41 @@ const Z = class Z extends i2 {
       const d = Math.round((e.regular || e.price) * t.qty * 100) / 100;
       d > i && (a = d);
     }
-    const l = (d, c) => c !== null ? this.money(c) : d, o = l(t.price, i);
-    if (!o) return u;
-    const s = a !== null && i !== null && a <= i ? "" : l(t.compare, a);
-    return n`${o}${s ? n`<s>${s}</s>` : u}`;
+    const l = (d, c) => c !== null ? this.money(c) : d, n = l(t.price, i);
+    if (!n) return u;
+    const o = a !== null && i !== null && a <= i ? "" : l(t.compare, a);
+    return s`${n}${o ? s`<s>${o}</s>` : u}`;
   }
   renderTopBar(t, e) {
     if (!t.showTopBar || !t.topBar.length) return u;
-    const i = t.topBar.length, a = this.topIndex % i, l = (s) => {
-      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + s + i) % i;
-    }, o = (s) => () => {
-      this.topStopped || (this.topPaused = s);
+    const i = t.topBar.length, a = this.topIndex % i, l = (o) => {
+      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + o + i) % i;
+    }, n = (o) => () => {
+      this.topStopped || (this.topPaused = o);
     };
-    return n`<div class="top" @mouseenter=${o(!0)} @mouseleave=${o(!1)} @focusin=${o(!0)} @focusout=${o(!1)}>
+    return s`<div class="top" @mouseenter=${n(!0)} @mouseleave=${n(!1)} @focusin=${n(!0)} @focusout=${n(!1)}>
       <div class="container top-bar-inner">
-        <button class="top-nav" type="button" aria-label="${b("previous")}" @click=${() => l(-1)}>${e ? t2 : K}</button>
+        <button class="top-nav" type="button" aria-label="${w("previous")}" @click=${() => l(-1)}>${e ? t2 : K}</button>
         <ul class="top-list">
           ${t.topBar.map(
-      (s, d) => n`<li class="top-item ${d === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(s.icon)}</span>${s.text}</li>`
+      (o, d) => s`<li class="top-item ${d === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(o.icon)}</span>${o.text}</li>`
     )}
         </ul>
-        <button class="top-nav" type="button" aria-label="${b("next")}" @click=${() => l(1)}>${e ? K : t2}</button>
+        <button class="top-nav" type="button" aria-label="${w("next")}" @click=${() => l(1)}>${e ? K : t2}</button>
       </div>
     </div>`;
   }
   renderManualBuy(t) {
     const e = this.tierIndex(), i = e >= 0 ? t.tiers : [];
-    return n`
-      ${i.length ? n`<p class="label" id="tiers-label">${t.offersTitle}</p>
+    return s`
+      ${i.length ? s`<p class="label" id="tiers-label">${t.offersTitle}</p>
             <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(a) => this.arrowKeys(a, i.length, (l) => this.activeTier = l, e)} style="--cols:${Math.min(i.length, 3)}">
               ${i.map(
-      (a, l) => n`<button type="button" class="tier" role="radio" aria-checked="${l === e}" tabindex="${l === e ? 0 : -1}" @click=${() => this.activeTier = l}>
-                  ${a.badge ? n`<span class="badge">${a.badge}</span>` : u}
+      (a, l) => s`<button type="button" class="tier" role="radio" aria-checked="${l === e}" tabindex="${l === e ? 0 : -1}" @click=${() => this.activeTier = l}>
+                  ${a.badge ? s`<span class="badge">${a.badge}</span>` : u}
                   <strong>${a.title}</strong>
-                  ${this.tierPrice(a) !== u ? n`<span class="tp">${this.tierPrice(a)}</span>` : u}
-                  ${a.subtitle ? n`<small>${a.subtitle}</small>` : u}
+                  ${this.tierPrice(a) !== u ? s`<span class="tp">${this.tierPrice(a)}</span>` : u}
+                  ${a.subtitle ? s`<small>${a.subtitle}</small>` : u}
                 </button>`
     )}
             </div>` : u}
@@ -735,10 +738,10 @@ const Z = class Z extends i2 {
     var i;
     if (!t.showTabs || !t.tabs.length) return u;
     const e = Math.min(Math.max(this.activeTab, 0), t.tabs.length - 1);
-    return n`<div class="tabs">
+    return s`<div class="tabs">
         <div class="tabs-head" role="tablist" @keydown=${(a) => this.arrowKeys(a, t.tabs.length, (l) => this.activeTab = l, e)}>
           ${t.tabs.map(
-      (a, l) => n`<button
+      (a, l) => s`<button
               class="tab"
               role="tab"
               type="button"
@@ -754,28 +757,28 @@ const Z = class Z extends i2 {
       </div>
       <div class="acc">
         ${t.tabs.map(
-      (a, l) => n`<div class="acc-item">
+      (a, l) => s`<div class="acc-item">
             <button class="acc-q" type="button" aria-expanded="${l === this.activeTab}" @click=${() => this.activeTab = this.activeTab === l ? -1 : l}>
               <span>${a.title}</span><span aria-hidden="true">${l === this.activeTab ? "−" : "+"}</span>
             </button>
-            ${l === this.activeTab ? n`<div class="acc-a">${a.content}</div>` : u}
+            ${l === this.activeTab ? s`<div class="acc-a">${a.content}</div>` : u}
           </div>`
     )}
       </div>`;
   }
   render() {
-    const t = this.c, e = this.product, i = I(), a = i === "rtl", l = e != null && e.images.length ? e.images : t.gallery.length ? t.gallery : [n2], o = Math.min(this.activeImage, l.length - 1), s = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, d = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, c = e ? e.regular ? t.savings || n`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, h = e ? !e.available : !1, m = t.review ? x(t.review.avatar) : "";
-    return n`
+    const t = this.c, e = this.product, i = I(), a = i === "rtl", l = e != null && e.images.length ? e.images : t.gallery.length ? t.gallery : [n2], n = Math.min(this.activeImage, l.length - 1), o = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, d = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, c = e ? e.regular ? t.savings || s`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, h = e ? !e.available : !1, m = t.review ? x(t.review.avatar) : "";
+    return s`
       <link rel="stylesheet" href="${e2}" />
       <section dir="${i}" style="background:${t.bg};--accent:${t.accent};--accent-soft:${X(t.accent, 0.1)}" aria-label="${t.title}">
         ${this.renderTopBar(t, a)}
         <div class="container">
           <div class="wrap">
             <div class="gallery">
-              <img class="main-img" src="${l[o]}" alt="${t.title}" />
-              ${l.length > 1 ? n`<div class="thumbs">
+              <img class="main-img" src="${l[n]}" alt="${t.title}" />
+              ${l.length > 1 ? s`<div class="thumbs">
                     ${l.slice(0, 6).map(
-      (p, f) => n`<button class="thumb-btn" type="button" aria-label="${b("image", { n: f + 1 })}" aria-pressed="${f === o}" @click=${() => this.activeImage = f}>
+      (p, f) => s`<button class="thumb-btn" type="button" aria-label="${w("image", { n: f + 1 })}" aria-pressed="${f === n}" @click=${() => this.activeImage = f}>
                         <img src="${p}" alt="" loading="lazy" decoding="async" />
                       </button>`
     )}
@@ -785,41 +788,41 @@ const Z = class Z extends i2 {
             <div class="info">
               <div class="rating">
                 ${U(t.ratingValue, t.starsColor)}
-                <span class="sr-only">${b("rating", { value: t.ratingValue })}</span>
+                <span class="sr-only">${w("rating", { value: t.ratingValue })}</span>
                 <strong aria-hidden="true">${t.ratingValue}/5</strong>
-                ${t.ratingCount ? n`<span>· ${b("ratedBy", { count: t.ratingCount })}</span>` : u}
+                ${t.ratingCount ? s`<span>· ${w("ratedBy", { count: t.ratingCount })}</span>` : u}
               </div>
 
               <h1 class="title">${t.title}</h1>
-              ${t.subtitle ? n`<p class="subtitle">${t.subtitle}</p>` : u}
+              ${t.subtitle ? s`<p class="subtitle">${t.subtitle}</p>` : u}
 
               <div class="price-row">
-                ${s ? n`<span class="price">${t.priceFrom ? n`<span class="from">${b("startingFrom")}</span>` : u}${s}</span>` : u}
-                ${d ? n`<span class="price-before">${d}</span>` : u}
-                ${c ? n`<span class="savings">${c}</span>` : u}
-                ${h ? n`<span class="stock out"><span class="dot"></span>${b("outOfStock")}</span>` : t.stock ? n`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
+                ${o ? s`<span class="price">${t.priceFrom ? s`<span class="from">${w("startingFrom")}</span>` : u}${o}</span>` : u}
+                ${d ? s`<span class="price-before">${d}</span>` : u}
+                ${c ? s`<span class="savings">${c}</span>` : u}
+                ${h ? s`<span class="stock out"><span class="dot"></span>${w("outOfStock")}</span>` : t.stock ? s`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
               </div>
 
-              ${t.points.length ? n`<ul class="points">${t.points.map((p) => n`<li><span class="tick" aria-hidden="true">✓</span><span>${p}</span></li>`)}</ul>` : u}
+              ${t.points.length ? s`<ul class="points">${t.points.map((p) => s`<li><span class="tick" aria-hidden="true">✓</span><span>${p}</span></li>`)}</ul>` : u}
 
-              ${t.productId ? n`<slot name="buy"></slot>` : this.renderManualBuy(t)}
+              ${t.productId ? s`<slot name="buy"></slot>` : this.renderManualBuy(t)}
 
-              ${t.payments.length ? n`<div class="pay">
-                    <ul aria-label="${b("securePayment")}">
-                      ${t.payments.map(([p, f]) => n`<li><img src="${l2[p]}" alt="${f}" loading="lazy" decoding="async" /></li>`)}
+              ${t.payments.length ? s`<div class="pay">
+                    <ul aria-label="${w("securePayment")}">
+                      ${t.payments.map(([p, f]) => s`<li><img src="${l2[p]}" alt="${f}" loading="lazy" decoding="async" /></li>`)}
                     </ul>
-                    ${t.secureLabel ? n`<span class="secure">${t.secureLabel}</span>` : u}
+                    ${t.secureLabel ? s`<span class="secure">${t.secureLabel}</span>` : u}
                   </div>` : u}
 
-              ${t.showTrust && t.trust.length ? n`<div class="trust-card">
-                    ${t.trust.map((p) => n`<div class="trust-row"><span class="ic" aria-hidden="true">${this.icon(p.icon)}</span><span>${p.text}</span></div>`)}
+              ${t.showTrust && t.trust.length ? s`<div class="trust-card">
+                    ${t.trust.map((p) => s`<div class="trust-row"><span class="ic" aria-hidden="true">${this.icon(p.icon)}</span><span>${p.text}</span></div>`)}
                   </div>` : u}
 
-              ${t.showReview && t.review ? n`<div class="review">
-                    ${m ? n`<img class="avatar" src="${m}" alt="${t.review.name}" loading="lazy" />` : n`<span class="avatar" aria-hidden="true">${u2()}</span>`}
+              ${t.showReview && t.review ? s`<div class="review">
+                    ${m ? s`<img class="avatar" src="${m}" alt="${t.review.name}" loading="lazy" />` : s`<span class="avatar" aria-hidden="true">${u2()}</span>`}
                     <div>
                       <p class="rtext">${t.review.text}</p>
-                      ${t.review.name ? n`<div class="rname">${t.review.name}</div>` : u}
+                      ${t.review.name ? s`<div class="rname">${t.review.name}</div>` : u}
                       ${U(5, t.starsColor)}
                     </div>
                   </div>` : u}
@@ -829,11 +832,11 @@ const Z = class Z extends i2 {
           </div>
         </div>
 
-        ${t.showLogos && t.logos.length ? n`<div class="logos">
+        ${t.showLogos && t.logos.length ? s`<div class="logos">
               <div class="container logos-inner">
-                ${t.logosTitle ? n`<span class="logos-title">${t.logosTitle}</span>` : u}
+                ${t.logosTitle ? s`<span class="logos-title">${t.logosTitle}</span>` : u}
                 ${t.logos.map(
-      (p) => x(p.image) ? n`<span class="logo"><img src="${x(p.image)}" alt="${p.name || ""}" loading="lazy" /></span>` : n`<span class="logo">${p.name}</span>`
+      (p) => x(p.image) ? s`<span class="logo"><img src="${x(p.image)}" alt="${p.name || ""}" loading="lazy" /></span>` : s`<span class="logo">${p.name}</span>`
     )}
               </div>
             </div>` : u}

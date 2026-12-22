@@ -458,6 +458,7 @@ export default class Hero extends LitElement {
   }
 
   private bundleWatch = 0;
+  private bundleArmedAt = 0;
 
   /**
    * With the bundles app's offers in the Hero, the app adds the chosen bundle to the cart itself
@@ -470,6 +471,9 @@ export default class Hero extends LitElement {
     const salla = (window as Dict).salla;
     const ev = salla?.cart?.event;
     if (typeof ev?.onItemAdded !== "function") return;
+    // pointerdown and click both arrive for one press (the bundles app may stop the click itself).
+    if (Date.now() - this.bundleArmedAt < 1500) return;
+    this.bundleArmedAt = Date.now();
     const id = ++this.bundleWatch;
     let timer = 0;
     const done = () => {
@@ -506,6 +510,8 @@ export default class Hero extends LitElement {
     return html`
       <div
         class="wahaj-buy"
+        @pointerdown=${{ handleEvent: (e: Event) => this.watchBundleAdd(e), capture: true }}
+        @keydown=${{ handleEvent: (e: KeyboardEvent) => (e.key === "Enter" || e.key === " ") && this.watchBundleAdd(e), capture: true }}
         @click=${{ handleEvent: (e: Event) => this.watchBundleAdd(e), capture: true }}
         dir="${direction()}"
         style="--wahaj-accent:${c.accent};--wahaj-accent-soft:${hexToRgba(c.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(tiers.length, 1), 3)}"
