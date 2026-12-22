@@ -1,7 +1,7 @@
 import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing, render, type TemplateResult } from "lit";
 import { PAYMENTS } from "../../shared/payments";
-import { chevron, chevronNext, stars } from "../../shared/cta";
+import { bundlesWidget, chevron, chevronNext, goToPurchase, quickBuySection, stars } from "../../shared/cta";
 import { TRUST_ICONS, personIcon } from "../../shared/icons";
 import {
   PLACEHOLDER_IMAGE,
@@ -328,6 +328,12 @@ export default class Hero extends LitElement {
       if (m && typeof value === "string" && value) options[m[1]] = value;
     });
     const quantity = this.selectedQuantity(form);
+    // Product landing page: "buy now" takes the customer to Salla's quick-buy section, which handles
+    // options, login and payment. (Bundles app offers are added by the app itself, see watchBundleAdd.)
+    if (c.ctaAction === "buy_now" && !bundlesWidget() && quickBuySection()) {
+      goToPurchase(quantity);
+      return;
+    }
     const button = form.querySelector<HTMLButtonElement>(".wahaj-cta");
     button?.setAttribute("disabled", "");
     button?.setAttribute("aria-busy", "true");
@@ -397,6 +403,11 @@ export default class Hero extends LitElement {
       window.location.href = c.ctaLink;
       return;
     }
+    if (quickBuySection()) {
+      const i = this.tierIndex();
+      goToPurchase(i >= 0 ? c.tiers[i].qty : 1);
+      return;
+    }
     const el = ["salla-quick-buy button", "[data-buy-now]", "salla-add-product-button button", ".btn-add-to-cart"]
       .map((sel) => document.querySelector(sel))
       .find(Boolean) as HTMLElement | undefined;
@@ -408,6 +419,12 @@ export default class Hero extends LitElement {
 
   protected updated() {
     const c = this.c;
+    // Read by the other sections' buttons (shared/cta.ts goToPurchase).
+    this.dataset.wahajAction = c.ctaAction;
+    if (c.ctaLink) this.dataset.wahajLink = c.ctaLink;
+    else delete this.dataset.wahajLink;
+    const ti = this.tierIndex();
+    this.dataset.wahajQty = String(ti >= 0 ? c.tiers[ti].qty : 1);
     if (!c.productId) {
       this.lightRoot?.remove();
       this.lightRoot = null;
@@ -440,6 +457,39 @@ export default class Hero extends LitElement {
     document.dispatchEvent(new CustomEvent("wahaj:product", { detail: { productId: c.productId, element: mount } }));
   }
 
+  private bundleWatch = 0;
+
+  /**
+   * With the bundles app's offers in the Hero, the app adds the chosen bundle to the cart itself
+   * when the Hero button is pressed. For "buy now", the customer then goes straight on to checkout.
+   */
+  private watchBundleAdd(e: Event) {
+    const c = this.c;
+    if (c.ctaAction !== "buy_now" || !bundlesWidget()) return;
+    if (!(e.target as HTMLElement)?.closest?.(".wahaj-cta")) return;
+    const salla = (window as Dict).salla;
+    const ev = salla?.cart?.event;
+    if (typeof ev?.onItemAdded !== "function") return;
+    const id = ++this.bundleWatch;
+    let timer = 0;
+    const done = () => {
+      ev.offItemAdded?.(handler);
+      window.clearTimeout(expire);
+    };
+    // A bundle can be several cart items: wait until they stop arriving, then continue.
+    const handler = () => {
+      if (id !== this.bundleWatch) return done();
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        done();
+        if (typeof salla.cart.submit === "function") salla.cart.submit();
+        else window.location.href = salla.url?.get?.("cart") || "/cart";
+      }, 800);
+    };
+    const expire = window.setTimeout(done, 20000);
+    ev.onItemAdded(handler);
+  }
+
   private lightTemplate(): TemplateResult {
     const c = this.c;
     const p = this.product;
@@ -456,6 +506,7 @@ export default class Hero extends LitElement {
     return html`
       <div
         class="wahaj-buy"
+        @click=${{ handleEvent: (e: Event) => this.watchBundleAdd(e), capture: true }}
         dir="${direction()}"
         style="--wahaj-accent:${c.accent};--wahaj-accent-soft:${hexToRgba(c.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(tiers.length, 1), 3)}"
       >

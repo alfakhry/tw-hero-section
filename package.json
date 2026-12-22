@@ -1,6 +1,6 @@
 {
     "name": "tw-hero-section",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "description": "Salla landing page component bundle and templates",
     "type": "module",
     "scripts": {
