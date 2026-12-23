@@ -40,14 +40,80 @@ export function stars(value: number, fill: string) {
   </span>`;
 }
 
-/** Scrolls to the landing page purchase section (the Hero component), or to the top. */
-export function scrollToPurchase() {
-  const hero = Array.from(document.querySelectorAll("body *")).find((el) =>
-    /^SALLA-HERO(-|$)/.test(el.tagName)
-  ) as HTMLElement | undefined;
+function findHero(): HTMLElement | undefined {
+  return Array.from(document.querySelectorAll("body *")).find((el) => /^SALLA-HERO(-|$)/.test(el.tagName)) as
+    | HTMLElement
+    | undefined;
+}
+
+function scrollTo(el: HTMLElement, block: ScrollLogicalPosition = "start") {
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (hero) hero.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
+}
+
+/** Salla's own quick-buy section (added by Salla at the end of a product landing page). */
+export function quickBuySection(): HTMLElement | null {
+  const section = document.querySelector<HTMLElement>("section.s-block--fast-checkout");
+  if (section) return section;
+  const widget = document.querySelector<HTMLElement>("salla-mini-checkout-widget");
+  return (widget?.closest("section") as HTMLElement | null) ?? widget;
+}
+
+/** Puts the chosen quantity into Salla's quick-buy section (its own quantity control). */
+function setQuickBuyQuantity(section: HTMLElement, qty: number) {
+  if (!(qty > 1)) return;
+  const input = section.querySelector<HTMLElement & { setValue?: (n: number) => unknown }>("salla-quantity-input");
+  if (typeof input?.setValue === "function") {
+    input.setValue(qty);
+    return;
+  }
+  const field = section.querySelector<HTMLInputElement>('input[name="quantity"]');
+  if (field) {
+    field.value = String(qty);
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
+
+/** The bundles app's offers, when they are showing inside the Hero. */
+export function bundlesWidget(): HTMLElement | null {
+  const w = document.getElementById("bundle-pro-widget");
+  return w && w.childElementCount > 0 && w.offsetHeight > 0 ? w : null;
+}
+
+/**
+ * Where every "buy" button on the landing page takes the customer, decided by the Hero's setup:
+ * 1. Hero set to open a link → that link.
+ * 2. Bundles app offers showing in the Hero → up to those offers (Salla's quick-buy section
+ *    sells one product without the bundle discount, so the offer is chosen in the Hero).
+ * 3. Salla's quick-buy section on the page → down to it, with the quantity chosen in the Hero.
+ * 4. Otherwise → the Hero (or the top of the page).
+ */
+export function goToPurchase(qty?: number) {
+  const hero = findHero();
+  const link = hero?.dataset.wahajLink;
+  if (hero?.dataset.wahajAction === "link" && link) {
+    window.location.href = link;
+    return;
+  }
+  const bundles = bundlesWidget();
+  if (bundles) {
+    scrollTo(bundles, "center");
+    return;
+  }
+  const section = quickBuySection();
+  if (section) {
+    setQuickBuyQuantity(section, qty ?? Number(hero?.dataset.wahajQty || 1));
+    scrollTo(section);
+    return;
+  }
+  if (hero) scrollTo(hero);
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/** Kept for older callers: same as goToPurchase(). */
+export function scrollToPurchase() {
+  goToPurchase();
 }
 
 /** Normalised call-to-action settings read from a component config. */
@@ -80,7 +146,7 @@ export function ctaBlock(cta: Cta, extraClass = "") {
   const button =
     cta.action === "link" && cta.link
       ? html`<a class="cta-btn" style="${style}" href="${cta.link}">${cta.text}</a>`
-      : html`<button class="cta-btn" type="button" style="${style}" @click=${scrollToPurchase}>${cta.text}</button>`;
+      : html`<button class="cta-btn" type="button" style="${style}" @click=${() => goToPurchase()}>${cta.text}</button>`;
 
   return html`<div class="cta-block ${extraClass}">
     ${cta.showRating

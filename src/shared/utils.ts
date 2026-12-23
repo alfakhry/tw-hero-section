@@ -126,7 +126,8 @@ export function number(value: unknown, fallback: number, min = -Infinity, max = 
 export function option(value: unknown, fallback: string): string {
   const pick = Array.isArray(value) ? value[0] : value;
   if (pick && typeof pick === "object") {
-    const v = (pick as Dict).value ?? (pick as Dict).key;
+    // Dropdowns send { value } or { key }; Salla's product picker sends the whole product ({ id, name, … }).
+    const v = (pick as Dict).value ?? (pick as Dict).key ?? (pick as Dict).id;
     return v ? String(v) : fallback;
   }
   return pick ? String(pick) : fallback;
