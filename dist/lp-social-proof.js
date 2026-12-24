@@ -1,15 +1,15 @@
 import { css as D, html as n, nothing as l, LitElement as W } from "lit";
-function x() {
-  var i, r, o, s, a, d, c, C, E;
-  const t = window, e = ((o = (r = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : o.call(r)) || ((d = (a = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : a.getLocale) == null ? void 0 : d.call(a)) || ((E = (C = (c = t.salla) == null ? void 0 : c.config) == null ? void 0 : C.get) == null ? void 0 : E.call(C, "user.language_code"));
+function k() {
+  var i, r, o, s, a, d, c, u, v;
+  const t = window, e = ((o = (r = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : o.call(r)) || ((d = (a = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : a.getLocale) == null ? void 0 : d.call(a)) || ((v = (u = (c = t.salla) == null ? void 0 : c.config) == null ? void 0 : u.get) == null ? void 0 : v.call(u, "user.language_code"));
   return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
-function z() {
+function N() {
   var e;
   const t = (document.documentElement.getAttribute("dir") || ((e = document.body) == null ? void 0 : e.getAttribute("dir")) || "").toLowerCase();
-  return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(x()) ? "rtl" : "ltr";
+  return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(k()) ? "rtl" : "ltr";
 }
-const k = {
+const H = {
   ar: {
     previous: "السابق",
     next: "التالي",
@@ -61,8 +61,8 @@ const k = {
     save: "Save"
   }
 };
-function u(t, e = {}) {
-  let r = (k[x()] || k.en)[t] ?? k.en[t] ?? t;
+function h(t, e = {}) {
+  let r = (H[k()] || H.en)[t] ?? H.en[t] ?? t;
   return Object.entries(e).forEach(([o, s]) => r = r.replace(`{${o}}`, String(s))), r;
 }
 function g(t) {
@@ -71,25 +71,25 @@ function g(t) {
   if (typeof t == "number") return String(t);
   if (typeof t == "object") {
     const e = t;
-    return e[x()] || e.ar || e.en || Object.values(e).find((i) => typeof i == "string" && i) || "";
+    return e[k()] || e.ar || e.en || Object.values(e).find((i) => typeof i == "string" && i) || "";
   }
   return "";
 }
-function f(t, e) {
+function C(t, e) {
   return t == null ? e : g(t).trim();
 }
 function m(t, e) {
   return t == null || t === "" ? e : Array.isArray(t) ? t.length > 0 : !(t === !1 || t === 0 || t === "0" || t === "false");
 }
-function b(t, e) {
+function y(t, e) {
   const i = g(t).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(i) ? i : e;
 }
-function S(t, e, i = -1 / 0, r = 1 / 0) {
+function q(t, e, i = -1 / 0, r = 1 / 0) {
   const o = Number.parseFloat(g(t));
   return Number.isFinite(o) ? Math.min(r, Math.max(i, o)) : e;
 }
-function N(t, e) {
+function z(t, e) {
   const i = Array.isArray(t) ? t[0] : t;
   if (i && typeof i == "object") {
     const r = i.value ?? i.key ?? i.id;
@@ -97,15 +97,15 @@ function N(t, e) {
   }
   return i ? String(i) : e;
 }
-function H(t) {
+function L(t) {
   return Array.isArray(t) ? t.filter((e) => e && typeof e == "object") : [];
 }
-function h(t, e, i) {
+function f(t, e, i) {
   if (t[i] !== void 0 && t[i] !== "") return t[i];
   const r = t[`${e}.${i}`];
   return r !== void 0 ? r : t[i];
 }
-function v(t) {
+function b(t) {
   const e = g(t).trim();
   if (!e) return "";
   if (e.startsWith("#")) return e;
@@ -117,7 +117,7 @@ function v(t) {
     return "";
   }
 }
-function q(t) {
+function Y(t) {
   let e = t.replace("#", "");
   e.length === 3 && (e = e.split("").map((d) => d + d).join(""));
   const i = Number.parseInt(e, 16), [r, o, s] = [i >> 16 & 255, i >> 8 & 255, i & 255].map((d) => {
@@ -126,7 +126,7 @@ function q(t) {
   });
   return 0.2126 * r + 0.7152 * o + 0.0722 * s > 0.45 ? "#111827" : "#ffffff";
 }
-const Y = "https://cdn.salla.network/images/placeholder.png", j = {
+const j = "https://cdn.salla.network/images/placeholder.png", O = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -209,9 +209,9 @@ Elegant gift wrapping`,
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
 function p(t) {
-  return x() === "ar" ? t : j[t] ?? t;
+  return k() === "ar" ? t : O[t] ?? t;
 }
-const O = D`
+const G = D`
   :host {
     display: block;
     font-family: inherit;
@@ -289,7 +289,7 @@ const O = D`
     .track { scroll-behavior: auto; }
     .cta-btn { transition: none; }
   }
-`, G = {
+`, F = {
   tabby: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath d=%22M54.2996 35H15.7004C11.9815 35 9 32.0493 9 28.4395V20.5605C9 16.9193 12.0136 14 15.7004 14H54.2996C58.0185 14 61 16.9507 61 20.5605V28.4395C61 32.0493 58.0185 35 54.2996 35Z%22 fill=%22%235AFEAE%22/%3E%3Cpath d=%22M51.6387 20.7489L48.9778 30.6995V30.7309H51.0616L53.7225 20.7803H51.6387V20.7489ZM18.746 26.3991C18.4254 26.556 18.1048 26.6188 17.7521 26.6188C17.0148 26.6188 16.598 26.4933 16.5339 25.8968V25.8655C16.5339 25.8341 16.5339 25.8341 16.5339 25.8027V24.0762V23.8879V22.6637V22.1614V21.9731V20.8116L14.6744 21.0314C15.9248 20.7803 16.6301 19.8386 16.6301 18.8655V18.269H14.5462V21.0628L14.418 21.0942V26.2421C14.4821 27.6861 15.4759 28.565 17.0468 28.565C17.6239 28.565 18.233 28.4394 18.7139 28.2197L18.746 26.3991Z%22 fill=%22%23292929%22/%3E%3Cpath d=%22M19.0667 20.3722L13.2319 21.2511V22.6951L19.0667 21.8161V20.3722ZM19.0667 22.5067L13.2319 23.3856V24.7668L19.0667 23.8879C19.0667 23.8879 19.0667 22.5067 19.0667 22.5067ZM25.6068 23.1659C25.5106 21.565 24.4847 20.5919 22.8176 20.5919C21.8559 20.5919 21.0544 20.9686 20.5094 21.6592C19.9644 22.3498 19.6758 23.3543 19.6758 24.5785C19.6758 25.8027 19.9644 26.8072 20.5094 27.4977C21.0544 28.1883 21.8559 28.5336 22.8176 28.5336C24.4847 28.5336 25.5106 27.5919 25.6068 25.9596V28.3767H27.6906V20.7803L25.6068 21.0942V23.1659ZM25.735 24.5785C25.735 25.991 24.9656 26.9327 23.7794 26.9327C22.5612 26.9327 21.8238 26.0538 21.8238 24.5785C21.8238 23.1031 22.5612 22.2242 23.7794 22.2242C24.3565 22.2242 24.8694 22.4439 25.2221 22.8834C25.5427 23.2915 25.735 23.8879 25.735 24.5785ZM33.7498 20.5919C32.0827 20.5919 31.0568 21.5336 30.9607 23.1659V18.5516L28.8768 18.8655V28.3767H30.9607V25.9596C31.0568 27.5919 32.0827 28.5336 33.7498 28.5336C35.7054 28.5336 36.8916 27.0583 36.8916 24.5785C36.8916 22.0986 35.7054 20.5919 33.7498 20.5919ZM32.8201 26.9327C31.6339 26.9327 30.8645 26.0224 30.8645 24.5785C30.8645 23.8879 31.0568 23.2915 31.3774 22.8834C31.7301 22.4439 32.211 22.2242 32.8201 22.2242C34.0383 22.2242 34.7757 23.1031 34.7757 24.5785C34.7757 26.0538 34.0383 26.9327 32.8201 26.9327ZM42.534 20.5919C40.867 20.5919 39.8411 21.5336 39.7449 23.1659V18.5516L37.661 18.8655V28.3767H39.7449V25.9596C39.8411 27.5919 40.867 28.5336 42.534 28.5336C44.4896 28.5336 45.6758 27.0583 45.6758 24.5785C45.6758 22.0986 44.4896 20.5919 42.534 20.5919ZM41.6043 26.9327C40.4181 26.9327 39.6487 26.0224 39.6487 24.5785C39.6487 23.8879 39.8411 23.2915 40.1616 22.8834C40.5143 22.4439 40.9952 22.2242 41.6043 22.2242C42.8226 22.2242 43.5599 23.1031 43.5599 24.5785C43.5599 26.0538 42.8226 26.9327 41.6043 26.9327ZM45.6758 20.7489H47.8879L49.6832 28.3767H47.6956C47.6956 28.3767 45.6758 20.7489 45.6758 20.7489ZM55.4218 21.5336V20.9372H55.1653V20.8117H55.8386V20.9372H55.5821V21.5336H55.4218ZM55.8706 21.5336V20.7803H56.1271L56.2554 21.1256C56.2874 21.2197 56.3195 21.2511 56.3195 21.2825C56.3195 21.2511 56.3515 21.2197 56.3836 21.1256L56.5118 20.7803H56.7683V21.5336H56.608V20.9372L56.3836 21.5336H56.2233L56.0309 20.9372V21.5336H55.8706Z%22 fill=%22%23292929%22/%3E%3C/svg%3E",
   mada: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cg clip-path=%22url(%23clip0_552_209)%22%3E%3Cpath d=%22M31.1505 26.1096H10V34.9842H31.1505V26.1096Z%22 fill=%22%2384B740%22/%3E%3Cpath d=%22M31.1505 14H10V22.8825H31.1505V14Z%22 fill=%22%23259BD6%22/%3E%3Cpath d=%22M52.3007 33.1808L52.2065 33.2045C51.88 33.2836 51.7606 33.3153 51.522 33.3153C50.9694 33.3153 50.3163 32.9593 50.3163 31.2825C50.3163 30.4203 50.4293 29.2734 51.4592 29.2734H51.4655C51.6413 29.2893 51.8423 29.313 52.2191 29.4554L52.3007 29.487V33.1808ZM52.4703 24.8203L52.3007 24.8599V27.9605L52.15 27.9051L52.106 27.8893C51.9365 27.826 51.5471 27.6836 51.1703 27.6836C49.1106 27.6836 48.6772 29.6452 48.6772 31.2904C48.6772 33.5446 49.682 34.8418 51.4341 34.8418C52.1751 34.8418 52.7215 34.7469 53.2741 34.5175C53.7827 34.3119 53.9649 34.0192 53.9649 33.3944V24.496C53.475 24.6068 52.9664 24.7175 52.4703 24.8203Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M58.4236 33.2362L58.3357 33.2678L58.0217 33.3706C57.7265 33.4656 57.4628 33.5209 57.2618 33.5209C56.7783 33.5209 56.4894 33.2204 56.4894 32.7062C56.4894 32.374 56.6087 31.8124 57.4 31.8124H58.4236V33.2362ZM57.7014 27.6441C57.0671 27.6441 56.414 27.7865 55.604 28.1028L55.0764 28.3006L55.2523 29.8034L55.7672 29.5899C56.3073 29.3684 56.9792 29.226 57.4816 29.226C57.7077 29.226 58.3985 29.226 58.3985 30.1673V30.5786H57.4377C55.6856 30.5786 54.8755 31.2825 54.8755 32.7932C54.8755 34.0825 55.6228 34.8576 56.8788 34.8576C57.2681 34.8576 57.8082 34.7627 58.2729 34.6204L58.298 34.6125L58.3231 34.6204L58.4801 34.652C58.9699 34.7627 59.4786 34.8735 59.9747 34.9921V30.0565C59.9747 28.4588 59.2086 27.6441 57.7014 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M46.2219 33.2362L46.134 33.2678L45.82 33.3706C45.5249 33.4656 45.2674 33.5209 45.0602 33.5209C44.5766 33.5209 44.2877 33.2204 44.2877 32.7062C44.2877 32.374 44.4071 31.8125 45.192 31.8125H46.2157L46.2219 33.2362ZM45.506 27.6441C44.8655 27.6441 44.2187 27.7865 43.4086 28.1028L42.8811 28.3006L43.0569 29.8034L43.5718 29.5899C44.1119 29.3684 44.7839 29.226 45.2862 29.226C45.5123 29.226 46.2031 29.226 46.2031 30.1673V30.5786H45.2423C43.4902 30.5786 42.6738 31.2825 42.6738 32.7932C42.6738 34.0825 43.4211 34.8576 44.6834 34.8576C45.0727 34.8576 45.6128 34.7627 46.0775 34.6204L46.1026 34.6125L46.1277 34.6204L46.2785 34.652C46.7746 34.7627 47.2769 34.8735 47.7731 35V30.0644C47.7793 28.4509 47.0132 27.6441 45.506 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M39.6092 27.6599C38.8117 27.6599 38.1523 27.9921 37.9074 28.1345L37.8446 28.174L37.7881 28.1187C37.449 27.8102 36.9529 27.652 36.2621 27.652C35.6529 27.652 35.0815 27.7627 34.4598 27.9921C33.926 28.1978 33.7188 28.522 33.7188 29.1311V34.7706H35.3892V29.5582L35.4708 29.5266C35.8099 29.3842 36.0109 29.3605 36.2056 29.3605C36.6891 29.3605 36.934 29.6848 36.934 30.3175V34.7785H38.5793V30.2305C38.5793 29.9616 38.5354 29.8034 38.5291 29.7718L38.4726 29.6373L38.5856 29.574C38.8368 29.4317 39.1131 29.3605 39.402 29.3605C39.7348 29.3605 40.1305 29.5266 40.1305 30.3175V34.7785H41.7695V30.1119C41.7695 28.4588 41.0661 27.6599 39.6092 27.6599Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M57.1929 19.7898C56.948 19.7898 56.5398 19.7582 56.2195 19.6791L56.1253 19.6554V16.6102C56.1253 16.3571 56.0876 16.1989 56.0813 16.1752L56.0311 16.0486L56.1379 15.9932C56.163 15.9774 56.1881 15.9695 56.2195 15.9537L56.2383 15.9379C56.276 15.922 56.3137 15.9062 56.3514 15.8904C56.3702 15.8825 56.3828 15.8746 56.3953 15.8746C56.7659 15.748 57.105 15.7639 57.2557 15.748H57.262C58.2856 15.748 58.4049 16.8949 58.4049 17.7571C58.3986 19.4339 57.7392 19.7898 57.1929 19.7898ZM57.1866 14C57.174 14 57.1552 14 57.1426 14C56.1818 14 55.1959 14.3322 54.8442 14.9808C54.6558 15.2972 54.5491 15.6927 54.5428 16.1593V19.2995C54.5428 19.5684 54.4988 19.6712 54.4926 19.6949L54.436 19.8294H51.4029V17.6463H51.3966C51.3589 15.3446 50.2788 14.0791 48.7151 14.0791H48.533H47.1891C47.1263 14.6407 47.0761 15.0362 47.0133 15.5978H48.533C49.3305 15.5978 49.7513 16.452 49.7513 17.765V19.9639L49.6445 19.8927C49.6257 19.8848 49.4938 19.8294 49.2866 19.8294H46.6616C46.6114 20.2486 46.5486 20.7944 46.4795 21.3401H54.5491C54.8254 21.2689 55.1457 21.2057 55.422 21.1503C55.8302 21.4034 56.59 21.5379 57.1112 21.5379C58.8633 21.5379 60 20.0588 60 17.7808C59.9937 15.5266 58.8947 14.0475 57.1866 14Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M43.038 22.2656H43.1134C44.8654 22.2656 45.6818 21.5379 45.6818 19.7424C45.6818 18.4531 44.9345 17.4249 43.6786 17.4249H42.0646C41.5811 17.4249 41.2922 17.0769 41.2922 16.4915C41.2922 16.0961 41.4115 15.6057 42.2028 15.6057H45.7321C45.8074 15.0283 45.8451 14.6644 45.9142 14.087H42.2468C40.5386 14.087 39.6783 14.9887 39.6783 16.4915C39.6783 17.9785 40.4256 18.7537 41.6816 18.7537H43.2955C43.779 18.7537 44.0679 19.2362 44.0679 19.7424C44.0679 20.0746 43.9486 20.7627 43.1636 20.7627H42.8936L37.7253 20.7469H36.7833C35.9858 20.7469 35.4269 20.1774 35.4269 18.8565V17.9469C35.4269 16.5706 35.8602 15.7164 36.7833 15.7164H38.3156C38.3847 15.1311 38.4286 14.7593 38.4914 14.2057H36.5824H36.4002C34.8366 14.2057 33.7564 15.5266 33.7188 17.8283V17.9153V18.8565C33.7564 21.1582 34.8366 22.2576 36.4002 22.2576H36.5824H37.9262L40.727 22.2656H42.3975H43.038Z%22 fill=%22%2327292D%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id=%22clip0_552_209%22%3E%3Crect width=%2250%22 height=%2221%22 fill=%22white%22 transform=%22translate(10 14)%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E",
   mastercard: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C33.1169 36.3704 30.0255 37.6119 26.6475 37.6119C19.1102 37.6119 13 31.4308 13 23.806C13 16.1811 19.1102 10 26.6475 10C30.0255 10 33.1169 11.2415 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3525 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3525 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23ED0006%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C38.4344 31.7816 40.2951 28.0136 40.2951 23.806C40.2951 19.5983 38.4344 15.8303 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3524 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3524 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23F9A000%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 13.2981C38.4344 15.8304 40.2951 19.5984 40.2951 23.806C40.2951 28.0136 38.4344 31.7816 35.5 34.3138C32.5657 31.7816 30.705 28.0136 30.705 23.806C30.705 19.5984 32.5657 15.8304 35.5 13.2981Z%22 fill=%22%23FF5E00%22/%3E%3C/svg%3E",
@@ -305,8 +305,8 @@ const O = D`
   ["tamara", "Tamara"],
   ["mastercard", "Mastercard"],
   ["googlepay", "Google Pay"]
-], F = ["mada", "applepay", "stcpay", "tabby", "mastercard"];
-function T(t, e) {
+], I = ["mada", "applepay", "stcpay", "tabby", "mastercard"];
+function B(t, e) {
   const i = `lp-star-${e.replace("#", "")}`;
   return n`<span class="stars" aria-hidden="true">
     ${[0, 1, 2, 3, 4].map((r) => {
@@ -329,18 +329,29 @@ function T(t, e) {
 function R() {
   return Array.from(document.querySelectorAll("body *")).find((t) => /^SALLA-HERO(-|$)/.test(t.tagName));
 }
-function L(t, e = "start") {
+function V(t, e = "start") {
   var r;
   const i = (r = window.matchMedia) == null ? void 0 : r.call(window, "(prefers-reduced-motion: reduce)").matches;
   t.scrollIntoView({ behavior: i ? "auto" : "smooth", block: e });
 }
-function I() {
+function X() {
   const t = document.querySelector("section.s-block--fast-checkout");
   if (t) return t;
   const e = document.querySelector("salla-mini-checkout-widget");
   return (e == null ? void 0 : e.closest("section")) ?? e;
 }
-function X(t, e) {
+function Q() {
+  for (const t of Array.from(document.querySelectorAll("salla-quick-buy"))) {
+    const e = t.closest("div.fixed");
+    if (!e || e.offsetWidth === 0 || getComputedStyle(e).display === "none") continue;
+    const i = Array.from(e.querySelectorAll("button")).find(
+      (r) => !r.closest("salla-quick-buy") && r.offsetWidth > 0
+    );
+    if (i) return i;
+  }
+  return null;
+}
+function M(t, e) {
   if (!(e > 1)) return;
   const i = t.querySelector("salla-quantity-input");
   if (typeof (i == null ? void 0 : i.setValue) == "function") {
@@ -354,7 +365,7 @@ function U() {
   const t = document.getElementById("bundle-pro-widget");
   return t && t.childElementCount > 0 && t.offsetHeight > 0 ? t : null;
 }
-function Q(t) {
+function J(t) {
   const e = R(), i = e == null ? void 0 : e.dataset.wahajLink;
   if ((e == null ? void 0 : e.dataset.wahajAction) === "link" && i) {
     window.location.href = i;
@@ -362,66 +373,80 @@ function Q(t) {
   }
   const r = U();
   if (r) {
-    L(r, "center");
+    V(r, "center");
     return;
   }
-  const o = I();
+  const o = X();
   if (o) {
-    X(o, Number((e == null ? void 0 : e.dataset.wahajQty) || 1)), L(o);
+    M(o, Number((e == null ? void 0 : e.dataset.wahajQty) || 1)), V(o);
     return;
   }
-  e ? L(e) : window.scrollTo({ top: 0, behavior: "smooth" });
+  const s = Q();
+  if (s) {
+    s.click();
+    const a = Number((e == null ? void 0 : e.dataset.wahajQty) || 1);
+    if (a > 1) {
+      let d = 0;
+      const c = window.setInterval(() => {
+        var v;
+        const u = (v = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : v.closest("div.fixed");
+        u != null && u.querySelector("salla-quantity-input") ? (window.clearInterval(c), M(u, a)) : ++d > 30 && window.clearInterval(c);
+      }, 100);
+    }
+    return;
+  }
+  e ? V(e) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-function J(t, e) {
-  const i = b(t.cta_color, "#1a8917"), r = Z.map(([o]) => o).filter((o) => m(t[`pay_${o}`], F.includes(o)));
+function _(t, e) {
+  const i = y(t.cta_color, "#1a8917"), r = Z.map(([o]) => o).filter((o) => m(t[`pay_${o}`], I.includes(o)));
   return {
     enabled: m(t.show_cta, e.enabled ?? !0),
-    text: f(t.cta_text, e.text),
-    note: f(t.cta_note, ""),
+    text: C(t.cta_text, e.text),
+    note: C(t.cta_note, ""),
     bg: i,
-    fg: q(i),
-    action: N(t.cta_action, "scroll"),
-    link: v(t.cta_link),
+    fg: Y(i),
+    action: z(t.cta_action, "scroll"),
+    link: b(t.cta_link),
     showRating: m(t.show_rating, !0),
-    rating: S(t.rating_value, 4.8, 0, 5),
-    ratingCount: f(t.rating_count, "5000"),
-    starsColor: b(t.stars_color, "#f5a623"),
+    rating: q(t.rating_value, 4.8, 0, 5),
+    ratingCount: C(t.rating_count, "5000"),
+    starsColor: y(t.stars_color, "#f5a623"),
     payments: Z.filter(([o]) => r.includes(o))
   };
 }
-function _(t, e = "") {
+function K(t, e = "") {
   if (!t.enabled) return l;
-  const i = `background:${t.bg};color:${t.fg}`, r = t.action === "link" && t.link ? n`<a class="cta-btn" style="${i}" href="${t.link}">${t.text}</a>` : n`<button class="cta-btn" type="button" style="${i}" @click=${() => Q()}>${t.text}</button>`;
+  const i = `background:${t.bg};color:${t.fg}`, r = t.action === "link" && t.link ? n`<a class="cta-btn" style="${i}" href="${t.link}">${t.text}</a>` : n`<button class="cta-btn" type="button" style="${i}" @click=${() => J()}>${t.text}</button>`;
   return n`<div class="cta-block ${e}">
     ${t.showRating ? n`<div class="cta-rating">
-          ${T(t.rating, t.starsColor)}
-          <span class="sr-only">${u("rating", { value: t.rating })}</span>
+          ${B(t.rating, t.starsColor)}
+          <span class="sr-only">${h("rating", { value: t.rating })}</span>
           <strong aria-hidden="true">${t.rating}</strong>
-          ${t.ratingCount ? n`<span>· ${u("reviews", { count: t.ratingCount })}</span>` : l}
+          ${t.ratingCount ? n`<span>· ${h("reviews", { count: t.ratingCount })}</span>` : l}
         </div>` : l}
     ${r}
     ${t.note ? n`<p class="cta-note">${t.note}</p>` : l}
-    ${t.payments.length ? n`<ul class="pay" aria-label="${u("securePayment")}">
+    ${t.payments.length ? n`<ul class="pay" aria-label="${h("securePayment")}">
           ${t.payments.map(
-    ([o, s]) => n`<li><img src="${G[o]}" alt="${s}" loading="lazy" decoding="async" /></li>`
+    ([o, s]) => n`<li><img src="${F[o]}" alt="${s}" loading="lazy" decoding="async" /></li>`
   )}
         </ul>` : l}
   </div>`;
 }
-function M(t, e, i, r) {
+function $(t, e, i, r) {
   const o = t == null ? void 0 : t.querySelector(e);
   if (!o) return;
   const s = Math.max(o.clientWidth * 0.8, 240);
   o.scrollBy({ left: s * i * (r ? -1 : 1), behavior: "smooth" });
 }
-const $ = n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+const P = n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, P = n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+</svg>`, S = n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, K = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/;
-function V(t) {
+</svg>`, e2 = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/;
+function A(t) {
   if (!t) return null;
-  const e = t.match(K);
+  const e = t.match(e2);
   if (e) {
     const s = /\/shorts\//.test(t);
     return {
@@ -433,42 +458,42 @@ function V(t) {
     };
   }
   const i = t.match(/tiktok\.com\/.*\/video\/(\d+)/) || t.match(/tiktok\.com\/(?:player\/v1|embed(?:\/v2)?)\/(\d+)/);
-  if (i) return { kind: "tiktok", embed: B(i[1]), poster: "", vertical: !0 };
+  if (i) return { kind: "tiktok", embed: T(i[1]), poster: "", vertical: !0 };
   if (/(?:vm|vt)\.tiktok\.com\/|tiktok\.com\/t\//.test(t)) return { kind: "tiktok", embed: "", poster: "", vertical: !0 };
   const r = t.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (r) return { kind: "vimeo", embed: `https://player.vimeo.com/video/${r[1]}?autoplay=1&dnt=1`, poster: "", vertical: !1 };
   const o = t.match(/instagram\.com\/(?:reels?|p|tv)\/([\w-]+)/);
   return o ? { kind: "instagram", embed: `https://www.instagram.com/reel/${o[1]}/embed/`, poster: "", vertical: !0 } : /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(t) ? { kind: "file", embed: "", poster: "", vertical: !0 } : null;
 }
-function B(t) {
+function T(t) {
   return `https://www.tiktok.com/player/v1/${t}?autoplay=1&rel=0&description=0&music_info=0`;
 }
-const A = /* @__PURE__ */ new Map();
-function e2(t, e) {
+const E = /* @__PURE__ */ new Map();
+function t2(t, e) {
   const i = { poster: e.poster, embed: e.embed };
   if (e.kind !== "tiktok" && e.kind !== "vimeo") return Promise.resolve(i);
-  if (!A.has(t)) {
+  if (!E.has(t)) {
     const r = e.kind === "tiktok" ? `https://www.tiktok.com/oembed?url=${encodeURIComponent(t)}` : `https://vimeo.com/api/oembed.json?width=720&url=${encodeURIComponent(t)}`;
-    A.set(
+    E.set(
       t,
       fetch(r).then((o) => o.ok ? o.json() : {}).then((o) => {
         const s = typeof o.thumbnail_url == "string" ? o.thumbnail_url : "", a = typeof o.embed_product_id == "string" ? o.embed_product_id : "", d = Number(o.width), c = Number(o.height);
         return {
           poster: s,
-          embed: e.embed || (a ? B(a) : ""),
+          embed: e.embed || (a ? T(a) : ""),
           vertical: e.kind === "vimeo" && d && c ? c > d : void 0
         };
       }).catch(() => i)
     );
   }
-  return A.get(t);
+  return E.get(t);
 }
-const t2 = () => [
+const i2 = () => [
   { avatar: "", name: p("سارة القحطاني"), rating: 5, text: p("من أفضل المنتجات اللي جربتها، النتيجة واضحة والتغليف فخم."), verified: !0 },
   { avatar: "", name: p("عبدالله الشمري"), rating: 5, text: p("وصلني الطلب بسرعة والجودة أعلى من توقعاتي. أكيد بكرر الطلب."), verified: !0 },
   { avatar: "", name: p("نورة العتيبي"), rating: 4, text: p("تجربة ممتازة وخدمة العملاء متعاونين جداً."), verified: !0 },
   { avatar: "", name: p("فهد الدوسري"), rating: 5, text: p("يستاهل كل ريال، أنصح فيه أهلي وأصحابي."), verified: !0 }
-], w = class w extends W {
+], x = class x extends W {
   constructor() {
     super(), this.seen = !1, this.playing = -1, this.posters = {};
   }
@@ -492,14 +517,14 @@ const t2 = () => [
   }
   loadPosters() {
     for (const e of this.data.videos) {
-      const i = V(e.url);
-      !i || this.posters[e.url] || e2(e.url, i).then((r) => {
+      const i = A(e.url);
+      !i || this.posters[e.url] || t2(e.url, i).then((r) => {
         (r.poster || r.embed !== i.embed || r.vertical !== void 0) && (this.posters = { ...this.posters, [e.url]: r });
       });
     }
   }
   info(e) {
-    const i = V(e.url) || { kind: "file", embed: "", poster: "", vertical: !0 }, r = this.posters[e.url];
+    const i = A(e.url) || { kind: "file", embed: "", poster: "", vertical: !0 }, r = this.posters[e.url];
     return {
       ...i,
       embed: (r == null ? void 0 : r.embed) || i.embed,
@@ -509,7 +534,7 @@ const t2 = () => [
   }
   open(e, i) {
     const r = this.info(e);
-    if (!V(e.url) || !r.embed && r.kind !== "file") {
+    if (!A(e.url) || !r.embed && r.kind !== "file") {
       window.open(e.url, "_blank", "noopener");
       return;
     }
@@ -525,41 +550,41 @@ const t2 = () => [
     });
   }
   get data() {
-    const e = this.config || {}, i = H(e.reviews), r = e.reviews !== void 0 && e.reviews !== null ? i.map((a) => ({
-      avatar: v(h(a, "reviews", "avatar")),
-      name: g(h(a, "reviews", "name")).trim(),
-      rating: S(h(a, "reviews", "rating"), 5, 1, 5),
-      text: g(h(a, "reviews", "text")).trim(),
-      verified: m(h(a, "reviews", "verified"), !0)
-    })).filter((a) => a.text) : t2(), o = H(e.videos).map((a) => ({
-      url: v(h(a, "videos", "url")),
-      cover: v(h(a, "videos", "cover")),
-      caption: g(h(a, "videos", "caption")).trim()
-    })).filter((a) => a.url), s = H(e.photos).map((a) => v(h(a, "photos", "image"))).filter(Boolean);
+    const e = this.config || {}, i = L(e.reviews), r = e.reviews !== void 0 && e.reviews !== null ? i.map((a) => ({
+      avatar: b(f(a, "reviews", "avatar")),
+      name: g(f(a, "reviews", "name")).trim(),
+      rating: q(f(a, "reviews", "rating"), 5, 1, 5),
+      text: g(f(a, "reviews", "text")).trim(),
+      verified: m(f(a, "reviews", "verified"), !0)
+    })).filter((a) => a.text) : i2(), o = L(e.videos).map((a) => ({
+      url: b(f(a, "videos", "url")),
+      cover: b(f(a, "videos", "cover")),
+      caption: g(f(a, "videos", "caption")).trim()
+    })).filter((a) => a.url), s = L(e.photos).map((a) => b(f(a, "photos", "image"))).filter(Boolean);
     return {
-      bg: b(e.bg_color, "#ffffff"),
-      title: f(e.heading, p("آراء عملائنا")),
-      subtitle: f(e.subheading, p("أكثر من 5000 عميل جرّبوا المنتج، وهذه بعض تجاربهم.")),
-      starsColor: b(e.reviews_stars_color ?? e.stars_color, "#f5a623"),
+      bg: y(e.bg_color, "#ffffff"),
+      title: C(e.heading, p("آراء عملائنا")),
+      subtitle: C(e.subheading, p("أكثر من 5000 عميل جرّبوا المنتج، وهذه بعض تجاربهم.")),
+      starsColor: y(e.reviews_stars_color ?? e.stars_color, "#f5a623"),
       showReviews: m(e.show_reviews, !0),
       reviews: r,
       showVideos: m(e.show_videos, !0),
-      videosTitle: f(e.videos_title, ""),
+      videosTitle: C(e.videos_title, ""),
       videos: o,
       showPhotos: m(e.show_photos, !0),
-      photosTitle: f(e.photos_title, ""),
+      photosTitle: C(e.photos_title, ""),
       photos: s,
-      cta: J(e, { text: p("انضم لعملائنا السعداء") })
+      cta: _(e, { text: p("انضم لعملائنا السعداء") })
     };
   }
   nav(e, i) {
     const r = this.renderRoot;
     return n`
-      <button class="nav prev" type="button" aria-label="${u("previous")}" @click=${() => M(r, e, -1, i)}>
-        ${i ? P : $}
+      <button class="nav prev" type="button" aria-label="${h("previous")}" @click=${() => $(r, e, -1, i)}>
+        ${i ? S : P}
       </button>
-      <button class="nav next" type="button" aria-label="${u("next")}" @click=${() => M(r, e, 1, i)}>
-        ${i ? $ : P}
+      <button class="nav next" type="button" aria-label="${h("next")}" @click=${() => $(r, e, 1, i)}>
+        ${i ? P : S}
       </button>
     `;
   }
@@ -570,15 +595,15 @@ const t2 = () => [
         ${e.avatar ? n`<img class="avatar" src="${e.avatar}" alt="${e.name}" loading="lazy" decoding="async" />` : n`<span class="avatar initial" aria-hidden="true">${r}</span>`}
         <div>
           ${e.name ? n`<div class="name">${e.name}</div>` : l}
-          ${e.verified ? n`<span class="verified">✓ ${u("verified")}</span>` : l}
+          ${e.verified ? n`<span class="verified">✓ ${h("verified")}</span>` : l}
         </div>
       </div>
-      <div>${T(e.rating, i)}<span class="sr-only">${u("rating", { value: e.rating })}</span></div>
+      <div>${B(e.rating, i)}<span class="sr-only">${h("rating", { value: e.rating })}</span></div>
       <p>${e.text}</p>
     </article>`;
   }
   renderVideo(e, i) {
-    const r = this.info(e), o = e.caption || u("play"), s = { youtube: "YouTube", tiktok: "TikTok", vimeo: "Vimeo", instagram: "Instagram", file: "" }[r.kind], a = !r.poster && r.kind !== "file";
+    const r = this.info(e), o = e.caption || h("play"), s = { youtube: "YouTube", tiktok: "TikTok", vimeo: "Vimeo", instagram: "Instagram", file: "" }[r.kind], a = !r.poster && r.kind !== "file";
     return n`<button class="video ${a ? "blank" : ""}" type="button" aria-label="${o}" aria-haspopup="dialog" @click=${() => this.open(e, i)}>
       ${r.poster ? n`<img
             src="${r.poster}"
@@ -586,8 +611,8 @@ const t2 = () => [
             loading="lazy"
             decoding="async"
             @error=${(d) => {
-      const c = d.target, C = c.src.match(/i\.ytimg\.com\/vi\/([\w-]{11})\/(?!hqdefault)/);
-      C && (c.src = `https://i.ytimg.com/vi/${C[1]}/hqdefault.jpg`);
+      const c = d.target, u = c.src.match(/i\.ytimg\.com\/vi\/([\w-]{11})\/(?!hqdefault)/);
+      u && (c.src = `https://i.ytimg.com/vi/${u[1]}/hqdefault.jpg`);
     }}
           />` : r.kind === "file" ? n`<video src="${e.url}#t=0.1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>` : l}
       ${s ? n`<span class="src" aria-hidden="true">${s}</span>` : l}
@@ -596,7 +621,7 @@ const t2 = () => [
     </button>`;
   }
   renderPlayer(e) {
-    const i = this.info(e), r = e.caption || u("play");
+    const i = this.info(e), r = e.caption || h("play");
     return n`<dialog
       class="player"
       aria-label="${r}"
@@ -620,11 +645,11 @@ const t2 = () => [
         </div>
         ${e.caption ? n`<p class="player-caption">${e.caption}</p>` : l}
       </div>
-      <button class="x" type="button" aria-label="${u("close")}" @click=${() => this.close()} autofocus>×</button>
+      <button class="x" type="button" aria-label="${h("close")}" @click=${() => this.close()} autofocus>×</button>
     </dialog>`;
   }
   render() {
-    const e = this.data, i = z(), r = i === "rtl", o = e.showReviews && e.reviews.length > 0, s = e.showVideos && e.videos.length > 0, a = e.showPhotos && e.photos.length > 0;
+    const e = this.data, i = N(), r = i === "rtl", o = e.showReviews && e.reviews.length > 0, s = e.showVideos && e.videos.length > 0, a = e.showPhotos && e.photos.length > 0;
     return !o && !s && !a && !e.cta.enabled ? l : n`
       <section class="section" dir="${i}" style="background:${e.bg}" aria-label="${e.title || l}">
         <div class="container">
@@ -651,23 +676,23 @@ const t2 = () => [
                 ${e.photosTitle ? n`<h3 class="block-title">${e.photosTitle}</h3>` : l}
                 <div class="track">
                   ${e.photos.map(
-      (d) => n`<img class="photo" src="${d || Y}" alt="" loading="lazy" decoding="async" />`
+      (d) => n`<img class="photo" src="${d || j}" alt="" loading="lazy" decoding="async" />`
     )}
                 </div>
               </div>` : l}
 
-          ${_(e.cta)}
+          ${K(e.cta)}
         </div>
       </section>
     `;
   }
 };
-w.properties = {
+x.properties = {
   config: { type: Object },
   playing: { state: !0 },
   posters: { state: !0 }
-}, w.styles = [
-  O,
+}, x.styles = [
+  G,
   D`
       .block + .block { margin-top: 2.5rem; }
       .block-title { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 700; color: var(--lp-heading); }
@@ -726,8 +751,8 @@ w.properties = {
       .photos .photo { width: min(180px, 42vw); aspect-ratio: 1; border-radius: 12px; object-fit: cover; background: #e5e7eb; }
     `
 ];
-let y = w;
-typeof y < "u" && y.registerSallaComponent("salla-lp-social-proof");
+let w = x;
+typeof w < "u" && w.registerSallaComponent("salla-lp-social-proof");
 export {
-  y as default
+  w as default
 };

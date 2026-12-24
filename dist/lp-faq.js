@@ -1,15 +1,15 @@
-import { css as A, html as a, nothing as c, LitElement as Z } from "lit";
-function b() {
-  var i, r, n, l, s, d, u, h, H;
-  const t = window, e = ((n = (r = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : n.call(r)) || ((d = (s = (l = t.Salla) == null ? void 0 : l.lang) == null ? void 0 : s.getLocale) == null ? void 0 : d.call(s)) || ((H = (h = (u = t.salla) == null ? void 0 : u.config) == null ? void 0 : h.get) == null ? void 0 : H.call(h, "user.language_code"));
+import { css as E, html as a, nothing as c, LitElement as k } from "lit";
+function v() {
+  var i, r, n, s, o, l, u, C, h;
+  const t = window, e = ((n = (r = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : n.call(r)) || ((l = (o = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : o.getLocale) == null ? void 0 : l.call(o)) || ((h = (C = (u = t.salla) == null ? void 0 : u.config) == null ? void 0 : C.get) == null ? void 0 : h.call(C, "user.language_code"));
   return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
-function k() {
+function M() {
   var e;
   const t = (document.documentElement.getAttribute("dir") || ((e = document.body) == null ? void 0 : e.getAttribute("dir")) || "").toLowerCase();
-  return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(b()) ? "rtl" : "ltr";
+  return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(v()) ? "rtl" : "ltr";
 }
-const v = {
+const w = {
   ar: {
     previous: "السابق",
     next: "التالي",
@@ -62,34 +62,34 @@ const v = {
   }
 };
 function x(t, e = {}) {
-  let r = (v[b()] || v.en)[t] ?? v.en[t] ?? t;
-  return Object.entries(e).forEach(([n, l]) => r = r.replace(`{${n}}`, String(l))), r;
+  let r = (w[v()] || w.en)[t] ?? w.en[t] ?? t;
+  return Object.entries(e).forEach(([n, s]) => r = r.replace(`{${n}}`, String(s))), r;
 }
-function C(t) {
+function p(t) {
   if (t == null) return "";
   if (typeof t == "string") return t;
   if (typeof t == "number") return String(t);
   if (typeof t == "object") {
     const e = t;
-    return e[b()] || e.ar || e.en || Object.values(e).find((i) => typeof i == "string" && i) || "";
+    return e[v()] || e.ar || e.en || Object.values(e).find((i) => typeof i == "string" && i) || "";
   }
   return "";
 }
-function p(t, e) {
-  return t == null ? e : C(t).trim();
-}
 function f(t, e) {
-  return t == null || t === "" ? e : Array.isArray(t) ? t.length > 0 : !(t === !1 || t === 0 || t === "0" || t === "false");
+  return t == null ? e : p(t).trim();
 }
 function g(t, e) {
-  const i = C(t).trim();
+  return t == null || t === "" ? e : Array.isArray(t) ? t.length > 0 : !(t === !1 || t === 0 || t === "0" || t === "false");
+}
+function m(t, e) {
+  const i = p(t).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(i) ? i : e;
 }
-function M(t, e, i = -1 / 0, r = 1 / 0) {
-  const n = Number.parseFloat(C(t));
+function q(t, e, i = -1 / 0, r = 1 / 0) {
+  const n = Number.parseFloat(p(t));
   return Number.isFinite(n) ? Math.min(r, Math.max(i, n)) : e;
 }
-function E(t, e) {
+function Z(t, e) {
   const i = Array.isArray(t) ? t[0] : t;
   if (i && typeof i == "object") {
     const r = i.value ?? i.key ?? i.id;
@@ -105,8 +105,8 @@ function L(t, e, i) {
   const r = t[`${e}.${i}`];
   return r !== void 0 ? r : t[i];
 }
-function q(t) {
-  const e = C(t).trim();
+function S(t) {
+  const e = p(t).trim();
   if (!e) return "";
   if (e.startsWith("#")) return e;
   if (e.startsWith("/")) return /^\/[\/\\]/.test(e) ? "" : e;
@@ -119,14 +119,14 @@ function q(t) {
 }
 function D(t) {
   let e = t.replace("#", "");
-  e.length === 3 && (e = e.split("").map((d) => d + d).join(""));
-  const i = Number.parseInt(e, 16), [r, n, l] = [i >> 16 & 255, i >> 8 & 255, i & 255].map((d) => {
-    const u = d / 255;
+  e.length === 3 && (e = e.split("").map((l) => l + l).join(""));
+  const i = Number.parseInt(e, 16), [r, n, s] = [i >> 16 & 255, i >> 8 & 255, i & 255].map((l) => {
+    const u = l / 255;
     return u <= 0.03928 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * n + 0.0722 * l > 0.45 ? "#111827" : "#ffffff";
+  return 0.2126 * r + 0.7152 * n + 0.0722 * s > 0.45 ? "#111827" : "#ffffff";
 }
-const S = {
+const B = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -208,10 +208,10 @@ Elegant gift wrapping`,
   "عبوة مقاومة للتسريب": "Leak-proof pack",
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
-function o(t) {
-  return b() === "ar" ? t : S[t] ?? t;
+function d(t) {
+  return v() === "ar" ? t : B[t] ?? t;
 }
-const B = A`
+const W = E`
   :host {
     display: block;
     font-family: inherit;
@@ -289,7 +289,7 @@ const B = A`
     .track { scroll-behavior: auto; }
     .cta-btn { transition: none; }
   }
-`, W = {
+`, N = {
   tabby: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath d=%22M54.2996 35H15.7004C11.9815 35 9 32.0493 9 28.4395V20.5605C9 16.9193 12.0136 14 15.7004 14H54.2996C58.0185 14 61 16.9507 61 20.5605V28.4395C61 32.0493 58.0185 35 54.2996 35Z%22 fill=%22%235AFEAE%22/%3E%3Cpath d=%22M51.6387 20.7489L48.9778 30.6995V30.7309H51.0616L53.7225 20.7803H51.6387V20.7489ZM18.746 26.3991C18.4254 26.556 18.1048 26.6188 17.7521 26.6188C17.0148 26.6188 16.598 26.4933 16.5339 25.8968V25.8655C16.5339 25.8341 16.5339 25.8341 16.5339 25.8027V24.0762V23.8879V22.6637V22.1614V21.9731V20.8116L14.6744 21.0314C15.9248 20.7803 16.6301 19.8386 16.6301 18.8655V18.269H14.5462V21.0628L14.418 21.0942V26.2421C14.4821 27.6861 15.4759 28.565 17.0468 28.565C17.6239 28.565 18.233 28.4394 18.7139 28.2197L18.746 26.3991Z%22 fill=%22%23292929%22/%3E%3Cpath d=%22M19.0667 20.3722L13.2319 21.2511V22.6951L19.0667 21.8161V20.3722ZM19.0667 22.5067L13.2319 23.3856V24.7668L19.0667 23.8879C19.0667 23.8879 19.0667 22.5067 19.0667 22.5067ZM25.6068 23.1659C25.5106 21.565 24.4847 20.5919 22.8176 20.5919C21.8559 20.5919 21.0544 20.9686 20.5094 21.6592C19.9644 22.3498 19.6758 23.3543 19.6758 24.5785C19.6758 25.8027 19.9644 26.8072 20.5094 27.4977C21.0544 28.1883 21.8559 28.5336 22.8176 28.5336C24.4847 28.5336 25.5106 27.5919 25.6068 25.9596V28.3767H27.6906V20.7803L25.6068 21.0942V23.1659ZM25.735 24.5785C25.735 25.991 24.9656 26.9327 23.7794 26.9327C22.5612 26.9327 21.8238 26.0538 21.8238 24.5785C21.8238 23.1031 22.5612 22.2242 23.7794 22.2242C24.3565 22.2242 24.8694 22.4439 25.2221 22.8834C25.5427 23.2915 25.735 23.8879 25.735 24.5785ZM33.7498 20.5919C32.0827 20.5919 31.0568 21.5336 30.9607 23.1659V18.5516L28.8768 18.8655V28.3767H30.9607V25.9596C31.0568 27.5919 32.0827 28.5336 33.7498 28.5336C35.7054 28.5336 36.8916 27.0583 36.8916 24.5785C36.8916 22.0986 35.7054 20.5919 33.7498 20.5919ZM32.8201 26.9327C31.6339 26.9327 30.8645 26.0224 30.8645 24.5785C30.8645 23.8879 31.0568 23.2915 31.3774 22.8834C31.7301 22.4439 32.211 22.2242 32.8201 22.2242C34.0383 22.2242 34.7757 23.1031 34.7757 24.5785C34.7757 26.0538 34.0383 26.9327 32.8201 26.9327ZM42.534 20.5919C40.867 20.5919 39.8411 21.5336 39.7449 23.1659V18.5516L37.661 18.8655V28.3767H39.7449V25.9596C39.8411 27.5919 40.867 28.5336 42.534 28.5336C44.4896 28.5336 45.6758 27.0583 45.6758 24.5785C45.6758 22.0986 44.4896 20.5919 42.534 20.5919ZM41.6043 26.9327C40.4181 26.9327 39.6487 26.0224 39.6487 24.5785C39.6487 23.8879 39.8411 23.2915 40.1616 22.8834C40.5143 22.4439 40.9952 22.2242 41.6043 22.2242C42.8226 22.2242 43.5599 23.1031 43.5599 24.5785C43.5599 26.0538 42.8226 26.9327 41.6043 26.9327ZM45.6758 20.7489H47.8879L49.6832 28.3767H47.6956C47.6956 28.3767 45.6758 20.7489 45.6758 20.7489ZM55.4218 21.5336V20.9372H55.1653V20.8117H55.8386V20.9372H55.5821V21.5336H55.4218ZM55.8706 21.5336V20.7803H56.1271L56.2554 21.1256C56.2874 21.2197 56.3195 21.2511 56.3195 21.2825C56.3195 21.2511 56.3515 21.2197 56.3836 21.1256L56.5118 20.7803H56.7683V21.5336H56.608V20.9372L56.3836 21.5336H56.2233L56.0309 20.9372V21.5336H55.8706Z%22 fill=%22%23292929%22/%3E%3C/svg%3E",
   mada: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cg clip-path=%22url(%23clip0_552_209)%22%3E%3Cpath d=%22M31.1505 26.1096H10V34.9842H31.1505V26.1096Z%22 fill=%22%2384B740%22/%3E%3Cpath d=%22M31.1505 14H10V22.8825H31.1505V14Z%22 fill=%22%23259BD6%22/%3E%3Cpath d=%22M52.3007 33.1808L52.2065 33.2045C51.88 33.2836 51.7606 33.3153 51.522 33.3153C50.9694 33.3153 50.3163 32.9593 50.3163 31.2825C50.3163 30.4203 50.4293 29.2734 51.4592 29.2734H51.4655C51.6413 29.2893 51.8423 29.313 52.2191 29.4554L52.3007 29.487V33.1808ZM52.4703 24.8203L52.3007 24.8599V27.9605L52.15 27.9051L52.106 27.8893C51.9365 27.826 51.5471 27.6836 51.1703 27.6836C49.1106 27.6836 48.6772 29.6452 48.6772 31.2904C48.6772 33.5446 49.682 34.8418 51.4341 34.8418C52.1751 34.8418 52.7215 34.7469 53.2741 34.5175C53.7827 34.3119 53.9649 34.0192 53.9649 33.3944V24.496C53.475 24.6068 52.9664 24.7175 52.4703 24.8203Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M58.4236 33.2362L58.3357 33.2678L58.0217 33.3706C57.7265 33.4656 57.4628 33.5209 57.2618 33.5209C56.7783 33.5209 56.4894 33.2204 56.4894 32.7062C56.4894 32.374 56.6087 31.8124 57.4 31.8124H58.4236V33.2362ZM57.7014 27.6441C57.0671 27.6441 56.414 27.7865 55.604 28.1028L55.0764 28.3006L55.2523 29.8034L55.7672 29.5899C56.3073 29.3684 56.9792 29.226 57.4816 29.226C57.7077 29.226 58.3985 29.226 58.3985 30.1673V30.5786H57.4377C55.6856 30.5786 54.8755 31.2825 54.8755 32.7932C54.8755 34.0825 55.6228 34.8576 56.8788 34.8576C57.2681 34.8576 57.8082 34.7627 58.2729 34.6204L58.298 34.6125L58.3231 34.6204L58.4801 34.652C58.9699 34.7627 59.4786 34.8735 59.9747 34.9921V30.0565C59.9747 28.4588 59.2086 27.6441 57.7014 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M46.2219 33.2362L46.134 33.2678L45.82 33.3706C45.5249 33.4656 45.2674 33.5209 45.0602 33.5209C44.5766 33.5209 44.2877 33.2204 44.2877 32.7062C44.2877 32.374 44.4071 31.8125 45.192 31.8125H46.2157L46.2219 33.2362ZM45.506 27.6441C44.8655 27.6441 44.2187 27.7865 43.4086 28.1028L42.8811 28.3006L43.0569 29.8034L43.5718 29.5899C44.1119 29.3684 44.7839 29.226 45.2862 29.226C45.5123 29.226 46.2031 29.226 46.2031 30.1673V30.5786H45.2423C43.4902 30.5786 42.6738 31.2825 42.6738 32.7932C42.6738 34.0825 43.4211 34.8576 44.6834 34.8576C45.0727 34.8576 45.6128 34.7627 46.0775 34.6204L46.1026 34.6125L46.1277 34.6204L46.2785 34.652C46.7746 34.7627 47.2769 34.8735 47.7731 35V30.0644C47.7793 28.4509 47.0132 27.6441 45.506 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M39.6092 27.6599C38.8117 27.6599 38.1523 27.9921 37.9074 28.1345L37.8446 28.174L37.7881 28.1187C37.449 27.8102 36.9529 27.652 36.2621 27.652C35.6529 27.652 35.0815 27.7627 34.4598 27.9921C33.926 28.1978 33.7188 28.522 33.7188 29.1311V34.7706H35.3892V29.5582L35.4708 29.5266C35.8099 29.3842 36.0109 29.3605 36.2056 29.3605C36.6891 29.3605 36.934 29.6848 36.934 30.3175V34.7785H38.5793V30.2305C38.5793 29.9616 38.5354 29.8034 38.5291 29.7718L38.4726 29.6373L38.5856 29.574C38.8368 29.4317 39.1131 29.3605 39.402 29.3605C39.7348 29.3605 40.1305 29.5266 40.1305 30.3175V34.7785H41.7695V30.1119C41.7695 28.4588 41.0661 27.6599 39.6092 27.6599Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M57.1929 19.7898C56.948 19.7898 56.5398 19.7582 56.2195 19.6791L56.1253 19.6554V16.6102C56.1253 16.3571 56.0876 16.1989 56.0813 16.1752L56.0311 16.0486L56.1379 15.9932C56.163 15.9774 56.1881 15.9695 56.2195 15.9537L56.2383 15.9379C56.276 15.922 56.3137 15.9062 56.3514 15.8904C56.3702 15.8825 56.3828 15.8746 56.3953 15.8746C56.7659 15.748 57.105 15.7639 57.2557 15.748H57.262C58.2856 15.748 58.4049 16.8949 58.4049 17.7571C58.3986 19.4339 57.7392 19.7898 57.1929 19.7898ZM57.1866 14C57.174 14 57.1552 14 57.1426 14C56.1818 14 55.1959 14.3322 54.8442 14.9808C54.6558 15.2972 54.5491 15.6927 54.5428 16.1593V19.2995C54.5428 19.5684 54.4988 19.6712 54.4926 19.6949L54.436 19.8294H51.4029V17.6463H51.3966C51.3589 15.3446 50.2788 14.0791 48.7151 14.0791H48.533H47.1891C47.1263 14.6407 47.0761 15.0362 47.0133 15.5978H48.533C49.3305 15.5978 49.7513 16.452 49.7513 17.765V19.9639L49.6445 19.8927C49.6257 19.8848 49.4938 19.8294 49.2866 19.8294H46.6616C46.6114 20.2486 46.5486 20.7944 46.4795 21.3401H54.5491C54.8254 21.2689 55.1457 21.2057 55.422 21.1503C55.8302 21.4034 56.59 21.5379 57.1112 21.5379C58.8633 21.5379 60 20.0588 60 17.7808C59.9937 15.5266 58.8947 14.0475 57.1866 14Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M43.038 22.2656H43.1134C44.8654 22.2656 45.6818 21.5379 45.6818 19.7424C45.6818 18.4531 44.9345 17.4249 43.6786 17.4249H42.0646C41.5811 17.4249 41.2922 17.0769 41.2922 16.4915C41.2922 16.0961 41.4115 15.6057 42.2028 15.6057H45.7321C45.8074 15.0283 45.8451 14.6644 45.9142 14.087H42.2468C40.5386 14.087 39.6783 14.9887 39.6783 16.4915C39.6783 17.9785 40.4256 18.7537 41.6816 18.7537H43.2955C43.779 18.7537 44.0679 19.2362 44.0679 19.7424C44.0679 20.0746 43.9486 20.7627 43.1636 20.7627H42.8936L37.7253 20.7469H36.7833C35.9858 20.7469 35.4269 20.1774 35.4269 18.8565V17.9469C35.4269 16.5706 35.8602 15.7164 36.7833 15.7164H38.3156C38.3847 15.1311 38.4286 14.7593 38.4914 14.2057H36.5824H36.4002C34.8366 14.2057 33.7564 15.5266 33.7188 17.8283V17.9153V18.8565C33.7564 21.1582 34.8366 22.2576 36.4002 22.2576H36.5824H37.9262L40.727 22.2656H42.3975H43.038Z%22 fill=%22%2327292D%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id=%22clip0_552_209%22%3E%3Crect width=%2250%22 height=%2221%22 fill=%22white%22 transform=%22translate(10 14)%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E",
   mastercard: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C33.1169 36.3704 30.0255 37.6119 26.6475 37.6119C19.1102 37.6119 13 31.4308 13 23.806C13 16.1811 19.1102 10 26.6475 10C30.0255 10 33.1169 11.2415 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3525 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3525 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23ED0006%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C38.4344 31.7816 40.2951 28.0136 40.2951 23.806C40.2951 19.5983 38.4344 15.8303 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3524 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3524 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23F9A000%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 13.2981C38.4344 15.8304 40.2951 19.5984 40.2951 23.806C40.2951 28.0136 38.4344 31.7816 35.5 34.3138C32.5657 31.7816 30.705 28.0136 30.705 23.806C30.705 19.5984 32.5657 15.8304 35.5 13.2981Z%22 fill=%22%23FF5E00%22/%3E%3C/svg%3E",
@@ -305,8 +305,8 @@ const B = A`
   ["tamara", "Tamara"],
   ["mastercard", "Mastercard"],
   ["googlepay", "Google Pay"]
-], N = ["mada", "applepay", "stcpay", "tabby", "mastercard"];
-function T(t, e) {
+], T = ["mada", "applepay", "stcpay", "tabby", "mastercard"];
+function z(t, e) {
   const i = `lp-star-${e.replace("#", "")}`;
   return a`<span class="stars" aria-hidden="true">
     ${[0, 1, 2, 3, 4].map((r) => {
@@ -326,21 +326,32 @@ function T(t, e) {
   })}
   </span>`;
 }
-function z() {
+function Y() {
   return Array.from(document.querySelectorAll("body *")).find((t) => /^SALLA-HERO(-|$)/.test(t.tagName));
 }
-function w(t, e = "start") {
+function H(t, e = "start") {
   var r;
   const i = (r = window.matchMedia) == null ? void 0 : r.call(window, "(prefers-reduced-motion: reduce)").matches;
   t.scrollIntoView({ behavior: i ? "auto" : "smooth", block: e });
 }
-function Y() {
+function j() {
   const t = document.querySelector("section.s-block--fast-checkout");
   if (t) return t;
   const e = document.querySelector("salla-mini-checkout-widget");
   return (e == null ? void 0 : e.closest("section")) ?? e;
 }
-function j(t, e) {
+function O() {
+  for (const t of Array.from(document.querySelectorAll("salla-quick-buy"))) {
+    const e = t.closest("div.fixed");
+    if (!e || e.offsetWidth === 0 || getComputedStyle(e).display === "none") continue;
+    const i = Array.from(e.querySelectorAll("button")).find(
+      (r) => !r.closest("salla-quick-buy") && r.offsetWidth > 0
+    );
+    if (i) return i;
+  }
+  return null;
+}
+function A(t, e) {
   if (!(e > 1)) return;
   const i = t.querySelector("salla-quantity-input");
   if (typeof (i == null ? void 0 : i.setValue) == "function") {
@@ -350,51 +361,65 @@ function j(t, e) {
   const r = t.querySelector('input[name="quantity"]');
   r && (r.value = String(e), r.dispatchEvent(new Event("input", { bubbles: !0 })), r.dispatchEvent(new Event("change", { bubbles: !0 })));
 }
-function O() {
+function G() {
   const t = document.getElementById("bundle-pro-widget");
   return t && t.childElementCount > 0 && t.offsetHeight > 0 ? t : null;
 }
-function G(t) {
-  const e = z(), i = e == null ? void 0 : e.dataset.wahajLink;
+function $(t) {
+  const e = Y(), i = e == null ? void 0 : e.dataset.wahajLink;
   if ((e == null ? void 0 : e.dataset.wahajAction) === "link" && i) {
     window.location.href = i;
     return;
   }
-  const r = O();
+  const r = G();
   if (r) {
-    w(r, "center");
+    H(r, "center");
     return;
   }
-  const n = Y();
+  const n = j();
   if (n) {
-    j(n, Number((e == null ? void 0 : e.dataset.wahajQty) || 1)), w(n);
+    A(n, Number((e == null ? void 0 : e.dataset.wahajQty) || 1)), H(n);
     return;
   }
-  e ? w(e) : window.scrollTo({ top: 0, behavior: "smooth" });
+  const s = O();
+  if (s) {
+    s.click();
+    const o = Number((e == null ? void 0 : e.dataset.wahajQty) || 1);
+    if (o > 1) {
+      let l = 0;
+      const u = window.setInterval(() => {
+        var h;
+        const C = (h = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : h.closest("div.fixed");
+        C != null && C.querySelector("salla-quantity-input") ? (window.clearInterval(u), A(C, o)) : ++l > 30 && window.clearInterval(u);
+      }, 100);
+    }
+    return;
+  }
+  e ? H(e) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-function $(t, e) {
-  const i = g(t.cta_color, "#1a8917"), r = V.map(([n]) => n).filter((n) => f(t[`pay_${n}`], N.includes(n)));
+function F(t, e) {
+  const i = m(t.cta_color, "#1a8917"), r = V.map(([n]) => n).filter((n) => g(t[`pay_${n}`], T.includes(n)));
   return {
-    enabled: f(t.show_cta, e.enabled ?? !0),
-    text: p(t.cta_text, e.text),
-    note: p(t.cta_note, ""),
+    enabled: g(t.show_cta, e.enabled ?? !0),
+    text: f(t.cta_text, e.text),
+    note: f(t.cta_note, ""),
     bg: i,
     fg: D(i),
-    action: E(t.cta_action, "scroll"),
-    link: q(t.cta_link),
-    showRating: f(t.show_rating, !0),
-    rating: M(t.rating_value, 4.8, 0, 5),
-    ratingCount: p(t.rating_count, "5000"),
-    starsColor: g(t.stars_color, "#f5a623"),
+    action: Z(t.cta_action, "scroll"),
+    link: S(t.cta_link),
+    showRating: g(t.show_rating, !0),
+    rating: q(t.rating_value, 4.8, 0, 5),
+    ratingCount: f(t.rating_count, "5000"),
+    starsColor: m(t.stars_color, "#f5a623"),
     payments: V.filter(([n]) => r.includes(n))
   };
 }
-function F(t, e = "") {
+function X(t, e = "") {
   if (!t.enabled) return c;
-  const i = `background:${t.bg};color:${t.fg}`, r = t.action === "link" && t.link ? a`<a class="cta-btn" style="${i}" href="${t.link}">${t.text}</a>` : a`<button class="cta-btn" type="button" style="${i}" @click=${() => G()}>${t.text}</button>`;
+  const i = `background:${t.bg};color:${t.fg}`, r = t.action === "link" && t.link ? a`<a class="cta-btn" style="${i}" href="${t.link}">${t.text}</a>` : a`<button class="cta-btn" type="button" style="${i}" @click=${() => $()}>${t.text}</button>`;
   return a`<div class="cta-block ${e}">
     ${t.showRating ? a`<div class="cta-rating">
-          ${T(t.rating, t.starsColor)}
+          ${z(t.rating, t.starsColor)}
           <span class="sr-only">${x("rating", { value: t.rating })}</span>
           <strong aria-hidden="true">${t.rating}</strong>
           ${t.ratingCount ? a`<span>· ${x("reviews", { count: t.ratingCount })}</span>` : c}
@@ -403,7 +428,7 @@ function F(t, e = "") {
     ${t.note ? a`<p class="cta-note">${t.note}</p>` : c}
     ${t.payments.length ? a`<ul class="pay" aria-label="${x("securePayment")}">
           ${t.payments.map(
-    ([n, l]) => a`<li><img src="${W[n]}" alt="${l}" loading="lazy" decoding="async" /></li>`
+    ([n, s]) => a`<li><img src="${N[n]}" alt="${s}" loading="lazy" decoding="async" /></li>`
   )}
         </ul>` : c}
   </div>`;
@@ -414,27 +439,27 @@ a`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 a`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`;
-const X = () => [
-  { q: o("كم تستغرق مدة الشحن؟"), a: o("من يوم إلى ثلاثة أيام عمل داخل المملكة، ويصلك رابط لتتبّع الطلب.") },
-  { q: o("هل يمكنني إرجاع المنتج؟"), a: o("نعم، يمكنك الإرجاع خلال 14 يوماً من الاستلام إذا كان المنتج بحالته الأصلية.") },
-  { q: o("ما طرق الدفع المتاحة؟"), a: o("مدى، Apple Pay، البطاقات البنكية، والتقسيط عبر تابي وتمارا.") },
-  { q: o("هل المنتج أصلي؟"), a: o("جميع منتجاتنا أصلية 100% ومضمونة من المصدر.") },
-  { q: o("كيف أتواصل معكم؟"), a: o("عبر واتساب أو الدردشة في المتجر، وفريقنا يرد خلال دقائق.") }
-], y = class y extends Z {
+const I = () => [
+  { q: d("كم تستغرق مدة الشحن؟"), a: d("من يوم إلى ثلاثة أيام عمل داخل المملكة، ويصلك رابط لتتبّع الطلب.") },
+  { q: d("هل يمكنني إرجاع المنتج؟"), a: d("نعم، يمكنك الإرجاع خلال 14 يوماً من الاستلام إذا كان المنتج بحالته الأصلية.") },
+  { q: d("ما طرق الدفع المتاحة؟"), a: d("مدى، Apple Pay، البطاقات البنكية، والتقسيط عبر تابي وتمارا.") },
+  { q: d("هل المنتج أصلي؟"), a: d("جميع منتجاتنا أصلية 100% ومضمونة من المصدر.") },
+  { q: d("كيف أتواصل معكم؟"), a: d("عبر واتساب أو الدردشة في المتجر، وفريقنا يرد خلال دقائق.") }
+], b = class b extends k {
   constructor() {
     super(), this.open = -1;
   }
   get data() {
     const e = this.config || {}, i = P(e.faq);
     return {
-      bg: g(e.bg_color, "#ffffff"),
-      accent: g(e.accent_color, "#1a8917"),
-      title: p(e.heading, o("الأسئلة الشائعة")),
-      subtitle: p(e.subheading, o("جمعنا لك إجابات أكثر الأسئلة التي تصلنا. لم تجد إجابتك؟ تواصل معنا في أي وقت.")),
-      stacked: E(e.layout) === "stacked",
-      firstOpen: f(e.first_open, !1),
-      items: e.faq !== void 0 && e.faq !== null ? i.map((r) => ({ q: C(L(r, "faq", "q")).trim(), a: C(L(r, "faq", "a")).trim() })).filter((r) => r.q && r.a) : X(),
-      cta: $(e, { text: o("اطلب الآن"), enabled: !1 })
+      bg: m(e.bg_color, "#ffffff"),
+      accent: m(e.accent_color, "#1a8917"),
+      title: f(e.heading, d("الأسئلة الشائعة")),
+      subtitle: f(e.subheading, d("جمعنا لك إجابات أكثر الأسئلة التي تصلنا. لم تجد إجابتك؟ تواصل معنا في أي وقت.")),
+      stacked: Z(e.layout) === "stacked",
+      firstOpen: g(e.first_open, !1),
+      items: e.faq !== void 0 && e.faq !== null ? i.map((r) => ({ q: p(L(r, "faq", "q")).trim(), a: p(L(r, "faq", "a")).trim() })).filter((r) => r.q && r.a) : I(),
+      cta: F(e, { text: d("اطلب الآن"), enabled: !1 })
     };
   }
   toggle(e) {
@@ -443,7 +468,7 @@ const X = () => [
   render() {
     const e = this.data;
     if (!e.items.length) return c;
-    const i = k(), r = this.open === -1 ? e.firstOpen ? 0 : -1 : this.open, n = "faq";
+    const i = M(), r = this.open === -1 ? e.firstOpen ? 0 : -1 : this.open, n = "faq";
     return a`
       <section class="section ${i}" dir="${i}" style="background:${e.bg};--accent:${e.accent}" aria-label="${e.title || c}">
         <div class="container">
@@ -453,36 +478,36 @@ const X = () => [
                   ${e.subtitle ? a`<p>${e.subtitle}</p>` : c}
                 </div>` : c}
             <div class="list">
-              ${e.items.map((l, s) => {
-      const d = r === s;
-      return a`<div class="item ${d ? "open" : ""}">
+              ${e.items.map((s, o) => {
+      const l = r === o;
+      return a`<div class="item ${l ? "open" : ""}">
                   <h3 style="margin:0;font-size:inherit">
                     <button
                       class="q"
                       type="button"
-                      id="${n}-q-${s}"
-                      aria-expanded="${d}"
-                      aria-controls="${n}-a-${s}"
-                      @click=${() => this.toggle(s)}
+                      id="${n}-q-${o}"
+                      aria-expanded="${l}"
+                      aria-controls="${n}-a-${o}"
+                      @click=${() => this.toggle(o)}
                     >
                       <span class="sign" aria-hidden="true"></span>
-                      <span>${l.q}</span>
+                      <span>${s.q}</span>
                     </button>
                   </h3>
-                  <div class="a" id="${n}-a-${s}" role="region" aria-labelledby="${n}-q-${s}" ?hidden=${!d}>${l.a}</div>
+                  <div class="a" id="${n}-a-${o}" role="region" aria-labelledby="${n}-q-${o}" ?hidden=${!l}>${s.a}</div>
                 </div>`;
     })}
             </div>
           </div>
-          ${F(e.cta)}
+          ${X(e.cta)}
         </div>
       </section>
     `;
   }
 };
-y.properties = { config: { type: Object }, open: { state: !0 } }, y.styles = [
-  B,
-  A`
+b.properties = { config: { type: Object }, open: { state: !0 } }, b.styles = [
+  W,
+  E`
       .layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 3.5rem; align-items: start; }
       .layout.stacked { grid-template-columns: 1fr; max-width: 820px; margin-inline: auto; gap: 1.5rem; }
       .intro h2 { margin: 0 0 0.75rem; font-size: 2rem; line-height: 1.3; font-weight: 700; color: var(--lp-heading); }
@@ -517,8 +542,8 @@ y.properties = { config: { type: Object }, open: { state: !0 } }, y.styles = [
       }
     `
 ];
-let m = y;
-typeof m < "u" && m.registerSallaComponent("salla-lp-faq");
+let y = b;
+typeof y < "u" && y.registerSallaComponent("salla-lp-faq");
 export {
-  m as default
+  y as default
 };

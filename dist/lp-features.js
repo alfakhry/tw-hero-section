@@ -1,15 +1,15 @@
-import { css as L, html as a, nothing as o, LitElement as S } from "lit";
-function w() {
-  var i, r, n, l, c, u, p, g, A;
-  const e = window, t = ((n = (r = (i = e.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : n.call(r)) || ((u = (c = (l = e.Salla) == null ? void 0 : l.lang) == null ? void 0 : c.getLocale) == null ? void 0 : u.call(c)) || ((A = (g = (p = e.salla) == null ? void 0 : p.config) == null ? void 0 : g.get) == null ? void 0 : A.call(g, "user.language_code"));
-  return String(t || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
+import { css as V, html as a, nothing as o, LitElement as D } from "lit";
+function v() {
+  var i, r, n, s, d, c, u, C, m;
+  const t = window, e = ((n = (r = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : n.call(r)) || ((c = (d = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : d.getLocale) == null ? void 0 : c.call(d)) || ((m = (C = (u = t.salla) == null ? void 0 : u.config) == null ? void 0 : C.get) == null ? void 0 : m.call(C, "user.language_code"));
+  return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
-function D() {
-  var t;
-  const e = (document.documentElement.getAttribute("dir") || ((t = document.body) == null ? void 0 : t.getAttribute("dir")) || "").toLowerCase();
-  return e === "rtl" || e === "ltr" ? e : ["ar", "he", "fa", "ur"].includes(w()) ? "rtl" : "ltr";
+function B() {
+  var e;
+  const t = (document.documentElement.getAttribute("dir") || ((e = document.body) == null ? void 0 : e.getAttribute("dir")) || "").toLowerCase();
+  return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(v()) ? "rtl" : "ltr";
 }
-const v = {
+const x = {
   ar: {
     previous: "السابق",
     next: "التالي",
@@ -61,76 +61,76 @@ const v = {
     save: "Save"
   }
 };
-function x(e, t = {}) {
-  let r = (v[w()] || v.en)[e] ?? v.en[e] ?? e;
-  return Object.entries(t).forEach(([n, l]) => r = r.replace(`{${n}}`, String(l))), r;
+function H(t, e = {}) {
+  let r = (x[v()] || x.en)[t] ?? x.en[t] ?? t;
+  return Object.entries(e).forEach(([n, s]) => r = r.replace(`{${n}}`, String(s))), r;
 }
-function d(e) {
-  if (e == null) return "";
-  if (typeof e == "string") return e;
-  if (typeof e == "number") return String(e);
-  if (typeof e == "object") {
-    const t = e;
-    return t[w()] || t.ar || t.en || Object.values(t).find((i) => typeof i == "string" && i) || "";
+function p(t) {
+  if (t == null) return "";
+  if (typeof t == "string") return t;
+  if (typeof t == "number") return String(t);
+  if (typeof t == "object") {
+    const e = t;
+    return e[v()] || e.ar || e.en || Object.values(e).find((i) => typeof i == "string" && i) || "";
   }
   return "";
 }
-function C(e, t) {
-  return e == null ? t : d(e).trim();
+function h(t, e) {
+  return t == null ? e : p(t).trim();
 }
-function f(e, t) {
-  return e == null || e === "" ? t : Array.isArray(e) ? e.length > 0 : !(e === !1 || e === 0 || e === "0" || e === "false");
+function y(t, e) {
+  return t == null || t === "" ? e : Array.isArray(t) ? t.length > 0 : !(t === !1 || t === 0 || t === "0" || t === "false");
 }
-function h(e, t) {
-  const i = d(e).trim();
-  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(i) ? i : t;
+function f(t, e) {
+  const i = p(t).trim();
+  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(i) ? i : e;
 }
-function B(e, t, i = -1 / 0, r = 1 / 0) {
-  const n = Number.parseFloat(d(e));
-  return Number.isFinite(n) ? Math.min(r, Math.max(i, n)) : t;
+function W(t, e, i = -1 / 0, r = 1 / 0) {
+  const n = Number.parseFloat(p(t));
+  return Number.isFinite(n) ? Math.min(r, Math.max(i, n)) : e;
 }
-function k(e, t) {
-  const i = Array.isArray(e) ? e[0] : e;
+function M(t, e) {
+  const i = Array.isArray(t) ? t[0] : t;
   if (i && typeof i == "object") {
     const r = i.value ?? i.key ?? i.id;
-    return r ? String(r) : t;
+    return r ? String(r) : e;
   }
-  return i ? String(i) : t;
+  return i ? String(i) : e;
 }
-function W(e) {
-  return Array.isArray(e) ? e.filter((t) => t && typeof t == "object") : [];
+function q(t) {
+  return Array.isArray(t) ? t.filter((e) => e && typeof e == "object") : [];
 }
-function m(e, t, i) {
-  if (e[i] !== void 0 && e[i] !== "") return e[i];
-  const r = e[`${t}.${i}`];
-  return r !== void 0 ? r : e[i];
+function g(t, e, i) {
+  if (t[i] !== void 0 && t[i] !== "") return t[i];
+  const r = t[`${e}.${i}`];
+  return r !== void 0 ? r : t[i];
 }
-function V(e) {
-  const t = d(e).trim();
-  if (!t) return "";
-  if (t.startsWith("#")) return t;
-  if (t.startsWith("/")) return /^\/[\/\\]/.test(t) ? "" : t;
+function A(t) {
+  const e = p(t).trim();
+  if (!e) return "";
+  if (e.startsWith("#")) return e;
+  if (e.startsWith("/")) return /^\/[\/\\]/.test(e) ? "" : e;
   try {
-    const i = new URL(t);
+    const i = new URL(e);
     return i.protocol === "https:" || i.protocol === "http:" ? i.href : "";
   } catch {
     return "";
   }
 }
-function M(e, t) {
-  let i = e.replace("#", "");
+function S(t, e) {
+  let i = t.replace("#", "");
   i.length === 3 && (i = i.split("").map((n) => n + n).join(""));
   const r = Number.parseInt(i, 16);
-  return `rgba(${r >> 16 & 255},${r >> 8 & 255},${r & 255},${t})`;
+  return `rgba(${r >> 16 & 255},${r >> 8 & 255},${r & 255},${e})`;
 }
-function N(e) {
-  let t = e.replace("#", "");
-  t.length === 3 && (t = t.split("").map((u) => u + u).join(""));
-  const i = Number.parseInt(t, 16), [r, n, l] = [i >> 16 & 255, i >> 8 & 255, i & 255].map((u) => {
-    const p = u / 255;
-    return p <= 0.03928 ? p / 12.92 : ((p + 0.055) / 1.055) ** 2.4;
+function N(t) {
+  let e = t.replace("#", "");
+  e.length === 3 && (e = e.split("").map((c) => c + c).join(""));
+  const i = Number.parseInt(e, 16), [r, n, s] = [i >> 16 & 255, i >> 8 & 255, i & 255].map((c) => {
+    const u = c / 255;
+    return u <= 0.03928 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * n + 0.0722 * l > 0.45 ? "#111827" : "#ffffff";
+  return 0.2126 * r + 0.7152 * n + 0.0722 * s > 0.45 ? "#111827" : "#ffffff";
 }
 const P = "https://cdn.salla.network/images/placeholder.png", T = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
@@ -214,10 +214,10 @@ Elegant gift wrapping`,
   "عبوة مقاومة للتسريب": "Leak-proof pack",
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
-function s(e) {
-  return w() === "ar" ? e : T[e] ?? e;
+function l(t) {
+  return v() === "ar" ? t : T[t] ?? t;
 }
-const z = L`
+const z = V`
   :host {
     display: block;
     font-family: inherit;
@@ -312,15 +312,15 @@ const z = L`
   ["mastercard", "Mastercard"],
   ["googlepay", "Google Pay"]
 ], j = ["mada", "applepay", "stcpay", "tabby", "mastercard"];
-function Y(e, t) {
-  const i = `lp-star-${t.replace("#", "")}`;
+function Y(t, e) {
+  const i = `lp-star-${e.replace("#", "")}`;
   return a`<span class="stars" aria-hidden="true">
     ${[0, 1, 2, 3, 4].map((r) => {
-    const n = Math.round(Math.max(0, Math.min(1, e - r)) * 100);
+    const n = Math.round(Math.max(0, Math.min(1, t - r)) * 100);
     return a`<svg viewBox="0 0 20 20">
         <defs>
           <linearGradient id="${i}-${n}">
-            <stop offset="${n}%" stop-color="${t}"></stop>
+            <stop offset="${n}%" stop-color="${e}"></stop>
             <stop offset="${n}%" stop-color="#d1d5db"></stop>
           </linearGradient>
         </defs>
@@ -332,84 +332,109 @@ function Y(e, t) {
   })}
   </span>`;
 }
-function q() {
-  return Array.from(document.querySelectorAll("body *")).find((e) => /^SALLA-HERO(-|$)/.test(e.tagName));
+function O() {
+  return Array.from(document.querySelectorAll("body *")).find((t) => /^SALLA-HERO(-|$)/.test(t.tagName));
 }
-function H(e, t = "start") {
+function L(t, e = "start") {
   var r;
   const i = (r = window.matchMedia) == null ? void 0 : r.call(window, "(prefers-reduced-motion: reduce)").matches;
-  e.scrollIntoView({ behavior: i ? "auto" : "smooth", block: t });
+  t.scrollIntoView({ behavior: i ? "auto" : "smooth", block: e });
 }
-function O() {
-  const e = document.querySelector("section.s-block--fast-checkout");
-  if (e) return e;
-  const t = document.querySelector("salla-mini-checkout-widget");
-  return (t == null ? void 0 : t.closest("section")) ?? t;
-}
-function G(e, t) {
-  if (!(t > 1)) return;
-  const i = e.querySelector("salla-quantity-input");
-  if (typeof (i == null ? void 0 : i.setValue) == "function") {
-    i.setValue(t);
-    return;
-  }
-  const r = e.querySelector('input[name="quantity"]');
-  r && (r.value = String(t), r.dispatchEvent(new Event("input", { bubbles: !0 })), r.dispatchEvent(new Event("change", { bubbles: !0 })));
+function G() {
+  const t = document.querySelector("section.s-block--fast-checkout");
+  if (t) return t;
+  const e = document.querySelector("salla-mini-checkout-widget");
+  return (e == null ? void 0 : e.closest("section")) ?? e;
 }
 function F() {
-  const e = document.getElementById("bundle-pro-widget");
-  return e && e.childElementCount > 0 && e.offsetHeight > 0 ? e : null;
+  for (const t of Array.from(document.querySelectorAll("salla-quick-buy"))) {
+    const e = t.closest("div.fixed");
+    if (!e || e.offsetWidth === 0 || getComputedStyle(e).display === "none") continue;
+    const i = Array.from(e.querySelectorAll("button")).find(
+      (r) => !r.closest("salla-quick-buy") && r.offsetWidth > 0
+    );
+    if (i) return i;
+  }
+  return null;
 }
-function X(e) {
-  const t = q(), i = t == null ? void 0 : t.dataset.wahajLink;
-  if ((t == null ? void 0 : t.dataset.wahajAction) === "link" && i) {
+function Z(t, e) {
+  if (!(e > 1)) return;
+  const i = t.querySelector("salla-quantity-input");
+  if (typeof (i == null ? void 0 : i.setValue) == "function") {
+    i.setValue(e);
+    return;
+  }
+  const r = t.querySelector('input[name="quantity"]');
+  r && (r.value = String(e), r.dispatchEvent(new Event("input", { bubbles: !0 })), r.dispatchEvent(new Event("change", { bubbles: !0 })));
+}
+function I() {
+  const t = document.getElementById("bundle-pro-widget");
+  return t && t.childElementCount > 0 && t.offsetHeight > 0 ? t : null;
+}
+function X(t) {
+  const e = O(), i = e == null ? void 0 : e.dataset.wahajLink;
+  if ((e == null ? void 0 : e.dataset.wahajAction) === "link" && i) {
     window.location.href = i;
     return;
   }
-  const r = F();
+  const r = I();
   if (r) {
-    H(r, "center");
+    L(r, "center");
     return;
   }
-  const n = O();
+  const n = G();
   if (n) {
-    G(n, Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), H(n);
+    Z(n, Number((e == null ? void 0 : e.dataset.wahajQty) || 1)), L(n);
     return;
   }
-  t ? H(t) : window.scrollTo({ top: 0, behavior: "smooth" });
+  const s = F();
+  if (s) {
+    s.click();
+    const d = Number((e == null ? void 0 : e.dataset.wahajQty) || 1);
+    if (d > 1) {
+      let c = 0;
+      const u = window.setInterval(() => {
+        var m;
+        const C = (m = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : m.closest("div.fixed");
+        C != null && C.querySelector("salla-quantity-input") ? (window.clearInterval(u), Z(C, d)) : ++c > 30 && window.clearInterval(u);
+      }, 100);
+    }
+    return;
+  }
+  e ? L(e) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-function I(e, t) {
-  const i = h(e.cta_color, "#1a8917"), r = E.map(([n]) => n).filter((n) => f(e[`pay_${n}`], j.includes(n)));
+function R(t, e) {
+  const i = f(t.cta_color, "#1a8917"), r = E.map(([n]) => n).filter((n) => y(t[`pay_${n}`], j.includes(n)));
   return {
-    enabled: f(e.show_cta, t.enabled ?? !0),
-    text: C(e.cta_text, t.text),
-    note: C(e.cta_note, ""),
+    enabled: y(t.show_cta, e.enabled ?? !0),
+    text: h(t.cta_text, e.text),
+    note: h(t.cta_note, ""),
     bg: i,
     fg: N(i),
-    action: k(e.cta_action, "scroll"),
-    link: V(e.cta_link),
-    showRating: f(e.show_rating, !0),
-    rating: B(e.rating_value, 4.8, 0, 5),
-    ratingCount: C(e.rating_count, "5000"),
-    starsColor: h(e.stars_color, "#f5a623"),
+    action: M(t.cta_action, "scroll"),
+    link: A(t.cta_link),
+    showRating: y(t.show_rating, !0),
+    rating: W(t.rating_value, 4.8, 0, 5),
+    ratingCount: h(t.rating_count, "5000"),
+    starsColor: f(t.stars_color, "#f5a623"),
     payments: E.filter(([n]) => r.includes(n))
   };
 }
-function R(e, t = "") {
-  if (!e.enabled) return o;
-  const i = `background:${e.bg};color:${e.fg}`, r = e.action === "link" && e.link ? a`<a class="cta-btn" style="${i}" href="${e.link}">${e.text}</a>` : a`<button class="cta-btn" type="button" style="${i}" @click=${() => X()}>${e.text}</button>`;
-  return a`<div class="cta-block ${t}">
-    ${e.showRating ? a`<div class="cta-rating">
-          ${Y(e.rating, e.starsColor)}
-          <span class="sr-only">${x("rating", { value: e.rating })}</span>
-          <strong aria-hidden="true">${e.rating}</strong>
-          ${e.ratingCount ? a`<span>· ${x("reviews", { count: e.ratingCount })}</span>` : o}
+function Q(t, e = "") {
+  if (!t.enabled) return o;
+  const i = `background:${t.bg};color:${t.fg}`, r = t.action === "link" && t.link ? a`<a class="cta-btn" style="${i}" href="${t.link}">${t.text}</a>` : a`<button class="cta-btn" type="button" style="${i}" @click=${() => X()}>${t.text}</button>`;
+  return a`<div class="cta-block ${e}">
+    ${t.showRating ? a`<div class="cta-rating">
+          ${Y(t.rating, t.starsColor)}
+          <span class="sr-only">${H("rating", { value: t.rating })}</span>
+          <strong aria-hidden="true">${t.rating}</strong>
+          ${t.ratingCount ? a`<span>· ${H("reviews", { count: t.ratingCount })}</span>` : o}
         </div>` : o}
     ${r}
-    ${e.note ? a`<p class="cta-note">${e.note}</p>` : o}
-    ${e.payments.length ? a`<ul class="pay" aria-label="${x("securePayment")}">
-          ${e.payments.map(
-    ([n, l]) => a`<li><img src="${$[n]}" alt="${l}" loading="lazy" decoding="async" /></li>`
+    ${t.note ? a`<p class="cta-note">${t.note}</p>` : o}
+    ${t.payments.length ? a`<ul class="pay" aria-label="${H("securePayment")}">
+          ${t.payments.map(
+    ([n, s]) => a`<li><img src="${$[n]}" alt="${s}" loading="lazy" decoding="async" /></li>`
   )}
         </ul>` : o}
   </div>`;
@@ -420,22 +445,22 @@ a`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 a`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`;
-function U(e, t, i) {
-  return e == null ? i : W(e).map((n) => ({
-    image: V(m(n, t, "image")),
-    title: d(m(n, t, "title")).trim(),
-    text: d(m(n, t, "text")).trim(),
-    points: d(m(n, t, "points")).split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+function U(t, e, i) {
+  return t == null ? i : q(t).map((n) => ({
+    image: A(g(n, e, "image")),
+    title: p(g(n, e, "title")).trim(),
+    text: p(g(n, e, "text")).trim(),
+    points: p(g(n, e, "points")).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
   })).filter((n) => n.title || n.text || n.image);
 }
-function Z(e) {
-  return k(e, "end") === "start" ? "start" : "end";
+function k(t) {
+  return M(t, "end") === "start" ? "start" : "end";
 }
-function Q(e, t, i) {
+function J(t, e, i) {
   return a`<div class="rows">
-    ${e.map((r, n) => {
-    const l = n % 2 === 0 == (t === "start");
-    return a`<article class="row ${l ? "img-start" : "img-end"}">
+    ${t.map((r, n) => {
+    const s = n % 2 === 0 == (e === "start");
+    return a`<article class="row ${s ? "img-start" : "img-end"}">
         <div class="row-media">
           <img src="${r.image || P}" alt="${r.title}" loading="lazy" decoding="async" />
         </div>
@@ -444,7 +469,7 @@ function Q(e, t, i) {
           ${r.text ? a`<p>${r.text}</p>` : o}
           ${r.points.length ? a`<ul class="checks">
                 ${r.points.map(
-      (c) => a`<li><span class="tick" style="color:${i};background:${M(i, 0.12)}" aria-hidden="true">✓</span>${c}</li>`
+      (d) => a`<li><span class="tick" style="color:${i};background:${S(i, 0.12)}" aria-hidden="true">✓</span>${d}</li>`
     )}
               </ul>` : o}
         </div>
@@ -452,7 +477,7 @@ function Q(e, t, i) {
   })}
   </div>`;
 }
-const J = L`
+const _ = V`
   .rows { display: flex; flex-direction: column; gap: 2.5rem; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
   .row.img-end .row-media { order: 2; }
@@ -472,61 +497,61 @@ const J = L`
     .row.img-end .row-media { order: 0; }
     .row-body h3 { font-size: 1.25rem; }
   }
-`, _ = () => [
+`, K = () => [
   {
     image: "",
-    title: s("تصميم عملي يرافقك في كل مكان"),
-    text: s("حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج."),
-    points: [s("عبوة مقاومة للتسريب"), s("سهل الحمل والاستخدام")]
+    title: l("تصميم عملي يرافقك في كل مكان"),
+    text: l("حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج."),
+    points: [l("عبوة مقاومة للتسريب"), l("سهل الحمل والاستخدام")]
   },
   {
     image: "",
-    title: s("جودة مختبرة قبل أن تصلك"),
-    text: s("كل دفعة تمر بفحص جودة دقيق لتحصل على نفس التجربة في كل مرة."),
-    points: [s("فحص جودة لكل دفعة"), s("مصنوع وفق أعلى المعايير")]
+    title: l("جودة مختبرة قبل أن تصلك"),
+    text: l("كل دفعة تمر بفحص جودة دقيق لتحصل على نفس التجربة في كل مرة."),
+    points: [l("فحص جودة لكل دفعة"), l("مصنوع وفق أعلى المعايير")]
   }
-], K = () => s(`عبوة المنتج الأساسية
+], e2 = () => l(`عبوة المنتج الأساسية
 عيّنة إضافية مجانية
 دليل الاستخدام
-تغليف هدية أنيق`), b = class b extends S {
+تغليف هدية أنيق`), w = class w extends D {
   get data() {
-    const t = this.config || {}, i = h(t.accent_color, "#1a8917");
+    const e = this.config || {}, i = f(e.accent_color, "#1a8917");
     return {
-      bg: h(t.bg_color, "#ffffff"),
+      bg: f(e.bg_color, "#ffffff"),
       accent: i,
-      title: C(t.heading, s("مزايا تصنع الفرق")),
-      subtitle: C(t.subheading, s("صُمّم بعناية ليمنحك أفضل تجربة ممكنة.")),
-      first: Z(t.first_image_side),
-      rows: U(t.features, "features", _()),
+      title: h(e.heading, l("مزايا تصنع الفرق")),
+      subtitle: h(e.subheading, l("صُمّم بعناية ليمنحك أفضل تجربة ممكنة.")),
+      first: k(e.first_image_side),
+      rows: U(e.features, "features", K()),
       included: {
-        enabled: f(t.show_included, !0),
-        bg: h(t.included_bg_color, "#f4f4f5"),
-        title: C(t.included_title, s("ماذا يوجد داخل العلبة؟")),
-        text: C(t.included_text, s("كل ما تحتاجه لتبدأ مباشرة بعد الاستلام.")),
-        items: (t.included_items === void 0 || t.included_items === null ? K() : d(t.included_items)).split(/\r?\n/).map((r) => r.trim()).filter(Boolean),
-        image: V(t.included_image) || P,
-        imageStart: Z(t.included_image_side) === "start"
+        enabled: y(e.show_included, !0),
+        bg: f(e.included_bg_color, "#f4f4f5"),
+        title: h(e.included_title, l("ماذا يوجد داخل العلبة؟")),
+        text: h(e.included_text, l("كل ما تحتاجه لتبدأ مباشرة بعد الاستلام.")),
+        items: (e.included_items === void 0 || e.included_items === null ? e2() : p(e.included_items)).split(/\r?\n/).map((r) => r.trim()).filter(Boolean),
+        image: A(e.included_image) || P,
+        imageStart: k(e.included_image_side) === "start"
       },
-      cta: I(t, { text: s("اطلب الآن") })
+      cta: R(e, { text: l("اطلب الآن") })
     };
   }
   render() {
-    const t = this.data, i = t.included;
+    const e = this.data, i = e.included;
     return a`
-      <section class="section" dir="${D()}" style="background:${t.bg}" aria-label="${t.title || o}">
+      <section class="section" dir="${B()}" style="background:${e.bg}" aria-label="${e.title || o}">
         <div class="container">
-          ${t.title || t.subtitle ? a`<div class="head">
-                ${t.title ? a`<h2>${t.title}</h2>` : o}
-                ${t.subtitle ? a`<p>${t.subtitle}</p>` : o}
+          ${e.title || e.subtitle ? a`<div class="head">
+                ${e.title ? a`<h2>${e.title}</h2>` : o}
+                ${e.subtitle ? a`<p>${e.subtitle}</p>` : o}
               </div>` : o}
-          ${t.rows.length ? Q(t.rows, t.first, t.accent) : o}
+          ${e.rows.length ? J(e.rows, e.first, e.accent) : o}
           ${i.enabled ? a`<div class="included ${i.imageStart ? "img-start" : ""}" style="background:${i.bg}">
                 <div>
                   ${i.title ? a`<h3>${i.title}</h3>` : o}
                   ${i.text ? a`<p>${i.text}</p>` : o}
                   ${i.items.length ? a`<ul class="checks">
                         ${i.items.map(
-      (r) => a`<li><span class="tick" style="color:${t.accent};background:${M(t.accent, 0.12)}" aria-hidden="true">✓</span>${r}</li>`
+      (r) => a`<li><span class="tick" style="color:${e.accent};background:${S(e.accent, 0.12)}" aria-hidden="true">✓</span>${r}</li>`
     )}
                       </ul>` : o}
                 </div>
@@ -534,16 +559,16 @@ const J = L`
                   <img src="${i.image}" alt="${i.title}" loading="lazy" decoding="async" />
                 </div>
               </div>` : o}
-          ${R(t.cta)}
+          ${Q(e.cta)}
         </div>
       </section>
     `;
   }
 };
-b.properties = { config: { type: Object } }, b.styles = [
+w.properties = { config: { type: Object } }, w.styles = [
   z,
-  J,
-  L`
+  _,
+  V`
       .included {
         display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
         margin-top: 3.5rem; padding: 2.25rem; border-radius: var(--lp-radius);
@@ -559,8 +584,8 @@ b.properties = { config: { type: Object } }, b.styles = [
       }
     `
 ];
-let y = b;
-typeof y < "u" && y.registerSallaComponent("salla-lp-features");
+let b = w;
+typeof b < "u" && b.registerSallaComponent("salla-lp-features");
 export {
-  y as default
+  b as default
 };

@@ -1,7 +1,7 @@
 import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing, render, type TemplateResult } from "lit";
 import { PAYMENTS } from "../../shared/payments";
-import { bundlesWidget, chevron, chevronNext, goToPurchase, quickBuySection, stars } from "../../shared/cta";
+import { bundlesWidget, chevron, chevronNext, goToPurchase, hasQuickBuy, stars } from "../../shared/cta";
 import { TRUST_ICONS, personIcon } from "../../shared/icons";
 import {
   PLACEHOLDER_IMAGE,
@@ -330,7 +330,7 @@ export default class Hero extends LitElement {
     const quantity = this.selectedQuantity(form);
     // Product landing page: "buy now" takes the customer to Salla's quick-buy section, which handles
     // options, login and payment. (Bundles app offers are added by the app itself, see watchBundleAdd.)
-    if (c.ctaAction === "buy_now" && !bundlesWidget() && quickBuySection()) {
+    if (c.ctaAction === "buy_now" && !bundlesWidget() && hasQuickBuy()) {
       goToPurchase(quantity);
       return;
     }
@@ -403,7 +403,7 @@ export default class Hero extends LitElement {
       window.location.href = c.ctaLink;
       return;
     }
-    if (quickBuySection()) {
+    if (hasQuickBuy()) {
       const i = this.tierIndex();
       goToPurchase(i >= 0 ? c.tiers[i].qty : 1);
       return;

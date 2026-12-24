@@ -59,6 +59,27 @@ export function quickBuySection(): HTMLElement | null {
   return (widget?.closest("section") as HTMLElement | null) ?? widget;
 }
 
+/**
+ * On phones Salla shows no quick-buy section: it has a sticky bar at the bottom whose buy button
+ * opens a bottom sheet with the quantity, login and payment. This finds that button.
+ */
+export function quickBuyMobileButton(): HTMLElement | null {
+  for (const qb of Array.from(document.querySelectorAll("salla-quick-buy"))) {
+    const bar = qb.closest<HTMLElement>("div.fixed");
+    if (!bar || bar.offsetWidth === 0 || getComputedStyle(bar).display === "none") continue;
+    const btn = Array.from(bar.querySelectorAll<HTMLElement>("button")).find(
+      (b) => !b.closest("salla-quick-buy") && b.offsetWidth > 0
+    );
+    if (btn) return btn;
+  }
+  return null;
+}
+
+/** Salla's quick buy is on this page: the section (desktop) or the sticky bar (phones). */
+export function hasQuickBuy(): boolean {
+  return !!(quickBuySection() || quickBuyMobileButton());
+}
+
 /** Puts the chosen quantity into Salla's quick-buy section (its own quantity control). */
 function setQuickBuyQuantity(section: HTMLElement, qty: number) {
   if (!(qty > 1)) return;
@@ -105,6 +126,23 @@ export function goToPurchase(qty?: number) {
   if (section) {
     setQuickBuyQuantity(section, qty ?? Number(hero?.dataset.wahajQty || 1));
     scrollTo(section);
+    return;
+  }
+  const mobile = quickBuyMobileButton();
+  if (mobile) {
+    mobile.click();
+    // The sheet builds its quantity control when it opens: set the quantity once it is there.
+    const want = qty ?? Number(hero?.dataset.wahajQty || 1);
+    if (want > 1) {
+      let tries = 0;
+      const t = window.setInterval(() => {
+        const sheet = document.querySelector("salla-mini-checkout-widget")?.closest<HTMLElement>("div.fixed");
+        if (sheet?.querySelector("salla-quantity-input")) {
+          window.clearInterval(t);
+          setQuickBuyQuantity(sheet, want);
+        } else if (++tries > 30) window.clearInterval(t);
+      }, 100);
+    }
     return;
   }
   if (hero) scrollTo(hero);

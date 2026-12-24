@@ -1,15 +1,15 @@
-import { html as s, LitElement as i2, render as r2, nothing as u, css as a2 } from "lit";
-function S() {
-  var e, i, a, l, n, o, d, c, h;
-  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((o = (n = (l = r.Salla) == null ? void 0 : l.lang) == null ? void 0 : n.getLocale) == null ? void 0 : o.call(n)) || ((h = (c = (d = r.salla) == null ? void 0 : d.config) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "user.language_code"));
+import { html as l, LitElement as o2, render as n2, nothing as u, css as s2 } from "lit";
+function Z() {
+  var e, i, a, s, o, n, d, c, p;
+  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((n = (o = (s = r.Salla) == null ? void 0 : s.lang) == null ? void 0 : o.getLocale) == null ? void 0 : n.call(o)) || ((p = (c = (d = r.salla) == null ? void 0 : d.config) == null ? void 0 : c.get) == null ? void 0 : p.call(c, "user.language_code"));
   return String(t || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
 function I() {
   var t;
   const r = (document.documentElement.getAttribute("dir") || ((t = document.body) == null ? void 0 : t.getAttribute("dir")) || "").toLowerCase();
-  return r === "rtl" || r === "ltr" ? r : ["ar", "he", "fa", "ur"].includes(S()) ? "rtl" : "ltr";
+  return r === "rtl" || r === "ltr" ? r : ["ar", "he", "fa", "ur"].includes(Z()) ? "rtl" : "ltr";
 }
-const P = {
+const q = {
   ar: {
     previous: "السابق",
     next: "التالي",
@@ -62,28 +62,28 @@ const P = {
   }
 };
 function w(r, t = {}) {
-  let i = (P[S()] || P.en)[r] ?? P.en[r] ?? r;
-  return Object.entries(t).forEach(([a, l]) => i = i.replace(`{${a}}`, String(l))), i;
+  let i = (q[Z()] || q.en)[r] ?? q.en[r] ?? r;
+  return Object.entries(t).forEach(([a, s]) => i = i.replace(`{${a}}`, String(s))), i;
 }
-function C(r) {
+function y(r) {
   if (r == null) return "";
   if (typeof r == "string") return r;
   if (typeof r == "number") return String(r);
   if (typeof r == "object") {
     const t = r;
-    return t[S()] || t.ar || t.en || Object.values(t).find((e) => typeof e == "string" && e) || "";
+    return t[Z()] || t.ar || t.en || Object.values(t).find((e) => typeof e == "string" && e) || "";
   }
   return "";
 }
-function y(r, t) {
+function C(r, t) {
   return r == null || r === "" ? t : Array.isArray(r) ? r.length > 0 : !(r === !1 || r === 0 || r === "0" || r === "false");
 }
 function j(r, t) {
-  const e = C(r).trim();
+  const e = y(r).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(e) ? e : t;
 }
-function q(r, t, e = -1 / 0, i = 1 / 0) {
-  const a = Number.parseFloat(C(r));
+function P(r, t, e = -1 / 0, i = 1 / 0) {
+  const a = Number.parseFloat(y(r));
   return Number.isFinite(a) ? Math.min(i, Math.max(e, a)) : t;
 }
 function V(r, t) {
@@ -103,7 +103,7 @@ function v(r, t, e) {
   return i !== void 0 ? i : r[e];
 }
 function x(r) {
-  const t = C(r).trim();
+  const t = y(r).trim();
   if (!t) return "";
   if (t.startsWith("#")) return t;
   if (t.startsWith("/")) return /^\/[\/\\]/.test(t) ? "" : t;
@@ -114,30 +114,30 @@ function x(r) {
     return "";
   }
 }
-function X(r, t) {
+function G(r, t) {
   let e = r.replace("#", "");
   e.length === 3 && (e = e.split("").map((a) => a + a).join(""));
   const i = Number.parseInt(e, 16);
   return `rgba(${i >> 16 & 255},${i >> 8 & 255},${i & 255},${t})`;
 }
-function Q(r) {
+function X(r) {
   let t = r.replace("#", "");
-  t.length === 3 && (t = t.split("").map((o) => o + o).join(""));
-  const e = Number.parseInt(t, 16), [i, a, l] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((o) => {
-    const d = o / 255;
+  t.length === 3 && (t = t.split("").map((n) => n + n).join(""));
+  const e = Number.parseInt(t, 16), [i, a, s] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((n) => {
+    const d = n / 255;
     return d <= 0.03928 ? d / 12.92 : ((d + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * i + 0.7152 * a + 0.0722 * l > 0.45 ? "#111827" : "#ffffff";
+  return 0.2126 * i + 0.7152 * a + 0.0722 * s > 0.45 ? "#111827" : "#ffffff";
 }
-const e2 = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
-function o2() {
+const i2 = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
+function l2() {
   if (Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(
     (e) => e.href.includes("sallaicons")
   )) return;
   const t = document.createElement("link");
-  t.rel = "stylesheet", t.href = e2, document.head.appendChild(t);
+  t.rel = "stylesheet", t.href = i2, document.head.appendChild(t);
 }
-const n2 = "https://cdn.salla.network/images/placeholder.png", s2 = {
+const c2 = "https://cdn.salla.network/images/placeholder.png", d2 = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -220,9 +220,9 @@ Elegant gift wrapping`,
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
 function H(r) {
-  return S() === "ar" ? r : s2[r] ?? r;
+  return Z() === "ar" ? r : d2[r] ?? r;
 }
-const l2 = {
+const u2 = {
   tabby: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath d=%22M54.2996 35H15.7004C11.9815 35 9 32.0493 9 28.4395V20.5605C9 16.9193 12.0136 14 15.7004 14H54.2996C58.0185 14 61 16.9507 61 20.5605V28.4395C61 32.0493 58.0185 35 54.2996 35Z%22 fill=%22%235AFEAE%22/%3E%3Cpath d=%22M51.6387 20.7489L48.9778 30.6995V30.7309H51.0616L53.7225 20.7803H51.6387V20.7489ZM18.746 26.3991C18.4254 26.556 18.1048 26.6188 17.7521 26.6188C17.0148 26.6188 16.598 26.4933 16.5339 25.8968V25.8655C16.5339 25.8341 16.5339 25.8341 16.5339 25.8027V24.0762V23.8879V22.6637V22.1614V21.9731V20.8116L14.6744 21.0314C15.9248 20.7803 16.6301 19.8386 16.6301 18.8655V18.269H14.5462V21.0628L14.418 21.0942V26.2421C14.4821 27.6861 15.4759 28.565 17.0468 28.565C17.6239 28.565 18.233 28.4394 18.7139 28.2197L18.746 26.3991Z%22 fill=%22%23292929%22/%3E%3Cpath d=%22M19.0667 20.3722L13.2319 21.2511V22.6951L19.0667 21.8161V20.3722ZM19.0667 22.5067L13.2319 23.3856V24.7668L19.0667 23.8879C19.0667 23.8879 19.0667 22.5067 19.0667 22.5067ZM25.6068 23.1659C25.5106 21.565 24.4847 20.5919 22.8176 20.5919C21.8559 20.5919 21.0544 20.9686 20.5094 21.6592C19.9644 22.3498 19.6758 23.3543 19.6758 24.5785C19.6758 25.8027 19.9644 26.8072 20.5094 27.4977C21.0544 28.1883 21.8559 28.5336 22.8176 28.5336C24.4847 28.5336 25.5106 27.5919 25.6068 25.9596V28.3767H27.6906V20.7803L25.6068 21.0942V23.1659ZM25.735 24.5785C25.735 25.991 24.9656 26.9327 23.7794 26.9327C22.5612 26.9327 21.8238 26.0538 21.8238 24.5785C21.8238 23.1031 22.5612 22.2242 23.7794 22.2242C24.3565 22.2242 24.8694 22.4439 25.2221 22.8834C25.5427 23.2915 25.735 23.8879 25.735 24.5785ZM33.7498 20.5919C32.0827 20.5919 31.0568 21.5336 30.9607 23.1659V18.5516L28.8768 18.8655V28.3767H30.9607V25.9596C31.0568 27.5919 32.0827 28.5336 33.7498 28.5336C35.7054 28.5336 36.8916 27.0583 36.8916 24.5785C36.8916 22.0986 35.7054 20.5919 33.7498 20.5919ZM32.8201 26.9327C31.6339 26.9327 30.8645 26.0224 30.8645 24.5785C30.8645 23.8879 31.0568 23.2915 31.3774 22.8834C31.7301 22.4439 32.211 22.2242 32.8201 22.2242C34.0383 22.2242 34.7757 23.1031 34.7757 24.5785C34.7757 26.0538 34.0383 26.9327 32.8201 26.9327ZM42.534 20.5919C40.867 20.5919 39.8411 21.5336 39.7449 23.1659V18.5516L37.661 18.8655V28.3767H39.7449V25.9596C39.8411 27.5919 40.867 28.5336 42.534 28.5336C44.4896 28.5336 45.6758 27.0583 45.6758 24.5785C45.6758 22.0986 44.4896 20.5919 42.534 20.5919ZM41.6043 26.9327C40.4181 26.9327 39.6487 26.0224 39.6487 24.5785C39.6487 23.8879 39.8411 23.2915 40.1616 22.8834C40.5143 22.4439 40.9952 22.2242 41.6043 22.2242C42.8226 22.2242 43.5599 23.1031 43.5599 24.5785C43.5599 26.0538 42.8226 26.9327 41.6043 26.9327ZM45.6758 20.7489H47.8879L49.6832 28.3767H47.6956C47.6956 28.3767 45.6758 20.7489 45.6758 20.7489ZM55.4218 21.5336V20.9372H55.1653V20.8117H55.8386V20.9372H55.5821V21.5336H55.4218ZM55.8706 21.5336V20.7803H56.1271L56.2554 21.1256C56.2874 21.2197 56.3195 21.2511 56.3195 21.2825C56.3195 21.2511 56.3515 21.2197 56.3836 21.1256L56.5118 20.7803H56.7683V21.5336H56.608V20.9372L56.3836 21.5336H56.2233L56.0309 20.9372V21.5336H55.8706Z%22 fill=%22%23292929%22/%3E%3C/svg%3E",
   mada: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cg clip-path=%22url(%23clip0_552_209)%22%3E%3Cpath d=%22M31.1505 26.1096H10V34.9842H31.1505V26.1096Z%22 fill=%22%2384B740%22/%3E%3Cpath d=%22M31.1505 14H10V22.8825H31.1505V14Z%22 fill=%22%23259BD6%22/%3E%3Cpath d=%22M52.3007 33.1808L52.2065 33.2045C51.88 33.2836 51.7606 33.3153 51.522 33.3153C50.9694 33.3153 50.3163 32.9593 50.3163 31.2825C50.3163 30.4203 50.4293 29.2734 51.4592 29.2734H51.4655C51.6413 29.2893 51.8423 29.313 52.2191 29.4554L52.3007 29.487V33.1808ZM52.4703 24.8203L52.3007 24.8599V27.9605L52.15 27.9051L52.106 27.8893C51.9365 27.826 51.5471 27.6836 51.1703 27.6836C49.1106 27.6836 48.6772 29.6452 48.6772 31.2904C48.6772 33.5446 49.682 34.8418 51.4341 34.8418C52.1751 34.8418 52.7215 34.7469 53.2741 34.5175C53.7827 34.3119 53.9649 34.0192 53.9649 33.3944V24.496C53.475 24.6068 52.9664 24.7175 52.4703 24.8203Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M58.4236 33.2362L58.3357 33.2678L58.0217 33.3706C57.7265 33.4656 57.4628 33.5209 57.2618 33.5209C56.7783 33.5209 56.4894 33.2204 56.4894 32.7062C56.4894 32.374 56.6087 31.8124 57.4 31.8124H58.4236V33.2362ZM57.7014 27.6441C57.0671 27.6441 56.414 27.7865 55.604 28.1028L55.0764 28.3006L55.2523 29.8034L55.7672 29.5899C56.3073 29.3684 56.9792 29.226 57.4816 29.226C57.7077 29.226 58.3985 29.226 58.3985 30.1673V30.5786H57.4377C55.6856 30.5786 54.8755 31.2825 54.8755 32.7932C54.8755 34.0825 55.6228 34.8576 56.8788 34.8576C57.2681 34.8576 57.8082 34.7627 58.2729 34.6204L58.298 34.6125L58.3231 34.6204L58.4801 34.652C58.9699 34.7627 59.4786 34.8735 59.9747 34.9921V30.0565C59.9747 28.4588 59.2086 27.6441 57.7014 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M46.2219 33.2362L46.134 33.2678L45.82 33.3706C45.5249 33.4656 45.2674 33.5209 45.0602 33.5209C44.5766 33.5209 44.2877 33.2204 44.2877 32.7062C44.2877 32.374 44.4071 31.8125 45.192 31.8125H46.2157L46.2219 33.2362ZM45.506 27.6441C44.8655 27.6441 44.2187 27.7865 43.4086 28.1028L42.8811 28.3006L43.0569 29.8034L43.5718 29.5899C44.1119 29.3684 44.7839 29.226 45.2862 29.226C45.5123 29.226 46.2031 29.226 46.2031 30.1673V30.5786H45.2423C43.4902 30.5786 42.6738 31.2825 42.6738 32.7932C42.6738 34.0825 43.4211 34.8576 44.6834 34.8576C45.0727 34.8576 45.6128 34.7627 46.0775 34.6204L46.1026 34.6125L46.1277 34.6204L46.2785 34.652C46.7746 34.7627 47.2769 34.8735 47.7731 35V30.0644C47.7793 28.4509 47.0132 27.6441 45.506 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M39.6092 27.6599C38.8117 27.6599 38.1523 27.9921 37.9074 28.1345L37.8446 28.174L37.7881 28.1187C37.449 27.8102 36.9529 27.652 36.2621 27.652C35.6529 27.652 35.0815 27.7627 34.4598 27.9921C33.926 28.1978 33.7188 28.522 33.7188 29.1311V34.7706H35.3892V29.5582L35.4708 29.5266C35.8099 29.3842 36.0109 29.3605 36.2056 29.3605C36.6891 29.3605 36.934 29.6848 36.934 30.3175V34.7785H38.5793V30.2305C38.5793 29.9616 38.5354 29.8034 38.5291 29.7718L38.4726 29.6373L38.5856 29.574C38.8368 29.4317 39.1131 29.3605 39.402 29.3605C39.7348 29.3605 40.1305 29.5266 40.1305 30.3175V34.7785H41.7695V30.1119C41.7695 28.4588 41.0661 27.6599 39.6092 27.6599Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M57.1929 19.7898C56.948 19.7898 56.5398 19.7582 56.2195 19.6791L56.1253 19.6554V16.6102C56.1253 16.3571 56.0876 16.1989 56.0813 16.1752L56.0311 16.0486L56.1379 15.9932C56.163 15.9774 56.1881 15.9695 56.2195 15.9537L56.2383 15.9379C56.276 15.922 56.3137 15.9062 56.3514 15.8904C56.3702 15.8825 56.3828 15.8746 56.3953 15.8746C56.7659 15.748 57.105 15.7639 57.2557 15.748H57.262C58.2856 15.748 58.4049 16.8949 58.4049 17.7571C58.3986 19.4339 57.7392 19.7898 57.1929 19.7898ZM57.1866 14C57.174 14 57.1552 14 57.1426 14C56.1818 14 55.1959 14.3322 54.8442 14.9808C54.6558 15.2972 54.5491 15.6927 54.5428 16.1593V19.2995C54.5428 19.5684 54.4988 19.6712 54.4926 19.6949L54.436 19.8294H51.4029V17.6463H51.3966C51.3589 15.3446 50.2788 14.0791 48.7151 14.0791H48.533H47.1891C47.1263 14.6407 47.0761 15.0362 47.0133 15.5978H48.533C49.3305 15.5978 49.7513 16.452 49.7513 17.765V19.9639L49.6445 19.8927C49.6257 19.8848 49.4938 19.8294 49.2866 19.8294H46.6616C46.6114 20.2486 46.5486 20.7944 46.4795 21.3401H54.5491C54.8254 21.2689 55.1457 21.2057 55.422 21.1503C55.8302 21.4034 56.59 21.5379 57.1112 21.5379C58.8633 21.5379 60 20.0588 60 17.7808C59.9937 15.5266 58.8947 14.0475 57.1866 14Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M43.038 22.2656H43.1134C44.8654 22.2656 45.6818 21.5379 45.6818 19.7424C45.6818 18.4531 44.9345 17.4249 43.6786 17.4249H42.0646C41.5811 17.4249 41.2922 17.0769 41.2922 16.4915C41.2922 16.0961 41.4115 15.6057 42.2028 15.6057H45.7321C45.8074 15.0283 45.8451 14.6644 45.9142 14.087H42.2468C40.5386 14.087 39.6783 14.9887 39.6783 16.4915C39.6783 17.9785 40.4256 18.7537 41.6816 18.7537H43.2955C43.779 18.7537 44.0679 19.2362 44.0679 19.7424C44.0679 20.0746 43.9486 20.7627 43.1636 20.7627H42.8936L37.7253 20.7469H36.7833C35.9858 20.7469 35.4269 20.1774 35.4269 18.8565V17.9469C35.4269 16.5706 35.8602 15.7164 36.7833 15.7164H38.3156C38.3847 15.1311 38.4286 14.7593 38.4914 14.2057H36.5824H36.4002C34.8366 14.2057 33.7564 15.5266 33.7188 17.8283V17.9153V18.8565C33.7564 21.1582 34.8366 22.2576 36.4002 22.2576H36.5824H37.9262L40.727 22.2656H42.3975H43.038Z%22 fill=%22%2327292D%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id=%22clip0_552_209%22%3E%3Crect width=%2250%22 height=%2221%22 fill=%22white%22 transform=%22translate(10 14)%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E",
   mastercard: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C33.1169 36.3704 30.0255 37.6119 26.6475 37.6119C19.1102 37.6119 13 31.4308 13 23.806C13 16.1811 19.1102 10 26.6475 10C30.0255 10 33.1169 11.2415 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3525 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3525 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23ED0006%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C38.4344 31.7816 40.2951 28.0136 40.2951 23.806C40.2951 19.5983 38.4344 15.8303 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3524 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3524 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23F9A000%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 13.2981C38.4344 15.8304 40.2951 19.5984 40.2951 23.806C40.2951 28.0136 38.4344 31.7816 35.5 34.3138C32.5657 31.7816 30.705 28.0136 30.705 23.806C30.705 19.5984 32.5657 15.8304 35.5 13.2981Z%22 fill=%22%23FF5E00%22/%3E%3C/svg%3E",
@@ -231,12 +231,12 @@ const l2 = {
   stcpay: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cg clip-path=%22url(%23clip0_552_251)%22%3E%3Cpath d=%22M14.0646 34.9923C15.4384 35.0605 16.7784 34.4021 17.8051 33.1545C18.1381 32.7075 18.4013 32.1731 18.5787 31.5834C18.7561 30.9938 18.8441 30.3612 18.8375 29.7239C18.8416 29.1295 18.7591 28.54 18.5946 27.9896C18.4303 27.4392 18.1873 26.9388 17.8799 26.5178C17.1524 25.5827 16.2342 24.9704 15.2466 24.7616L13.3988 24.2716C12.6507 24.0673 12.2019 23.5466 12.2019 22.8319C12.2019 21.8823 12.8751 21.2289 13.9524 21.2289C14.5536 21.197 15.1398 21.4906 15.5832 22.0457C15.8322 22.4161 15.9893 22.8841 16.0321 23.3833L18.6953 22.5664C18.6104 21.5308 18.2608 20.5692 17.7079 19.8505C16.692 18.5696 15.3498 17.8808 13.9674 17.931C12.679 17.8757 11.4221 18.4803 10.4438 19.6259C10.0871 20.0759 9.80308 20.6225 9.60986 21.2308C9.41665 21.8391 9.3185 22.4957 9.32168 23.1586C9.30837 23.7125 9.37778 24.2642 9.52568 24.7803C9.67358 25.2964 9.89689 25.766 10.182 26.1605C10.8832 27.0471 11.7507 27.6514 12.6881 27.9064L14.506 28.4986C15.4187 28.7845 15.8226 29.244 15.8226 30.0608C15.8226 31.0818 15.1568 31.6638 14.0571 31.6638C13.7179 31.6863 13.3789 31.6137 13.0611 31.4504C12.7433 31.2871 12.4534 31.0366 12.2093 30.7142C11.9177 30.3134 11.7469 29.7778 11.7306 29.2133L9 30.0302C9.08356 31.1264 9.44939 32.1467 10.0324 32.9095C10.5693 33.5995 11.2021 34.1357 11.8933 34.4864C12.5846 34.8371 13.3203 34.9953 14.0571 34.9515L14.0646 34.9923ZM34.2558 34.9515C35.0037 34.9799 35.7484 34.8059 36.4468 34.4396C37.1453 34.0734 37.7838 33.5221 38.3254 32.8176C39.0182 31.9187 39.5175 30.7782 39.7692 29.5197L36.9639 28.2434C36.8329 28.8941 36.5742 29.4836 36.2158 29.9485C35.6886 30.626 34.9871 30.9929 34.2632 30.9695C33.8687 30.9753 33.4772 30.8746 33.1113 30.6731C32.7454 30.4715 32.4123 30.1733 32.1312 29.7953C31.5419 28.8737 31.234 27.6787 31.2709 26.4566C31.2302 25.2189 31.5472 24.0091 32.1536 23.0872C32.7195 22.3426 33.4773 21.9318 34.2632 21.9436C34.6131 21.9287 34.9614 22.0115 35.2869 22.1871C35.6124 22.3627 35.9081 22.6273 36.1559 22.9646C36.5058 23.4507 36.7627 24.0469 36.904 24.7004L39.7543 23.3935C39.5159 22.1772 39.0552 21.0635 38.4152 20.1568C37.8561 19.4323 37.1973 18.8661 36.477 18.4911C35.7566 18.116 34.989 17.9395 34.2184 17.9718C33.4171 17.9588 32.6219 18.1623 31.8785 18.5706C31.1351 18.9789 30.4582 19.5839 29.8869 20.3508C28.7488 22.0162 28.1196 24.2118 28.128 26.4891C28.1363 28.7665 28.7815 30.9534 29.9317 32.6032C31.0909 34.1425 32.646 35.0003 34.2632 34.9923L34.2558 34.9515ZM24.5903 34.9923C25.488 35.0422 26.3724 34.683 27.104 33.9713V30.4794C26.6332 30.9196 26.0735 31.1481 25.503 31.1329C25.288 31.1869 25.0665 31.1684 24.858 31.0788C24.6494 30.9891 24.4601 30.8311 24.3066 30.6186C24.1531 30.406 24.0401 30.1455 23.9774 29.8595C23.9147 29.5737 23.9043 29.2712 23.947 28.9785V14H20.7975V18.4211H27.1189V22.5971H20.7975V30.02C20.7544 31.3292 21.0903 32.6091 21.7326 33.5834C22.1186 34.0675 22.5715 34.4416 23.0648 34.6835C23.5581 34.9255 24.0818 35.0305 24.6053 34.9923%22 fill=%22%234F008C%22/%3E%3Cpath d=%22M42.8462 29.4998V18.4243H44.2088V19.3002C44.4248 18.9399 44.6986 18.6532 45.0088 18.4628C45.3189 18.2724 45.657 18.1834 45.9964 18.2027C47.5641 18.2027 48.6923 19.9245 48.6923 22.3913C48.6923 24.8582 47.6008 26.6303 45.9964 26.6303C45.6558 26.6472 45.317 26.5551 45.0067 26.3611C44.6965 26.1671 44.4233 25.8767 44.2088 25.5126V29.5401L42.8462 29.4998ZM44.2088 21.4448V23.4586C44.3369 23.8802 44.5525 24.2407 44.8287 24.495C45.1049 24.7492 45.4295 24.8861 45.762 24.8884C46.6704 24.8884 47.2711 23.952 47.2711 22.4417C47.2711 20.9314 46.6704 20.0151 45.762 20.0151C45.429 20.0085 45.1024 20.1406 44.8252 20.394C44.548 20.6474 44.3331 21.0103 44.2088 21.4348%22 fill=%22%2303BB86%22/%3E%3Cpath d=%22M49.617 23.7541C49.596 23.1503 49.7628 22.5603 50.0813 22.1122C50.3999 21.6642 50.8444 21.3943 51.3182 21.3612L53.7618 20.9673V20.5734C53.7728 20.4796 53.7669 20.3838 53.7444 20.2934C53.7218 20.203 53.6833 20.1204 53.6318 20.052C53.5802 19.9835 53.5171 19.931 53.4471 19.8985C53.3772 19.8659 53.3023 19.8543 53.2282 19.8644H50.1351V18.2001H53.2282C54.4655 18.2001 55.1537 18.9682 55.1537 20.3469V25.9698H53.7618V24.985C53.5275 25.3779 53.2208 25.6913 52.8687 25.8974C52.5167 26.1035 52.1303 26.196 51.7436 26.1667C51.475 26.2026 51.2035 26.1662 50.9467 26.0598C50.6899 25.9533 50.4535 25.7794 50.253 25.549C50.0524 25.3187 49.8922 25.0373 49.7826 24.7229C49.6731 24.4086 49.6166 24.0685 49.617 23.7246V23.7541ZM52.0992 24.7093C52.4451 24.7187 52.7858 24.6012 53.0807 24.3707C53.3755 24.1402 53.6119 23.8065 53.7618 23.4094V22.4247L51.8982 22.7595C51.3801 22.8481 51.1249 23.1928 51.1249 23.7443C51.1249 24.2957 51.4884 24.729 52.1302 24.729%22 fill=%22%2303BB86%22/%3E%3Cpath d=%22M56.3119 27.7828H57.2241C57.3654 27.8044 57.5069 27.7429 57.62 27.6106C57.7332 27.4783 57.8098 27.2851 57.8345 27.0695L58.0021 26.3563L56.0771 18.2001H57.3783L58.5721 23.8753L59.719 18.2001H61.0002L58.8875 27.5657C58.5993 28.8578 58.2167 29.5401 57.2912 29.5401H56.3119V27.7828Z%22 fill=%22%2303BB86%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id=%22clip0_552_251%22%3E%3Crect width=%2252%22 height=%2221%22 fill=%22white%22 transform=%22translate(9 14)%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E",
   tamara: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAABQCAMAAAAdiXgJAAABgFBMVEWfZpafZbWtkrX/nm6aXLmk2fXgZbjia8f+n3cdHCCvhXuiye+mzPHUZLv+oHiOdnGWW7eutPinqsT/AADSZb3TZbz/nnRELDhWUVp0dIT/AP/1eOr/qqp/P79VVaqoy+7dacDQnZn///88Qkt/f39/f/9/v795ipx/v/9///+/P7+cYsT/VVX//wABAAHt2e765LT02M/24cuvZrruyNH1x7PQ5fv417XPd7rutrLMabvT2Pax1vj5p47pqbHpt8/q4vvTl8S3dbyxyezPhbvQusvOyufcpMjHicL7tZfxzOMAAADQw9nll7e55Prkq8sXFBfYlbniiLj9nXmbXbn+ons4MjTasrujXrmdYblkVVlqWGO9gsDZqLL9noO6vNeriY9vR2NLREm5wN0uKCy4fcDol8VcWWTYZ8JSOUaUk6jlisQ5PEVsanXie73iccL9wJ2iY8Ozd5PUfsQqHCNEODpIQT6BYViQaHWtVq2IWHCYipaxlZL/f3p/cmmdpsGv/sLkAAAAgHRSTlP3Gf8YmBgV8I///1acWtL/VAf/AZ3WS////wEVAwQDzXr/Af8CAgT/BAIEDQMB///8///+//7//f7+/v/+/v7//////v/+/////P8A//3/////+/39/f/++v3////+/f3////+//////v///////b/+P//////////A////wT//zWSKQsAAAlNSURBVHja1dyJV9s4AgZwAwXK9L6P6e4ce8/hjMlF4hzGBCcbJ5NkCJmGAIE0G6CUTum2u0Ch86+vfMiWbcmWHJN2v/favvBKnF8+SZad98KpRu5dqOrMw6tXb67njfwTzZs3SStpV366jDgPYR88Y6dgpQ7zi53Xr18vwWSz2Qf3b3w5p6rf3TO5nPGPhrbJeSf5DYH80yUnSO51u+BafoPJzn8N4F+i7Bn14up6fl0Pnp6caN2kspO+ZSPoJUeyeuZ/2/96Sp2z2RfqzM31dR91MvkpB3kyyd41hp3N7s/Pz6lTkH2hPlxfX1tzqD9TNm3bJSwbNL5/Q3cD9jNEjWcn/dif4yAvkdjZfeA+1dg/qDMA7S4bZWf+39glMhu458C6xv14Aeb1WOz058Yu+bGz+w/mTp9yz9SrunrNqUbYGSd7Au40y4rGys7O31Cfcfdm1tYgO49jZybOTo/HLgWwwTC/x8Gy18hl+7EFPYtGPgm7jrBLVnzY2fn7KgfLXiOXTWYLMIt2olbjp7bFboBYZY+0BA1yMLtPuYdYdR5VZ0hrmiDg3OPqqco22Y3WycbGSUmHt+q/cAePDnaXDgPY2f0bnD3GcewMhp30onHusPo0C/ukyWvpaerR23f6A/7sMIh9n7sJ2XkMO0NmC54skjOG2m9qFzd4MwejVn0JPuB3D5eC2HBq55nYAi6LAYmaXXxrQfmzUX1oP+IO/dkPTPZ2HsfOkAa5IIRyU+DTaYYVDYEujJD3gD8IYGcN9jaW7eZaIWnp3H72dJplaiNQvnSGPHhXomFvE8r+5r9GbjnVCZf6/OOtjx/Bn/NFgR6OtafZ2DtNW/p2F2E3lyjY21g26PoL81mGDnTCzYZjrbMosLnd9DQju9h6Z7MZ2s4C9vY2lq09N2S/d6rd7I753/6zKLC7EXqQGrNbqT+C0hbD3AZsH7XVdseBDmCHcBv0dAh2oTCAZzDHSl4JxTbXbw87QcMOCRcE1jFu7NN6+mQu1esy9XnbZLvVBQI7gWULHnYYuPF7zGUX6o0TbS6PWvYubTdol2awPWrI3oHsBIr2uDFsZrj9i6zsVuPtWQuoW6VR6exg+GhXdqux7DypbBc7EcyWhLBu1/jBqkmfDbTAJVhLS6k0Gh0eHlZKVGxP11h2gpXNAsfs+OjZhlln4y+3adgFPDuRILsheyAJodyEra5AHuOueysh2GQ1yk6EYgvjoEHAgSjUgWUHso2nomCj9hiZLYylFvSjmGh9vBXtNBoN510lH3kA26nOJEjsGIgEEswOggtCIFuXg78yW0haSHBWWZZp2QWXmsw+6oEc9Y4SFGwhArWQON/oNHm2cP+mYVuzJZAt1OAz12JudgxNEFwQ6NjCTodnD5kdz8Y5FxpRk9lNOraVUGi77AHPR8eOgxjsQgGrpmPHKNj6SsCIttiZIT8m24U22AWSmoqtmWx2jBzJCK3ZUidDqnHseNxiF8Zix6jZnhlPxxbe81Gx40g4orpYvBw2rdw41hd8ROx4nMR2oourBHbMzT6AN2Fo2TRy82DNiNhxItuJdrJrPmwJrrSdGFNoyv5gKQbnW1vfbNg3CXtIdnGR0YU8TmK7qwZB2Xr0l1LzsB/DO42x6NzumX2i7UwT1ivi+S1jg2pmZGZ5uQKDqOOecFum+lcrqzAethZFcbFF6Yh3Dvoo4K4xviHoA9BeZXmuEbxFNRKPY9naHheDRtlVG41hWyNxWopFBTfK3rK6ta5C4PmsV9xqlMvLWHeJgv0rAY1hKwqOHZuGL67HzibAzTF+DqePpU6cwLlusJeD6pZlAhtvxrAVL1vUXri1R28qsYjccDMOzxH2JecteCu8uFXW2Mvh2CSzxv6AsBUrIsoWtbqtK4XHYerGwclt9+y2DTaE49myLxuDrq1WLbaCqF1sEOmJtb4eSVIUbrgx8p/bkL1MZstE9irODNS1VYWSHevbm4TBqsQqJ1x46XdT4JEOEq6pDVZyS63DS4S7DVi1xiaoAfslZIuKH1uU0EvDwYdVeN0RLsjbYT/xhvYmJBKcdZiWg72MZctkNlENpnMgWzTZd537woXO4z1Hephs0MS+vzDkWq2dA/vDvWLZwV7GsGVGNjxJ07JFaY+fcHYaZLZDTc+uBbAVD1sUh5NVG2Wj7IqbLfuwn3NEdK0m4tgilh2rLUxS3dRntpNdcbBlPzWGbW9DsWzNiGtbUjoTZE8bZTvZlfBsdO+teNkG0WIrNluMiUeTm9imuuxQo2yZiY2ivWwo7Ft7URGN1N9rTgL9vlUsY8a47Q5iP3eynWiEPRQRtZKCP14QnZEkZXpw2fIhVwRqPLsC2f5la+z+at/IixdONHDefWXkCBnkir1qvxI9kSSx//LJ3mA4XGhGn3fvezvGzYWyL1v2LxuE61tqkBUQx7kKNmwP55Q4sDfgooiT61st10/x+9IqDP6zxaIzZfiZH5FdcZct49WQbaFhFMXFV+7+rmX6iX2GvpsSiYnFAjefPiG+AY0GBVumYb/AoF12zbHimWUdHzW54IDgmnd27suu0LPxZCtwIfN8EjUdxJYcn4fQXpgFuBE1gS37snV1m+uv+KJXciDAkLOWdZg9f3UqlQozvLF9B7MrrOxgtAkXndvPV/5kPRGxGcY4cE8HjvE2YNOg9aQcu7A/+WjthGRXx2BPB5bdbj/nuK8o1TkRuYfCH6VSflyCm1btcnvY5THYbZD4Fe46HVqr27rYGPRTweKQ7nHZm77stp7jK9w1WnUu9bIzHA5f7f3thVl1iiIh2dWw7M1NP3XXYLdvc3co0Zo7ZVJzlGaP+xOzobo9xanXc5RqZJpTo0Ozqz7nr3JIdrcLx7jKqbPM6tzPqdSlub3sIgN7c3PzXyR21y5b5e546g5EawnppmdXo2Z3kbJPub/8Y5ap65/NhHNHySaoCeyuxea+//NTTv1WvZZjRjPBmeqOkh3HsqfUP2pfSTGLuqnRId307CqJHTDGEbdLbbBvG19Joap/B+4cu/pS3NVx2JtENlR3gfoP8Otm7kA3m5oeHopdjZ59zE3pavPLhf6qzl4HsBVWdfTuy2Hr6u5x+8qUNsLtr5K6oxpwVjWtOyq27/lrk8TuduPHx8ddgAarGcpWv50F8GvXv2JVs7vp2VUsuxyG3eWu3Abo06cm938Wk18zXm8wMQAAAABJRU5ErkJggg=="
 };
-function U(r, t) {
+function Q(r, t) {
   const e = `lp-star-${t.replace("#", "")}`;
-  return s`<span class="stars" aria-hidden="true">
+  return l`<span class="stars" aria-hidden="true">
     ${[0, 1, 2, 3, 4].map((i) => {
     const a = Math.round(Math.max(0, Math.min(1, r - i)) * 100);
-    return s`<svg viewBox="0 0 20 20">
+    return l`<svg viewBox="0 0 20 20">
         <defs>
           <linearGradient id="${e}-${a}">
             <stop offset="${a}%" stop-color="${t}"></stop>
@@ -251,7 +251,7 @@ function U(r, t) {
   })}
   </span>`;
 }
-function c2() {
+function p2() {
   return Array.from(document.querySelectorAll("body *")).find((r) => /^SALLA-HERO(-|$)/.test(r.tagName));
 }
 function D(r, t = "start") {
@@ -259,13 +259,27 @@ function D(r, t = "start") {
   const e = (i = window.matchMedia) == null ? void 0 : i.call(window, "(prefers-reduced-motion: reduce)").matches;
   r.scrollIntoView({ behavior: e ? "auto" : "smooth", block: t });
 }
-function W() {
+function r2() {
   const r = document.querySelector("section.s-block--fast-checkout");
   if (r) return r;
   const t = document.querySelector("salla-mini-checkout-widget");
   return (t == null ? void 0 : t.closest("section")) ?? t;
 }
-function d2(r, t) {
+function a2() {
+  for (const r of Array.from(document.querySelectorAll("salla-quick-buy"))) {
+    const t = r.closest("div.fixed");
+    if (!t || t.offsetWidth === 0 || getComputedStyle(t).display === "none") continue;
+    const e = Array.from(t.querySelectorAll("button")).find(
+      (i) => !i.closest("salla-quick-buy") && i.offsetWidth > 0
+    );
+    if (e) return e;
+  }
+  return null;
+}
+function U() {
+  return !!(r2() || a2());
+}
+function J(r, t) {
   if (!(t > 1)) return;
   const e = r.querySelector("salla-quantity-input");
   if (typeof (e == null ? void 0 : e.setValue) == "function") {
@@ -275,43 +289,57 @@ function d2(r, t) {
   const i = r.querySelector('input[name="quantity"]');
   i && (i.value = String(t), i.dispatchEvent(new Event("input", { bubbles: !0 })), i.dispatchEvent(new Event("change", { bubbles: !0 })));
 }
-function _() {
+function W() {
   const r = document.getElementById("bundle-pro-widget");
   return r && r.childElementCount > 0 && r.offsetHeight > 0 ? r : null;
 }
-function J(r) {
-  const t = c2(), e = t == null ? void 0 : t.dataset.wahajLink;
+function K(r) {
+  const t = p2(), e = t == null ? void 0 : t.dataset.wahajLink;
   if ((t == null ? void 0 : t.dataset.wahajAction) === "link" && e) {
     window.location.href = e;
     return;
   }
-  const i = _();
+  const i = W();
   if (i) {
     D(i, "center");
     return;
   }
-  const a = W();
+  const a = r2();
   if (a) {
-    d2(a, r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), D(a);
+    J(a, r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), D(a);
+    return;
+  }
+  const s = a2();
+  if (s) {
+    s.click();
+    const o = r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1);
+    if (o > 1) {
+      let n = 0;
+      const d = window.setInterval(() => {
+        var p;
+        const c = (p = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : p.closest("div.fixed");
+        c != null && c.querySelector("salla-quantity-input") ? (window.clearInterval(d), J(c, o)) : ++n > 30 && window.clearInterval(d);
+      }, 100);
+    }
     return;
   }
   t ? D(t) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const K = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+const t2 = l`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, t2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+</svg>`, e2 = l`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`, E = {
-  شحن: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  شحن: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
   توصيل: () => E.شحن(),
-  استرجاع: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  ضمان: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  امان: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  دعم: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  هدية: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.8-3.2-5.5-3.4-5.5-1 0 1.6 3 1 5.5 1zm0 0c1.8-3.2 5.5-3.4 5.5-1 0 1.6-3 1-5.5 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  وقت: () => s`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
-  تقييم: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
-}, u2 = () => s`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, p2 = [
+  استرجاع: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ضمان: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  امان: () => l`<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  دعم: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  هدية: () => l`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.8-3.2-5.5-3.4-5.5-1 0 1.6 3 1 5.5 1zm0 0c1.8-3.2 5.5-3.4 5.5-1 0 1.6-3 1-5.5 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  وقت: () => l`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  تقييم: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
+}, h2 = () => l`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, f2 = [
   ["mada", "mada"],
   ["applepay", "Apple Pay"],
   ["stcpay", "STC Pay"],
@@ -319,7 +347,7 @@ const K = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   ["tamara", "Tamara"],
   ["mastercard", "Mastercard"],
   ["googlepay", "Google Pay"]
-], h2 = `
+], g2 = `
 .wahaj-buy .wahaj-form fieldset{border:0;margin:0;padding:0;min-width:0}
 .wahaj-buy{display:flex;flex-direction:column;gap:14px;font-family:inherit}
 .wahaj-buy .wahaj-label{font-weight:700;font-size:15px;color:#111827;margin:0}
@@ -348,10 +376,10 @@ const K = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 @media (max-width:820px){.wahaj-buy .wahaj-cta{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.wahaj-buy .wahaj-cta,.wahaj-buy .wahaj-tier{transition:none}}
 `;
-function f2() {
+function m2() {
   if (document.getElementById("wahaj-hero-light")) return;
   const r = document.createElement("style");
-  r.id = "wahaj-hero-light", r.textContent = h2, document.head.appendChild(r);
+  r.id = "wahaj-hero-light", r.textContent = g2, document.head.appendChild(r);
 }
 function N() {
   const r = window;
@@ -366,15 +394,15 @@ function O(r) {
   const e = r.replace(/[\u0660-\u0669]/g, (i) => String(i.charCodeAt(0) - 1632)).replace(/[\u06F0-\u06F9]/g, (i) => String(i.charCodeAt(0) - 1776)).replace(/[,\u066C]/g, "").replace(/\u066B/g, ".").match(/\d+(?:\.\d+)?/);
   return e ? Number(e[0]) : null;
 }
-function g2(r) {
+function w2(r) {
   return Number.isInteger(r) ? String(r) : r.toFixed(2);
 }
-const Z = class Z extends i2 {
+const S = class S extends o2 {
   constructor() {
     super(), this.loadedId = "", this.lightRoot = null, this.topTimer = 0, this.topPaused = !1, this.topStopped = !1, this.uid = `wahaj-${Math.random().toString(36).slice(2, 8)}`, this.sdkTries = 0, this.bundleWatch = 0, this.bundleArmedAt = 0, this.activeImage = 0, this.activeTab = 0, this.activeTier = -1, this.topIndex = 0, this.product = null;
   }
   connectedCallback() {
-    super.connectedCallback(), o2(), this.topTimer = window.setInterval(() => {
+    super.connectedCallback(), l2(), this.topTimer = window.setInterval(() => {
       var e, i, a;
       const t = z((e = this.config) == null ? void 0 : e.top_bar).length;
       this.topPaused || (i = window.matchMedia) != null && i.call(window, "(prefers-reduced-motion: reduce)").matches || t > 1 && ((a = window.matchMedia) != null && a.call(window, "(max-width: 820px)").matches) && (this.topIndex = (this.topIndex + 1) % t);
@@ -385,71 +413,71 @@ const Z = class Z extends i2 {
   }
   /* ----------------------------------------------------------------- data */
   get c() {
-    const t = this.config || {}, e = (n, o) => n == null ? o : C(n).trim(), i = (n, o, d) => z(n).map((c) => Object.fromEntries(d.map((h) => [h, h === "icon" ? v(c, o, h) : C(v(c, o, h))]))), a = V(t.product, "").trim(), l = z(t.tiers).map((n) => ({
-      title: C(v(n, "tiers", "title")).trim(),
-      subtitle: C(v(n, "tiers", "subtitle")).trim(),
-      qty: Math.max(1, Math.round(q(v(n, "tiers", "qty"), 1, 1, 99))),
-      price: C(v(n, "tiers", "price")).trim(),
-      compare: C(v(n, "tiers", "compare")).trim(),
-      badge: C(v(n, "tiers", "badge")).trim()
-    })).filter((n) => n.title);
+    const t = this.config || {}, e = (o, n) => o == null ? n : y(o).trim(), i = (o, n, d) => z(o).map((c) => Object.fromEntries(d.map((p) => [p, p === "icon" ? v(c, n, p) : y(v(c, n, p))]))), a = V(t.product, "").trim(), s = z(t.tiers).map((o) => ({
+      title: y(v(o, "tiers", "title")).trim(),
+      subtitle: y(v(o, "tiers", "subtitle")).trim(),
+      qty: Math.max(1, Math.round(P(v(o, "tiers", "qty"), 1, 1, 99))),
+      price: y(v(o, "tiers", "price")).trim(),
+      compare: y(v(o, "tiers", "compare")).trim(),
+      badge: y(v(o, "tiers", "badge")).trim()
+    })).filter((o) => o.title);
     return {
       productId: /^\d+$/.test(a) ? a : "",
       bg: j(t.bg_color, "#ffffff"),
       accent: j(t.accent_color, "#1a8917"),
-      showTopBar: y(t.show_top_bar, !0),
-      topBar: i(t.top_bar, "top_bar", ["icon", "text"]).filter((n) => n.text),
-      gallery: i(t.gallery, "gallery", ["image"]).map((n) => x(n.image)).filter(Boolean),
-      ratingValue: q(t.rating_value, 4.8, 0, 5),
+      showTopBar: C(t.show_top_bar, !0),
+      topBar: i(t.top_bar, "top_bar", ["icon", "text"]).filter((o) => o.text),
+      gallery: i(t.gallery, "gallery", ["image"]).map((o) => x(o.image)).filter(Boolean),
+      ratingValue: P(t.rating_value, 4.8, 0, 5),
       ratingCount: e(t.rating_count, "5000"),
       starsColor: j(t.stars_color, "#f5a623"),
       title: e(t.headline ?? t.title, H("عطر فاخر يدوم طويلاً — رائحة تبقى معك طوال اليوم")),
       subtitle: e(t.subheadline ?? t.subtitle, ""),
-      priceFrom: y(t.price_from, !1),
+      priceFrom: C(t.price_from, !1),
       priceAfter: e(t.price_after, "149"),
       priceBefore: e(t.price_before, "249"),
       savings: e(t.savings_label, ""),
       stock: e(t.stock_label, H("الكمية محدودة")),
-      points: i(t.points, "points", ["text"]).map((n) => n.text).filter(Boolean),
+      points: i(t.points, "points", ["text"]).map((o) => o.text).filter(Boolean),
       offersMode: V(t.offers_mode, "auto"),
       offersTitle: e(t.offers_title, H("اختر العرض المناسب")),
-      tiers: l,
-      defaultTier: Math.max(0, Math.round(q(t.default_tier, 2, 1, 6)) - 1),
-      showQty: y(t.show_qty, !0),
+      tiers: s,
+      defaultTier: Math.max(0, Math.round(P(t.default_tier, 2, 1, 6)) - 1),
+      showQty: C(t.show_qty, !0),
       ctaText: e(t.cta_text, H("اشترِ الآن")),
       ctaColor: j(t.cta_color, "#1a8917"),
       ctaAction: V(t.cta_action, "buy_now"),
       ctaLink: x(t.cta_link),
-      showQuickOrder: y(t.show_quick_order, !0),
-      showSallaOffers: y(t.show_salla_offers, !0),
+      showQuickOrder: C(t.show_quick_order, !0),
+      showSallaOffers: C(t.show_salla_offers, !0),
       secureLabel: e(t.secure_label, w("secureCheckout")),
-      payments: p2.filter(([n]) => y(t[`pay_${n}`], ["mada", "applepay", "stcpay", "tabby", "mastercard"].includes(n))),
-      showTrust: y(t.show_trust, !0),
-      trust: i(t.trust, "trust", ["icon", "text"]).filter((n) => n.text),
-      showReview: y(t.show_review, !0),
-      review: i(t.reviews, "reviews", ["avatar", "name", "text"]).find((n) => n.text),
-      showTabs: y(t.show_tabs, !0),
-      tabs: i(t.tabs, "tabs", ["title", "content"]).filter((n) => n.title && n.content),
-      showLogos: y(t.show_logos, !0),
+      payments: f2.filter(([o]) => C(t[`pay_${o}`], ["mada", "applepay", "stcpay", "tabby", "mastercard"].includes(o))),
+      showTrust: C(t.show_trust, !0),
+      trust: i(t.trust, "trust", ["icon", "text"]).filter((o) => o.text),
+      showReview: C(t.show_review, !0),
+      review: i(t.reviews, "reviews", ["avatar", "name", "text"]).find((o) => o.text),
+      showTabs: C(t.show_tabs, !0),
+      tabs: i(t.tabs, "tabs", ["title", "content"]).filter((o) => o.title && o.content),
+      showLogos: C(t.show_logos, !0),
       logosTitle: e(t.logos_title, w("recommendedBy")),
-      logos: i(t.logos, "logos", ["name", "image"]).filter((n) => n.name || n.image)
+      logos: i(t.logos, "logos", ["name", "image"]).filter((o) => o.name || o.image)
     };
   }
   /** Arrow keys move between radio cards / tabs (focus follows the selection). */
   arrowKeys(t, e, i, a) {
-    const l = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    if (!(t.key in l) || e < 2) return;
+    const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!(t.key in s) || e < 2) return;
     t.preventDefault();
-    const n = I() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -l[t.key] : l[t.key], o = (Math.max(a, 0) + n + e) % e;
-    i(o);
+    const o = I() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -s[t.key] : s[t.key], n = (Math.max(a, 0) + o + e) % e;
+    i(n);
     const d = t.currentTarget;
     requestAnimationFrame(() => {
       var c;
-      return (c = d.querySelectorAll('[role="radio"],[role="tab"]')[o]) == null ? void 0 : c.focus();
+      return (c = d.querySelectorAll('[role="radio"],[role="tab"]')[n]) == null ? void 0 : c.focus();
     });
   }
   async loadProduct(t) {
-    var i, a, l, n, o;
+    var i, a, s, o, n;
     const e = window.salla;
     if (!((i = e == null ? void 0 : e.product) != null && i.getDetails)) {
       this.sdkTries++ < 20 && window.setTimeout(() => this.loadProduct(t), 500);
@@ -460,21 +488,21 @@ const Z = class Z extends i2 {
       await ((a = e.onReady) == null ? void 0 : a.call(e));
       const d = await e.product.getDetails(t, ["images", "options"]), c = (d == null ? void 0 : d.data) ?? d;
       if (!c || this.loadedId !== t) return;
-      const h = M(c.sale_price) || M(c.price), m = M(c.regular_price) || M(c.price), p = (Array.isArray(c.images) ? c.images : []).map((b) => {
+      const p = M(c.sale_price) || M(c.price), m = M(c.regular_price) || M(c.price), h = (Array.isArray(c.images) ? c.images : []).map((b) => {
         var k;
         return x((b == null ? void 0 : b.url) ?? ((k = b == null ? void 0 : b.image) == null ? void 0 : k.url) ?? b);
-      }).filter(Boolean), f = x(((l = c.image) == null ? void 0 : l.url) ?? c.thumbnail);
+      }).filter(Boolean), f = x(((s = c.image) == null ? void 0 : s.url) ?? c.thumbnail);
       this.product = {
         id: t,
-        name: C(c.name),
-        price: h,
-        regular: m > h ? m : 0,
-        images: p.length ? p : f ? [f] : [],
+        name: y(c.name),
+        price: p,
+        regular: m > p ? m : 0,
+        images: h.length ? h : f ? [f] : [],
         available: c.is_available !== !1 && c.status !== "out" && c.status !== "out-and-notify",
         hasOptions: Array.isArray(c.options) && c.options.length > 0,
         options: c.options,
         // Amounts come back in the visitor's selected currency.
-        currency: C(((o = (n = e.config) == null ? void 0 : n.get) == null ? void 0 : o.call(n, "user.currency_code")) || c.currency || "SAR")
+        currency: y(((n = (o = e.config) == null ? void 0 : o.get) == null ? void 0 : n.call(o, "user.currency_code")) || c.currency || "SAR")
       };
     } catch {
       this.product = null;
@@ -506,58 +534,58 @@ const Z = class Z extends i2 {
    * product is added to the cart and the customer is taken to the cart instead.
    */
   async submit(t) {
-    var d, c, h;
+    var d, c, p;
     t.preventDefault();
     const e = this.c, i = window.salla, a = t.target;
     if (!e.productId || !((d = i == null ? void 0 : i.cart) != null && d.addItem)) {
       e.ctaLink && (window.location.href = e.ctaLink);
       return;
     }
-    const l = {};
-    new FormData(a).forEach((m, p) => {
-      const f = p.match(/^options\[(\d+)\]$/);
-      f && typeof m == "string" && m && (l[f[1]] = m);
+    const s = {};
+    new FormData(a).forEach((m, h) => {
+      const f = h.match(/^options\[(\d+)\]$/);
+      f && typeof m == "string" && m && (s[f[1]] = m);
     });
-    const n = this.selectedQuantity(a);
-    if (e.ctaAction === "buy_now" && !_() && W()) {
-      J(n);
+    const o = this.selectedQuantity(a);
+    if (e.ctaAction === "buy_now" && !W() && U()) {
+      K(o);
       return;
     }
-    const o = a.querySelector(".wahaj-cta");
-    o == null || o.setAttribute("disabled", ""), o == null || o.setAttribute("aria-busy", "true");
+    const n = a.querySelector(".wahaj-cta");
+    n == null || n.setAttribute("disabled", ""), n == null || n.setAttribute("aria-busy", "true");
     try {
-      if (e.ctaAction === "buy_now" && await this.quickCheckout(a, n)) return;
-      await i.cart.addItem({ id: e.productId, quantity: n, options: l }), e.ctaAction === "buy_now" ? window.location.href = ((h = (c = i.url) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "cart")) || "/cart" : e.ctaAction === "link" && e.ctaLink && (window.location.href = e.ctaLink);
+      if (e.ctaAction === "buy_now" && await this.quickCheckout(a, o)) return;
+      await i.cart.addItem({ id: e.productId, quantity: o, options: s }), e.ctaAction === "buy_now" ? window.location.href = ((p = (c = i.url) == null ? void 0 : c.get) == null ? void 0 : p.call(c, "cart")) || "/cart" : e.ctaAction === "link" && e.ctaLink && (window.location.href = e.ctaLink);
     } catch {
     } finally {
-      o == null || o.removeAttribute("disabled"), o == null || o.removeAttribute("aria-busy");
+      n == null || n.removeAttribute("disabled"), n == null || n.removeAttribute("aria-busy");
     }
   }
   /** Returns true when the customer is on the way to checkout (or the login window opened). */
   async quickCheckout(t, e) {
-    var d, c, h, m, p, f, b, k, L, R;
+    var d, c, p, m, h, f, b, k, L, _;
     const i = window.salla, a = (d = i == null ? void 0 : i.api) == null ? void 0 : d.request;
     if (typeof a != "function") return !1;
-    const l = t.querySelector("salla-product-options");
-    if (l && typeof l.reportValidity == "function" && !await l.reportValidity() || !t.reportValidity()) return !0;
-    const n = new FormData(t);
-    n.set("id", this.c.productId), n.set("quantity", String(e)), n.set("source", "buy_now");
-    const o = (g) => {
-      var A, F, Y, $, G;
-      const B = ((A = g == null ? void 0 : g.data) == null ? void 0 : A.url) || ((F = g == null ? void 0 : g.data) == null ? void 0 : F.redirect);
-      return B ? (window.location.href = B, !0) : ((Y = g == null ? void 0 : g.data) == null ? void 0 : Y.to) === "login" ? ((G = ($ = i.event) == null ? void 0 : $.dispatch) == null || G.call($, "login::open"), !0) : !1;
+    const s = t.querySelector("salla-product-options");
+    if (s && typeof s.reportValidity == "function" && !await s.reportValidity() || !t.reportValidity()) return !0;
+    const o = new FormData(t);
+    o.set("id", this.c.productId), o.set("quantity", String(e)), o.set("source", "buy_now");
+    const n = (g) => {
+      var A, R, F, $, Y;
+      const B = ((A = g == null ? void 0 : g.data) == null ? void 0 : A.url) || ((R = g == null ? void 0 : g.data) == null ? void 0 : R.redirect);
+      return B ? (window.location.href = B, !0) : ((F = g == null ? void 0 : g.data) == null ? void 0 : F.to) === "login" ? ((Y = ($ = i.event) == null ? void 0 : $.dispatch) == null || Y.call($, "login::open"), !0) : !1;
     };
     try {
-      return o(await a.call(i.api, "checkout/mini", n, "post"));
+      return n(await a.call(i.api, "checkout/mini", o, "post"));
     } catch (g) {
-      if (((m = (h = (c = g == null ? void 0 : g.response) == null ? void 0 : c.data) == null ? void 0 : h.error) == null ? void 0 : m.code) === "token_not_provided")
+      if (((m = (p = (c = g == null ? void 0 : g.response) == null ? void 0 : c.data) == null ? void 0 : p.error) == null ? void 0 : m.code) === "token_not_provided")
         try {
-          return o(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, n, "post"));
+          return n(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, o, "post"));
         } catch {
           return !1;
         }
-      const A = (b = (f = (p = g == null ? void 0 : g.response) == null ? void 0 : p.data) == null ? void 0 : f.error) == null ? void 0 : b.message;
-      return A && ((k = g == null ? void 0 : g.response) == null ? void 0 : k.status) === 422 ? ((R = (L = i.notify) == null ? void 0 : L.error) == null || R.call(L, A), !0) : !1;
+      const A = (b = (f = (h = g == null ? void 0 : g.response) == null ? void 0 : h.data) == null ? void 0 : f.error) == null ? void 0 : b.message;
+      return A && ((k = g == null ? void 0 : g.response) == null ? void 0 : k.status) === 422 ? ((_ = (L = i.notify) == null ? void 0 : L.error) == null || _.call(L, A), !0) : !1;
     }
   }
   /** Manual mode button: use the page's own purchase control, else follow the merchant link. */
@@ -567,9 +595,9 @@ const Z = class Z extends i2 {
       window.location.href = t.ctaLink;
       return;
     }
-    if (W()) {
+    if (U()) {
       const i = this.tierIndex();
-      J(i >= 0 ? t.tiers[i].qty : 1);
+      K(i >= 0 ? t.tiers[i].qty : 1);
       return;
     }
     const e = ["salla-quick-buy button", "[data-buy-now]", "salla-add-product-button button", ".btn-add-to-cart"].map((i) => document.querySelector(i)).find(Boolean);
@@ -585,7 +613,7 @@ const Z = class Z extends i2 {
       (i = this.lightRoot) == null || i.remove(), this.lightRoot = null;
       return;
     }
-    f2(), this.lightRoot || (this.lightRoot = document.createElement("div"), this.lightRoot.slot = "buy", this.appendChild(this.lightRoot)), r2(this.lightTemplate(), this.lightRoot), this.mountBundlesApp();
+    m2(), this.lightRoot || (this.lightRoot = document.createElement("div"), this.lightRoot.slot = "buy", this.appendChild(this.lightRoot)), n2(this.lightTemplate(), this.lightRoot), this.mountBundlesApp();
   }
   /**
    * Hands the product to the bundles app ("عروض المنتجات والباقات").
@@ -593,78 +621,78 @@ const Z = class Z extends i2 {
    * already ran, it can re-mount through window.BundlePro.mount (if exposed) or the "wahaj:product" event.
    */
   mountBundlesApp() {
-    var a, l;
+    var a, s;
     const t = this.c;
     if (!t.productId || t.offersMode === "none" || this.useTiers() || !N()) return;
     const e = (a = this.lightRoot) == null ? void 0 : a.querySelector("#bundle-pro-widget");
     if (!e || e.dataset.wahajMounted === t.productId) return;
     e.dataset.wahajMounted = t.productId;
     const i = window;
-    i.__BUNDLE_PRO_PRODUCT_ID__ = t.productId, typeof ((l = i.BundlePro) == null ? void 0 : l.mount) == "function" && i.BundlePro.mount(e, t.productId), document.dispatchEvent(new CustomEvent("wahaj:product", { detail: { productId: t.productId, element: e } }));
+    i.__BUNDLE_PRO_PRODUCT_ID__ = t.productId, typeof ((s = i.BundlePro) == null ? void 0 : s.mount) == "function" && i.BundlePro.mount(e, t.productId), document.dispatchEvent(new CustomEvent("wahaj:product", { detail: { productId: t.productId, element: e } }));
   }
   /**
    * With the bundles app's offers in the Hero, the app adds the chosen bundle to the cart itself
    * when the Hero button is pressed. For "buy now", the customer then goes straight on to checkout.
    */
   watchBundleAdd(t) {
-    var h, m, p;
-    if (this.c.ctaAction !== "buy_now" || !_() || !((m = (h = t.target) == null ? void 0 : h.closest) != null && m.call(h, ".wahaj-cta"))) return;
-    const i = window.salla, a = (p = i == null ? void 0 : i.cart) == null ? void 0 : p.event;
+    var p, m, h;
+    if (this.c.ctaAction !== "buy_now" || !W() || !((m = (p = t.target) == null ? void 0 : p.closest) != null && m.call(p, ".wahaj-cta"))) return;
+    const i = window.salla, a = (h = i == null ? void 0 : i.cart) == null ? void 0 : h.event;
     if (typeof (a == null ? void 0 : a.onItemAdded) != "function" || Date.now() - this.bundleArmedAt < 1500) return;
     this.bundleArmedAt = Date.now();
-    const l = ++this.bundleWatch;
-    let n = 0;
-    const o = () => {
+    const s = ++this.bundleWatch;
+    let o = 0;
+    const n = () => {
       var f;
       (f = a.offItemAdded) == null || f.call(a, d), window.clearTimeout(c);
     }, d = () => {
-      if (l !== this.bundleWatch) return o();
-      window.clearTimeout(n), n = window.setTimeout(() => {
+      if (s !== this.bundleWatch) return n();
+      window.clearTimeout(o), o = window.setTimeout(() => {
         var f, b;
-        o(), typeof i.cart.submit == "function" ? i.cart.submit() : window.location.href = ((b = (f = i.url) == null ? void 0 : f.get) == null ? void 0 : b.call(f, "cart")) || "/cart";
+        n(), typeof i.cart.submit == "function" ? i.cart.submit() : window.location.href = ((b = (f = i.url) == null ? void 0 : f.get) == null ? void 0 : b.call(f, "cart")) || "/cart";
       }, 800);
-    }, c = window.setTimeout(o, 2e4);
+    }, c = window.setTimeout(n, 2e4);
     a.onItemAdded(d);
   }
   lightTemplate() {
     const t = this.c, e = this.product;
-    e ? e.regular && (t.savings || s`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
-    const i = e ? !e.available : !1, a = this.tierIndex(), l = a >= 0 ? t.tiers : [], n = t.offersMode !== "none" && !this.useTiers() && N();
-    return s`
+    e ? e.regular && (t.savings || l`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
+    const i = e ? !e.available : !1, a = this.tierIndex(), s = a >= 0 ? t.tiers : [], o = t.offersMode !== "none" && !this.useTiers() && N();
+    return l`
       <div
         class="wahaj-buy"
-        @pointerdown=${{ handleEvent: (o) => this.watchBundleAdd(o), capture: !0 }}
-        @keydown=${{ handleEvent: (o) => (o.key === "Enter" || o.key === " ") && this.watchBundleAdd(o), capture: !0 }}
-        @click=${{ handleEvent: (o) => this.watchBundleAdd(o), capture: !0 }}
+        @pointerdown=${{ handleEvent: (n) => this.watchBundleAdd(n), capture: !0 }}
+        @keydown=${{ handleEvent: (n) => (n.key === "Enter" || n.key === " ") && this.watchBundleAdd(n), capture: !0 }}
+        @click=${{ handleEvent: (n) => this.watchBundleAdd(n), capture: !0 }}
         dir="${I()}"
-        style="--wahaj-accent:${t.accent};--wahaj-accent-soft:${X(t.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(l.length, 1), 3)}"
+        style="--wahaj-accent:${t.accent};--wahaj-accent-soft:${G(t.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(s.length, 1), 3)}"
       >
-        ${n ? s`<div id="bundle-pro-widget" class="bp-widget-mount"></div>` : u}
-        ${l.length ? s`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
-              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(o) => this.arrowKeys(o, l.length, (d) => this.activeTier = d, this.tierIndex())}>
-                ${l.map(
-      (o, d) => s`<button type="button" class="wahaj-tier" role="radio" aria-checked="${d === a}" tabindex="${d === a ? 0 : -1}" @click=${() => this.activeTier = d}>
-                    ${o.badge ? s`<span class="wahaj-badge">${o.badge}</span>` : u}
-                    <strong>${o.title}</strong>
-                    ${this.tierPrice(o) !== u ? s`<span class="wahaj-tier-price">${this.tierPrice(o)}</span>` : u}
-                    ${o.subtitle ? s`<small>${o.subtitle}</small>` : u}
+        ${o ? l`<div id="bundle-pro-widget" class="bp-widget-mount"></div>` : u}
+        ${s.length ? l`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
+              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(n) => this.arrowKeys(n, s.length, (d) => this.activeTier = d, this.tierIndex())}>
+                ${s.map(
+      (n, d) => l`<button type="button" class="wahaj-tier" role="radio" aria-checked="${d === a}" tabindex="${d === a ? 0 : -1}" @click=${() => this.activeTier = d}>
+                    ${n.badge ? l`<span class="wahaj-badge">${n.badge}</span>` : u}
+                    <strong>${n.title}</strong>
+                    ${this.tierPrice(n) !== u ? l`<span class="wahaj-tier-price">${this.tierPrice(n)}</span>` : u}
+                    ${n.subtitle ? l`<small>${n.subtitle}</small>` : u}
                   </button>`
     )}
               </div>` : u}
-        <form class="wahaj-form product-form" @submit=${(o) => this.submit(o)}>
+        <form class="wahaj-form product-form" @submit=${(n) => this.submit(n)}>
           <input type="hidden" name="id" .value=${t.productId} />
-          ${e != null && e.hasOptions ? s`<salla-product-options product-id="${t.productId}" options="${JSON.stringify(e.options)}"></salla-product-options>` : u}
+          ${e != null && e.hasOptions ? l`<salla-product-options product-id="${t.productId}" options="${JSON.stringify(e.options)}"></salla-product-options>` : u}
           <div class="wahaj-row">
-            ${t.showQty && !l.length && !n ? s`<select class="wahaj-qty" name="quantity" aria-label="${w("quantity")}">
-                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((o) => s`<option value="${o}">${o}</option>`)}
+            ${t.showQty && !s.length && !o ? l`<select class="wahaj-qty" name="quantity" aria-label="${w("quantity")}">
+                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => l`<option value="${n}">${n}</option>`)}
                 </select>` : u}
-            <button class="wahaj-cta" type="submit" style="background:${t.ctaColor};color:${Q(t.ctaColor)}" ?disabled=${i}>
+            <button class="wahaj-cta" type="submit" style="background:${t.ctaColor};color:${X(t.ctaColor)}" ?disabled=${i}>
               ${i ? w("outOfStock") : t.ctaText}
             </button>
           </div>
         </form>
-        ${t.showQuickOrder && !i ? s`<salla-quick-order product-id="${t.productId}"></salla-quick-order>` : u}
-        ${t.showSallaOffers ? s`<salla-offer product-id="${t.productId}"></salla-offer>` : u}
+        ${t.showQuickOrder && !i ? l`<salla-quick-order product-id="${t.productId}"></salla-quick-order>` : u}
+        ${t.showSallaOffers ? l`<salla-offer product-id="${t.productId}"></salla-offer>` : u}
       </div>
     `;
   }
@@ -675,9 +703,9 @@ const Z = class Z extends i2 {
   }
   /** Price with the riyal symbol on its left (SAMA guidance), in both languages. */
   money(t) {
-    var l;
-    const e = ((l = this.product) == null ? void 0 : l.currency) || "SAR", i = typeof t == "number" ? t : O(t), a = i !== null ? g2(i) : t;
-    return e.toUpperCase() === "SAR" ? s`<span class="money" dir="ltr"><i class="sar sicon-sar" aria-hidden="true"></i>${a}<span class="sr-only"> SAR</span></span>` : s`<span class="money" dir="ltr">${a} ${e}</span>`;
+    var s;
+    const e = ((s = this.product) == null ? void 0 : s.currency) || "SAR", i = typeof t == "number" ? t : O(t), a = i !== null ? w2(i) : t;
+    return e.toUpperCase() === "SAR" ? l`<span class="money" dir="ltr"><i class="sar sicon-sar" aria-hidden="true"></i>${a}<span class="sr-only"> SAR</span></span>` : l`<span class="money" dir="ltr">${a} ${e}</span>`;
   }
   /**
    * Price line of a quantity card. The merchant types plain numbers; with a linked product an
@@ -691,46 +719,46 @@ const Z = class Z extends i2 {
       const d = Math.round((e.regular || e.price) * t.qty * 100) / 100;
       d > i && (a = d);
     }
-    const l = (d, c) => c !== null ? this.money(c) : d, n = l(t.price, i);
-    if (!n) return u;
-    const o = a !== null && i !== null && a <= i ? "" : l(t.compare, a);
-    return s`${n}${o ? s`<s>${o}</s>` : u}`;
+    const s = (d, c) => c !== null ? this.money(c) : d, o = s(t.price, i);
+    if (!o) return u;
+    const n = a !== null && i !== null && a <= i ? "" : s(t.compare, a);
+    return l`${o}${n ? l`<s>${n}</s>` : u}`;
   }
   renderTopBar(t, e) {
     if (!t.showTopBar || !t.topBar.length) return u;
-    const i = t.topBar.length, a = this.topIndex % i, l = (o) => {
-      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + o + i) % i;
-    }, n = (o) => () => {
-      this.topStopped || (this.topPaused = o);
+    const i = t.topBar.length, a = this.topIndex % i, s = (n) => {
+      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + n + i) % i;
+    }, o = (n) => () => {
+      this.topStopped || (this.topPaused = n);
     };
-    return s`<div class="top" @mouseenter=${n(!0)} @mouseleave=${n(!1)} @focusin=${n(!0)} @focusout=${n(!1)}>
+    return l`<div class="top" @mouseenter=${o(!0)} @mouseleave=${o(!1)} @focusin=${o(!0)} @focusout=${o(!1)}>
       <div class="container top-bar-inner">
-        <button class="top-nav" type="button" aria-label="${w("previous")}" @click=${() => l(-1)}>${e ? t2 : K}</button>
+        <button class="top-nav" type="button" aria-label="${w("previous")}" @click=${() => s(-1)}>${e ? e2 : t2}</button>
         <ul class="top-list">
           ${t.topBar.map(
-      (o, d) => s`<li class="top-item ${d === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(o.icon)}</span>${o.text}</li>`
+      (n, d) => l`<li class="top-item ${d === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(n.icon)}</span>${n.text}</li>`
     )}
         </ul>
-        <button class="top-nav" type="button" aria-label="${w("next")}" @click=${() => l(1)}>${e ? K : t2}</button>
+        <button class="top-nav" type="button" aria-label="${w("next")}" @click=${() => s(1)}>${e ? t2 : e2}</button>
       </div>
     </div>`;
   }
   renderManualBuy(t) {
     const e = this.tierIndex(), i = e >= 0 ? t.tiers : [];
-    return s`
-      ${i.length ? s`<p class="label" id="tiers-label">${t.offersTitle}</p>
-            <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(a) => this.arrowKeys(a, i.length, (l) => this.activeTier = l, e)} style="--cols:${Math.min(i.length, 3)}">
+    return l`
+      ${i.length ? l`<p class="label" id="tiers-label">${t.offersTitle}</p>
+            <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(a) => this.arrowKeys(a, i.length, (s) => this.activeTier = s, e)} style="--cols:${Math.min(i.length, 3)}">
               ${i.map(
-      (a, l) => s`<button type="button" class="tier" role="radio" aria-checked="${l === e}" tabindex="${l === e ? 0 : -1}" @click=${() => this.activeTier = l}>
-                  ${a.badge ? s`<span class="badge">${a.badge}</span>` : u}
+      (a, s) => l`<button type="button" class="tier" role="radio" aria-checked="${s === e}" tabindex="${s === e ? 0 : -1}" @click=${() => this.activeTier = s}>
+                  ${a.badge ? l`<span class="badge">${a.badge}</span>` : u}
                   <strong>${a.title}</strong>
-                  ${this.tierPrice(a) !== u ? s`<span class="tp">${this.tierPrice(a)}</span>` : u}
-                  ${a.subtitle ? s`<small>${a.subtitle}</small>` : u}
+                  ${this.tierPrice(a) !== u ? l`<span class="tp">${this.tierPrice(a)}</span>` : u}
+                  ${a.subtitle ? l`<small>${a.subtitle}</small>` : u}
                 </button>`
     )}
             </div>` : u}
       <div class="buy-row">
-        <button class="cta" type="button" style="background:${t.ctaColor};color:${Q(t.ctaColor)}" @click=${() => this.manualCta()}>${t.ctaText}</button>
+        <button class="cta" type="button" style="background:${t.ctaColor};color:${X(t.ctaColor)}" @click=${() => this.manualCta()}>${t.ctaText}</button>
       </div>
     `;
   }
@@ -738,18 +766,18 @@ const Z = class Z extends i2 {
     var i;
     if (!t.showTabs || !t.tabs.length) return u;
     const e = Math.min(Math.max(this.activeTab, 0), t.tabs.length - 1);
-    return s`<div class="tabs">
-        <div class="tabs-head" role="tablist" @keydown=${(a) => this.arrowKeys(a, t.tabs.length, (l) => this.activeTab = l, e)}>
+    return l`<div class="tabs">
+        <div class="tabs-head" role="tablist" @keydown=${(a) => this.arrowKeys(a, t.tabs.length, (s) => this.activeTab = s, e)}>
           ${t.tabs.map(
-      (a, l) => s`<button
+      (a, s) => l`<button
               class="tab"
               role="tab"
               type="button"
-              id="tab-${l}"
-              aria-controls="${l === e ? "panel" : u}"
-              aria-selected="${l === e}"
-              tabindex="${l === e ? 0 : -1}"
-              @click=${() => this.activeTab = l}
+              id="tab-${s}"
+              aria-controls="${s === e ? "panel" : u}"
+              aria-selected="${s === e}"
+              tabindex="${s === e ? 0 : -1}"
+              @click=${() => this.activeTab = s}
             >${a.title}</button>`
     )}
         </div>
@@ -757,29 +785,29 @@ const Z = class Z extends i2 {
       </div>
       <div class="acc">
         ${t.tabs.map(
-      (a, l) => s`<div class="acc-item">
-            <button class="acc-q" type="button" aria-expanded="${l === this.activeTab}" @click=${() => this.activeTab = this.activeTab === l ? -1 : l}>
-              <span>${a.title}</span><span aria-hidden="true">${l === this.activeTab ? "−" : "+"}</span>
+      (a, s) => l`<div class="acc-item">
+            <button class="acc-q" type="button" aria-expanded="${s === this.activeTab}" @click=${() => this.activeTab = this.activeTab === s ? -1 : s}>
+              <span>${a.title}</span><span aria-hidden="true">${s === this.activeTab ? "−" : "+"}</span>
             </button>
-            ${l === this.activeTab ? s`<div class="acc-a">${a.content}</div>` : u}
+            ${s === this.activeTab ? l`<div class="acc-a">${a.content}</div>` : u}
           </div>`
     )}
       </div>`;
   }
   render() {
-    const t = this.c, e = this.product, i = I(), a = i === "rtl", l = e != null && e.images.length ? e.images : t.gallery.length ? t.gallery : [n2], n = Math.min(this.activeImage, l.length - 1), o = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, d = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, c = e ? e.regular ? t.savings || s`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, h = e ? !e.available : !1, m = t.review ? x(t.review.avatar) : "";
-    return s`
-      <link rel="stylesheet" href="${e2}" />
-      <section dir="${i}" style="background:${t.bg};--accent:${t.accent};--accent-soft:${X(t.accent, 0.1)}" aria-label="${t.title}">
+    const t = this.c, e = this.product, i = I(), a = i === "rtl", s = e != null && e.images.length ? e.images : t.gallery.length ? t.gallery : [c2], o = Math.min(this.activeImage, s.length - 1), n = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, d = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, c = e ? e.regular ? t.savings || l`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, p = e ? !e.available : !1, m = t.review ? x(t.review.avatar) : "";
+    return l`
+      <link rel="stylesheet" href="${i2}" />
+      <section dir="${i}" style="background:${t.bg};--accent:${t.accent};--accent-soft:${G(t.accent, 0.1)}" aria-label="${t.title}">
         ${this.renderTopBar(t, a)}
         <div class="container">
           <div class="wrap">
             <div class="gallery">
-              <img class="main-img" src="${l[n]}" alt="${t.title}" />
-              ${l.length > 1 ? s`<div class="thumbs">
-                    ${l.slice(0, 6).map(
-      (p, f) => s`<button class="thumb-btn" type="button" aria-label="${w("image", { n: f + 1 })}" aria-pressed="${f === n}" @click=${() => this.activeImage = f}>
-                        <img src="${p}" alt="" loading="lazy" decoding="async" />
+              <img class="main-img" src="${s[o]}" alt="${t.title}" />
+              ${s.length > 1 ? l`<div class="thumbs">
+                    ${s.slice(0, 6).map(
+      (h, f) => l`<button class="thumb-btn" type="button" aria-label="${w("image", { n: f + 1 })}" aria-pressed="${f === o}" @click=${() => this.activeImage = f}>
+                        <img src="${h}" alt="" loading="lazy" decoding="async" />
                       </button>`
     )}
                   </div>` : u}
@@ -787,43 +815,43 @@ const Z = class Z extends i2 {
 
             <div class="info">
               <div class="rating">
-                ${U(t.ratingValue, t.starsColor)}
+                ${Q(t.ratingValue, t.starsColor)}
                 <span class="sr-only">${w("rating", { value: t.ratingValue })}</span>
                 <strong aria-hidden="true">${t.ratingValue}/5</strong>
-                ${t.ratingCount ? s`<span>· ${w("ratedBy", { count: t.ratingCount })}</span>` : u}
+                ${t.ratingCount ? l`<span>· ${w("ratedBy", { count: t.ratingCount })}</span>` : u}
               </div>
 
               <h1 class="title">${t.title}</h1>
-              ${t.subtitle ? s`<p class="subtitle">${t.subtitle}</p>` : u}
+              ${t.subtitle ? l`<p class="subtitle">${t.subtitle}</p>` : u}
 
               <div class="price-row">
-                ${o ? s`<span class="price">${t.priceFrom ? s`<span class="from">${w("startingFrom")}</span>` : u}${o}</span>` : u}
-                ${d ? s`<span class="price-before">${d}</span>` : u}
-                ${c ? s`<span class="savings">${c}</span>` : u}
-                ${h ? s`<span class="stock out"><span class="dot"></span>${w("outOfStock")}</span>` : t.stock ? s`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
+                ${n ? l`<span class="price">${t.priceFrom ? l`<span class="from">${w("startingFrom")}</span>` : u}${n}</span>` : u}
+                ${d ? l`<span class="price-before">${d}</span>` : u}
+                ${c ? l`<span class="savings">${c}</span>` : u}
+                ${p ? l`<span class="stock out"><span class="dot"></span>${w("outOfStock")}</span>` : t.stock ? l`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
               </div>
 
-              ${t.points.length ? s`<ul class="points">${t.points.map((p) => s`<li><span class="tick" aria-hidden="true">✓</span><span>${p}</span></li>`)}</ul>` : u}
+              ${t.points.length ? l`<ul class="points">${t.points.map((h) => l`<li><span class="tick" aria-hidden="true">✓</span><span>${h}</span></li>`)}</ul>` : u}
 
-              ${t.productId ? s`<slot name="buy"></slot>` : this.renderManualBuy(t)}
+              ${t.productId ? l`<slot name="buy"></slot>` : this.renderManualBuy(t)}
 
-              ${t.payments.length ? s`<div class="pay">
+              ${t.payments.length ? l`<div class="pay">
                     <ul aria-label="${w("securePayment")}">
-                      ${t.payments.map(([p, f]) => s`<li><img src="${l2[p]}" alt="${f}" loading="lazy" decoding="async" /></li>`)}
+                      ${t.payments.map(([h, f]) => l`<li><img src="${u2[h]}" alt="${f}" loading="lazy" decoding="async" /></li>`)}
                     </ul>
-                    ${t.secureLabel ? s`<span class="secure">${t.secureLabel}</span>` : u}
+                    ${t.secureLabel ? l`<span class="secure">${t.secureLabel}</span>` : u}
                   </div>` : u}
 
-              ${t.showTrust && t.trust.length ? s`<div class="trust-card">
-                    ${t.trust.map((p) => s`<div class="trust-row"><span class="ic" aria-hidden="true">${this.icon(p.icon)}</span><span>${p.text}</span></div>`)}
+              ${t.showTrust && t.trust.length ? l`<div class="trust-card">
+                    ${t.trust.map((h) => l`<div class="trust-row"><span class="ic" aria-hidden="true">${this.icon(h.icon)}</span><span>${h.text}</span></div>`)}
                   </div>` : u}
 
-              ${t.showReview && t.review ? s`<div class="review">
-                    ${m ? s`<img class="avatar" src="${m}" alt="${t.review.name}" loading="lazy" />` : s`<span class="avatar" aria-hidden="true">${u2()}</span>`}
+              ${t.showReview && t.review ? l`<div class="review">
+                    ${m ? l`<img class="avatar" src="${m}" alt="${t.review.name}" loading="lazy" />` : l`<span class="avatar" aria-hidden="true">${h2()}</span>`}
                     <div>
                       <p class="rtext">${t.review.text}</p>
-                      ${t.review.name ? s`<div class="rname">${t.review.name}</div>` : u}
-                      ${U(5, t.starsColor)}
+                      ${t.review.name ? l`<div class="rname">${t.review.name}</div>` : u}
+                      ${Q(5, t.starsColor)}
                     </div>
                   </div>` : u}
 
@@ -832,11 +860,11 @@ const Z = class Z extends i2 {
           </div>
         </div>
 
-        ${t.showLogos && t.logos.length ? s`<div class="logos">
+        ${t.showLogos && t.logos.length ? l`<div class="logos">
               <div class="container logos-inner">
-                ${t.logosTitle ? s`<span class="logos-title">${t.logosTitle}</span>` : u}
+                ${t.logosTitle ? l`<span class="logos-title">${t.logosTitle}</span>` : u}
                 ${t.logos.map(
-      (p) => x(p.image) ? s`<span class="logo"><img src="${x(p.image)}" alt="${p.name || ""}" loading="lazy" /></span>` : s`<span class="logo">${p.name}</span>`
+      (h) => x(h.image) ? l`<span class="logo"><img src="${x(h.image)}" alt="${h.name || ""}" loading="lazy" /></span>` : l`<span class="logo">${h.name}</span>`
     )}
               </div>
             </div>` : u}
@@ -844,14 +872,14 @@ const Z = class Z extends i2 {
     `;
   }
 };
-Z.properties = {
+S.properties = {
   config: { type: Object },
   activeImage: { state: !0 },
   activeTab: { state: !0 },
   activeTier: { state: !0 },
   topIndex: { state: !0 },
   product: { state: !0 }
-}, Z.styles = a2`
+}, S.styles = s2`
     :host { display: block; font-family: inherit; color: #1f2937; }
     * { box-sizing: border-box; }
     img { display: block; max-width: 100%; }
@@ -973,7 +1001,7 @@ Z.properties = {
       .logos-title { width: 100%; }
     }
   `;
-let T = Z;
+let T = S;
 typeof T < "u" && T.registerSallaComponent("salla-hero");
 export {
   T as default
