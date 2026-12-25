@@ -1,7 +1,7 @@
 import { css as A, html as a, nothing as c, LitElement as M } from "lit";
 function m() {
-  var r, n, i, o, u, s, l, d, C;
-  const e = window, t = ((i = (n = (r = e.salla) == null ? void 0 : r.lang) == null ? void 0 : n.getLocale) == null ? void 0 : i.call(n)) || ((s = (u = (o = e.Salla) == null ? void 0 : o.lang) == null ? void 0 : u.getLocale) == null ? void 0 : s.call(u)) || ((C = (d = (l = e.salla) == null ? void 0 : l.config) == null ? void 0 : d.get) == null ? void 0 : C.call(d, "user.language_code"));
+  var r, i, n, o, u, s, l, d, C;
+  const e = window, t = ((n = (i = (r = e.salla) == null ? void 0 : r.lang) == null ? void 0 : i.getLocale) == null ? void 0 : n.call(i)) || ((s = (u = (o = e.Salla) == null ? void 0 : o.lang) == null ? void 0 : u.getLocale) == null ? void 0 : s.call(u)) || ((C = (d = (l = e.salla) == null ? void 0 : l.config) == null ? void 0 : d.get) == null ? void 0 : C.call(d, "user.language_code"));
   return String(t || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
 function P() {
@@ -61,9 +61,9 @@ const b = {
     save: "Save"
   }
 };
-function v(e, t = {}) {
-  let n = (b[m()] || b.en)[e] ?? b.en[e] ?? e;
-  return Object.entries(t).forEach(([i, o]) => n = n.replace(`{${i}}`, String(o))), n;
+function w(e, t = {}) {
+  let i = (b[m()] || b.en)[e] ?? b.en[e] ?? e;
+  return Object.entries(t).forEach(([n, o]) => i = i.replace(`{${n}}`, String(o))), i;
 }
 function y(e) {
   if (e == null) return "";
@@ -78,22 +78,22 @@ function y(e) {
 function h(e, t) {
   return e == null ? t : y(e).trim();
 }
-function w(e, t) {
+function v(e, t) {
   return e == null || e === "" ? t : Array.isArray(e) ? e.length > 0 : !(e === !1 || e === 0 || e === "0" || e === "false");
 }
 function p(e, t) {
   const r = y(e).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(r) ? r : t;
 }
-function k(e, t, r = -1 / 0, n = 1 / 0) {
-  const i = Number.parseFloat(y(e));
-  return Number.isFinite(i) ? Math.min(n, Math.max(r, i)) : t;
+function k(e, t, r = -1 / 0, i = 1 / 0) {
+  const n = Number.parseFloat(y(e));
+  return Number.isFinite(n) ? Math.min(i, Math.max(r, n)) : t;
 }
 function S(e, t) {
   const r = Array.isArray(e) ? e[0] : e;
   if (r && typeof r == "object") {
-    const n = r.value ?? r.key ?? r.id;
-    return n ? String(n) : t;
+    const i = r.value ?? r.key ?? r.id;
+    return i ? String(i) : t;
   }
   return r ? String(r) : t;
 }
@@ -111,18 +111,18 @@ function E(e) {
 }
 function D(e, t) {
   let r = e.replace("#", "");
-  r.length === 3 && (r = r.split("").map((i) => i + i).join(""));
-  const n = Number.parseInt(r, 16);
-  return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${t})`;
+  r.length === 3 && (r = r.split("").map((n) => n + n).join(""));
+  const i = Number.parseInt(r, 16);
+  return `rgba(${i >> 16 & 255},${i >> 8 & 255},${i & 255},${t})`;
 }
 function Z(e) {
   let t = e.replace("#", "");
   t.length === 3 && (t = t.split("").map((s) => s + s).join(""));
-  const r = Number.parseInt(t, 16), [n, i, o] = [r >> 16 & 255, r >> 8 & 255, r & 255].map((s) => {
+  const r = Number.parseInt(t, 16), [i, n, o] = [r >> 16 & 255, r >> 8 & 255, r & 255].map((s) => {
     const l = s / 255;
     return l <= 0.03928 ? l / 12.92 : ((l + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * n + 0.7152 * i + 0.0722 * o > 0.45 ? "#111827" : "#ffffff";
+  return 0.2126 * i + 0.7152 * n + 0.0722 * o > 0.45 ? "#111827" : "#ffffff";
 }
 const B = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
@@ -221,7 +221,7 @@ const W = A`
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
 
-  .section { padding: 3.5rem 1rem; }
+  .section { padding: 3.5rem 1rem; overflow-x: clip; }
   .container { max-width: 1140px; margin-inline: auto; }
 
   .head { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
@@ -258,6 +258,9 @@ const W = A`
   /* Horizontal scroller with prev/next buttons */
   .scroller { position: relative; }
   .track {
+    /* position: relative keeps absolutely positioned bits inside the cards (screen-reader labels)
+       clipped by the scroller; without it they stick out and widen the whole page on phones. */
+    position: relative;
     display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
     scroll-behavior: smooth; scrollbar-width: none; padding: 0.25rem 0.1rem 0.75rem;
     overscroll-behavior-x: contain;
@@ -307,17 +310,17 @@ const W = A`
 function T(e, t) {
   const r = `lp-star-${t.replace("#", "")}`;
   return a`<span class="stars" aria-hidden="true">
-    ${[0, 1, 2, 3, 4].map((n) => {
-    const i = Math.round(Math.max(0, Math.min(1, e - n)) * 100);
+    ${[0, 1, 2, 3, 4].map((i) => {
+    const n = Math.round(Math.max(0, Math.min(1, e - i)) * 100);
     return a`<svg viewBox="0 0 20 20">
         <defs>
-          <linearGradient id="${r}-${i}">
-            <stop offset="${i}%" stop-color="${t}"></stop>
-            <stop offset="${i}%" stop-color="#d1d5db"></stop>
+          <linearGradient id="${r}-${n}">
+            <stop offset="${n}%" stop-color="${t}"></stop>
+            <stop offset="${n}%" stop-color="#d1d5db"></stop>
           </linearGradient>
         </defs>
         <path
-          fill="url(#${r}-${i})"
+          fill="url(#${r}-${n})"
           d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"
         ></path>
       </svg>`;
@@ -328,8 +331,8 @@ function z() {
   return Array.from(document.querySelectorAll("body *")).find((e) => /^SALLA-HERO(-|$)/.test(e.tagName));
 }
 function H(e, t = "start") {
-  var n;
-  const r = (n = window.matchMedia) == null ? void 0 : n.call(window, "(prefers-reduced-motion: reduce)").matches;
+  var i;
+  const r = (i = window.matchMedia) == null ? void 0 : i.call(window, "(prefers-reduced-motion: reduce)").matches;
   e.scrollIntoView({ behavior: r ? "auto" : "smooth", block: t });
 }
 function Y() {
@@ -343,7 +346,7 @@ function j() {
     const t = e.closest("div.fixed");
     if (!t || t.offsetWidth === 0 || getComputedStyle(t).display === "none") continue;
     const r = Array.from(t.querySelectorAll("button")).find(
-      (n) => !n.closest("salla-quick-buy") && n.offsetWidth > 0
+      (i) => !i.closest("salla-quick-buy") && i.offsetWidth > 0
     );
     if (r) return r;
   }
@@ -356,8 +359,8 @@ function V(e, t) {
     r.setValue(t);
     return;
   }
-  const n = e.querySelector('input[name="quantity"]');
-  n && (n.value = String(t), n.dispatchEvent(new Event("input", { bubbles: !0 })), n.dispatchEvent(new Event("change", { bubbles: !0 })));
+  const i = e.querySelector('input[name="quantity"]');
+  i && (i.value = String(t), i.dispatchEvent(new Event("input", { bubbles: !0 })), i.dispatchEvent(new Event("change", { bubbles: !0 })));
 }
 function G() {
   const e = document.getElementById("bundle-pro-widget");
@@ -369,14 +372,14 @@ function O(e) {
     window.location.href = r;
     return;
   }
-  const n = G();
-  if (n) {
-    H(n, "center");
+  const i = G();
+  if (i) {
+    H(i, "center");
     return;
   }
-  const i = Y();
-  if (i) {
-    V(i, Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), H(i);
+  const n = Y();
+  if (n) {
+    V(n, Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), H(n);
     return;
   }
   const o = j();
@@ -396,37 +399,37 @@ function O(e) {
   t ? H(t) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function F(e, t) {
-  const r = p(e.cta_color, "#1a8917"), n = L.map(([i]) => i).filter((i) => w(e[`pay_${i}`], N.includes(i)));
+  const r = p(e.cta_color, "#1a8917"), i = L.map(([n]) => n).filter((n) => v(e[`pay_${n}`], N.includes(n)));
   return {
-    enabled: w(e.show_cta, t.enabled ?? !0),
+    enabled: v(e.show_cta, t.enabled ?? !0),
     text: h(e.cta_text, t.text),
     note: h(e.cta_note, ""),
     bg: r,
     fg: Z(r),
     action: S(e.cta_action, "scroll"),
     link: E(e.cta_link),
-    showRating: w(e.show_rating, !0),
+    showRating: v(e.show_rating, !0),
     rating: k(e.rating_value, 4.8, 0, 5),
     ratingCount: h(e.rating_count, "5000"),
     starsColor: p(e.stars_color, "#f5a623"),
-    payments: L.filter(([i]) => n.includes(i))
+    payments: L.filter(([n]) => i.includes(n))
   };
 }
 function X(e, t = "") {
   if (!e.enabled) return c;
-  const r = `background:${e.bg};color:${e.fg}`, n = e.action === "link" && e.link ? a`<a class="cta-btn" style="${r}" href="${e.link}">${e.text}</a>` : a`<button class="cta-btn" type="button" style="${r}" @click=${() => O()}>${e.text}</button>`;
+  const r = `background:${e.bg};color:${e.fg}`, i = e.action === "link" && e.link ? a`<a class="cta-btn" style="${r}" href="${e.link}">${e.text}</a>` : a`<button class="cta-btn" type="button" style="${r}" @click=${() => O()}>${e.text}</button>`;
   return a`<div class="cta-block ${t}">
     ${e.showRating ? a`<div class="cta-rating">
           ${T(e.rating, e.starsColor)}
-          <span class="sr-only">${v("rating", { value: e.rating })}</span>
+          <span class="sr-only">${w("rating", { value: e.rating })}</span>
           <strong aria-hidden="true">${e.rating}</strong>
-          ${e.ratingCount ? a`<span>· ${v("reviews", { count: e.ratingCount })}</span>` : c}
+          ${e.ratingCount ? a`<span>· ${w("reviews", { count: e.ratingCount })}</span>` : c}
         </div>` : c}
-    ${n}
+    ${i}
     ${e.note ? a`<p class="cta-note">${e.note}</p>` : c}
-    ${e.payments.length ? a`<ul class="pay" aria-label="${v("securePayment")}">
+    ${e.payments.length ? a`<ul class="pay" aria-label="${w("securePayment")}">
           ${e.payments.map(
-    ([i, o]) => a`<li><img src="${q[i]}" alt="${o}" loading="lazy" decoding="async" /></li>`
+    ([n, o]) => a`<li><img src="${q[n]}" alt="${o}" loading="lazy" decoding="async" /></li>`
   )}
         </ul>` : c}
   </div>`;
@@ -439,21 +442,21 @@ a`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 </svg>`;
 const g = class g extends M {
   get data() {
-    const t = this.config || {}, r = p(t.bg_color, "#f4f4f5"), n = E(t.bg_image);
+    const t = this.config || {}, r = p(t.bg_color, "#f4f4f5"), i = E(t.bg_image);
     return {
       bg: r,
-      image: n,
+      image: i,
       overlay: k(t.overlay_opacity, 55, 0, 90) / 100,
       headline: h(t.heading, x("جاهز تبدأ تجربتك اليوم؟")),
       subtitle: h(t.subheading, x("انضم لآلاف العملاء الراضين، والكمية المتوفرة بهذا السعر محدودة.")),
-      textColor: n ? "#ffffff" : p(t.text_color, Z(r)),
+      textColor: i ? "#ffffff" : p(t.text_color, Z(r)),
       cta: F({ ...t, show_cta: !0 }, { text: x("اطلب الآن") })
     };
   }
   render() {
-    const t = this.data, r = t.textColor.toLowerCase() === "#ffffff" || t.textColor.toLowerCase() === "#fff", n = t.image ? `background-color:${t.bg};background-image:url('${t.image.replace(/['()\\\s"]/g, (i) => "%" + i.charCodeAt(0).toString(16).padStart(2, "0"))}')` : `background:${t.bg}`;
+    const t = this.data, r = t.textColor.toLowerCase() === "#ffffff" || t.textColor.toLowerCase() === "#fff", i = t.image ? `background-color:${t.bg};background-image:url('${t.image.replace(/['()\\\s"]/g, (n) => "%" + n.charCodeAt(0).toString(16).padStart(2, "0"))}')` : `background:${t.bg}`;
     return a`
-      <section class="section ${r ? "on-dark" : ""}" dir="${P()}" style="${n}" aria-label="${t.headline || c}">
+      <section class="section ${r ? "on-dark" : ""}" dir="${P()}" style="${i}" aria-label="${t.headline || c}">
         ${t.image ? a`<div class="overlay" style="background:${D("#000000", t.overlay)}"></div>` : c}
         <div class="inner" style="color:${t.textColor}">
           ${t.headline ? a`<h2>${t.headline}</h2>` : c}

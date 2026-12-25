@@ -1,7 +1,7 @@
 import { css as D, html as n, nothing as l, LitElement as W } from "lit";
 function k() {
-  var i, r, o, s, a, d, c, u, v;
-  const t = window, e = ((o = (r = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : o.call(r)) || ((d = (a = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : a.getLocale) == null ? void 0 : d.call(a)) || ((v = (u = (c = t.salla) == null ? void 0 : c.config) == null ? void 0 : u.get) == null ? void 0 : v.call(u, "user.language_code"));
+  var i, r, o, s, a, d, c, p, v;
+  const t = window, e = ((o = (r = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : r.getLocale) == null ? void 0 : o.call(r)) || ((d = (a = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : a.getLocale) == null ? void 0 : d.call(a)) || ((v = (p = (c = t.salla) == null ? void 0 : c.config) == null ? void 0 : p.get) == null ? void 0 : v.call(p, "user.language_code"));
   return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
 function N() {
@@ -208,7 +208,7 @@ Elegant gift wrapping`,
   "عبوة مقاومة للتسريب": "Leak-proof pack",
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
-function p(t) {
+function u(t) {
   return k() === "ar" ? t : O[t] ?? t;
 }
 const G = D`
@@ -223,7 +223,7 @@ const G = D`
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
 
-  .section { padding: 3.5rem 1rem; }
+  .section { padding: 3.5rem 1rem; overflow-x: clip; }
   .container { max-width: 1140px; margin-inline: auto; }
 
   .head { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
@@ -260,6 +260,9 @@ const G = D`
   /* Horizontal scroller with prev/next buttons */
   .scroller { position: relative; }
   .track {
+    /* position: relative keeps absolutely positioned bits inside the cards (screen-reader labels)
+       clipped by the scroller; without it they stick out and widen the whole page on phones. */
+    position: relative;
     display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
     scroll-behavior: smooth; scrollbar-width: none; padding: 0.25rem 0.1rem 0.75rem;
     overscroll-behavior-x: contain;
@@ -389,8 +392,8 @@ function J(t) {
       let d = 0;
       const c = window.setInterval(() => {
         var v;
-        const u = (v = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : v.closest("div.fixed");
-        u != null && u.querySelector("salla-quantity-input") ? (window.clearInterval(c), M(u, a)) : ++d > 30 && window.clearInterval(c);
+        const p = (v = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : v.closest("div.fixed");
+        p != null && p.querySelector("salla-quantity-input") ? (window.clearInterval(c), M(p, a)) : ++d > 30 && window.clearInterval(c);
       }, 100);
     }
     return;
@@ -489,10 +492,10 @@ function t2(t, e) {
   return E.get(t);
 }
 const i2 = () => [
-  { avatar: "", name: p("سارة القحطاني"), rating: 5, text: p("من أفضل المنتجات اللي جربتها، النتيجة واضحة والتغليف فخم."), verified: !0 },
-  { avatar: "", name: p("عبدالله الشمري"), rating: 5, text: p("وصلني الطلب بسرعة والجودة أعلى من توقعاتي. أكيد بكرر الطلب."), verified: !0 },
-  { avatar: "", name: p("نورة العتيبي"), rating: 4, text: p("تجربة ممتازة وخدمة العملاء متعاونين جداً."), verified: !0 },
-  { avatar: "", name: p("فهد الدوسري"), rating: 5, text: p("يستاهل كل ريال، أنصح فيه أهلي وأصحابي."), verified: !0 }
+  { avatar: "", name: u("سارة القحطاني"), rating: 5, text: u("من أفضل المنتجات اللي جربتها، النتيجة واضحة والتغليف فخم."), verified: !0 },
+  { avatar: "", name: u("عبدالله الشمري"), rating: 5, text: u("وصلني الطلب بسرعة والجودة أعلى من توقعاتي. أكيد بكرر الطلب."), verified: !0 },
+  { avatar: "", name: u("نورة العتيبي"), rating: 4, text: u("تجربة ممتازة وخدمة العملاء متعاونين جداً."), verified: !0 },
+  { avatar: "", name: u("فهد الدوسري"), rating: 5, text: u("يستاهل كل ريال، أنصح فيه أهلي وأصحابي."), verified: !0 }
 ], x = class x extends W {
   constructor() {
     super(), this.seen = !1, this.playing = -1, this.posters = {};
@@ -563,8 +566,8 @@ const i2 = () => [
     })).filter((a) => a.url), s = L(e.photos).map((a) => b(f(a, "photos", "image"))).filter(Boolean);
     return {
       bg: y(e.bg_color, "#ffffff"),
-      title: C(e.heading, p("آراء عملائنا")),
-      subtitle: C(e.subheading, p("أكثر من 5000 عميل جرّبوا المنتج، وهذه بعض تجاربهم.")),
+      title: C(e.heading, u("آراء عملائنا")),
+      subtitle: C(e.subheading, u("أكثر من 5000 عميل جرّبوا المنتج، وهذه بعض تجاربهم.")),
       starsColor: y(e.reviews_stars_color ?? e.stars_color, "#f5a623"),
       showReviews: m(e.show_reviews, !0),
       reviews: r,
@@ -574,7 +577,7 @@ const i2 = () => [
       showPhotos: m(e.show_photos, !0),
       photosTitle: C(e.photos_title, ""),
       photos: s,
-      cta: _(e, { text: p("انضم لعملائنا السعداء") })
+      cta: _(e, { text: u("انضم لعملائنا السعداء") })
     };
   }
   nav(e, i) {
@@ -611,8 +614,8 @@ const i2 = () => [
             loading="lazy"
             decoding="async"
             @error=${(d) => {
-      const c = d.target, u = c.src.match(/i\.ytimg\.com\/vi\/([\w-]{11})\/(?!hqdefault)/);
-      u && (c.src = `https://i.ytimg.com/vi/${u[1]}/hqdefault.jpg`);
+      const c = d.target, p = c.src.match(/i\.ytimg\.com\/vi\/([\w-]{11})\/(?!hqdefault)/);
+      p && (c.src = `https://i.ytimg.com/vi/${p[1]}/hqdefault.jpg`);
     }}
           />` : r.kind === "file" ? n`<video src="${e.url}#t=0.1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>` : l}
       ${s ? n`<span class="src" aria-hidden="true">${s}</span>` : l}
