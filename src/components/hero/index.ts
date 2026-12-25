@@ -469,29 +469,43 @@ export default class Hero extends LitElement {
     if (c.ctaAction !== "buy_now" || !bundlesWidget()) return;
     if (!(e.target as HTMLElement)?.closest?.(".wahaj-cta")) return;
     const salla = (window as Dict).salla;
-    const ev = salla?.cart?.event;
-    if (typeof ev?.onItemAdded !== "function") return;
     // pointerdown and click both arrive for one press (the bundles app may stop the click itself).
     if (Date.now() - this.bundleArmedAt < 1500) return;
     this.bundleArmedAt = Date.now();
     const id = ++this.bundleWatch;
+    const ev = salla?.cart?.event;
     let timer = 0;
+    let sawAppSignal = false;
+    const checkout = () => {
+      done();
+      if (typeof salla?.cart?.submit === "function") salla.cart.submit();
+      else window.location.href = salla?.url?.get?.("cart") || "/cart";
+    };
+    // The bundles app says when the whole bundle is in the cart (bundlepro:added) or failed.
+    const onAdded = () => {
+      if (id !== this.bundleWatch) return done();
+      sawAppSignal = true;
+      checkout();
+    };
+    const onFailed = () => done();
+    // Older versions of the app send no signal: then wait until cart items stop arriving.
+    const onItem = () => {
+      if (id !== this.bundleWatch) return done();
+      if (sawAppSignal) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => !sawAppSignal && checkout(), 2500);
+    };
     const done = () => {
-      ev.offItemAdded?.(handler);
+      document.removeEventListener("bundlepro:added", onAdded);
+      document.removeEventListener("bundlepro:failed", onFailed);
+      ev?.offItemAdded?.(onItem);
+      window.clearTimeout(timer);
       window.clearTimeout(expire);
     };
-    // A bundle can be several cart items: wait until they stop arriving, then continue.
-    const handler = () => {
-      if (id !== this.bundleWatch) return done();
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        done();
-        if (typeof salla.cart.submit === "function") salla.cart.submit();
-        else window.location.href = salla.url?.get?.("cart") || "/cart";
-      }, 800);
-    };
     const expire = window.setTimeout(done, 20000);
-    ev.onItemAdded(handler);
+    document.addEventListener("bundlepro:added", onAdded);
+    document.addEventListener("bundlepro:failed", onFailed);
+    if (typeof ev?.onItemAdded === "function") ev.onItemAdded(onItem);
   }
 
   private lightTemplate(): TemplateResult {
