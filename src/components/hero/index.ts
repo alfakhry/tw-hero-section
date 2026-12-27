@@ -1,7 +1,7 @@
 import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing, render, type TemplateResult } from "lit";
 import { PAYMENTS } from "../../shared/payments";
-import { bundlesWidget, chevron, chevronNext, goToPurchase, quickBuySection, stars } from "../../shared/cta";
+import { bundlesWidget, chevron, chevronNext, goToPurchase, hasQuickBuy, stars } from "../../shared/cta";
 import { TRUST_ICONS, personIcon } from "../../shared/icons";
 import {
   PLACEHOLDER_IMAGE,
@@ -88,7 +88,11 @@ function ensureLightStyles() {
 function bundlesAppInstalled(): boolean {
   const w = window as Dict;
   return Boolean(
-    w.__BUNDLE_PRO_LOADER_SRC__ || w.__BUNDLE_PRO__ || document.querySelector('script[src*="/widget/storefront"]')
+    w.__BUNDLE_PRO_LOADER_SRC__ ||
+      w.__BUNDLE_PRO__ ||
+      w.__BUNDLE_PRO_INITIALIZED__ ||
+      typeof w.BundlePro?.mount === "function" ||
+      document.querySelector('script[src*="/widget/storefront"]')
   );
 }
 
@@ -157,11 +161,27 @@ export default class Hero extends LitElement {
       if (this.topPaused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
       if (n > 1 && window.matchMedia?.("(max-width: 820px)").matches) this.topIndex = (this.topIndex + 1) % n;
     }, 4000);
+    document.addEventListener("click", this.onSallaBar, true);
+    // The bundles app's script can load after this element first renders: look for it for a
+    // while and render again (with its offers spot) once it is there.
+    if (!bundlesAppInstalled()) {
+      let tries = 0;
+      this.appTimer = window.setInterval(() => {
+        if (bundlesAppInstalled()) {
+          window.clearInterval(this.appTimer);
+          this.requestUpdate();
+        } else if (++tries > 50) window.clearInterval(this.appTimer);
+      }, 300);
+    }
   }
+
+  private appTimer = 0;
 
   disconnectedCallback() {
     super.disconnectedCallback();
     window.clearInterval(this.topTimer);
+    window.clearInterval(this.appTimer);
+    document.removeEventListener("click", this.onSallaBar, true);
   }
 
   /* ----------------------------------------------------------------- data */
@@ -287,6 +307,12 @@ export default class Hero extends LitElement {
 
   /* -------------------------------------------------------------- actions */
 
+  /** Where the bundles app's offers go: a linked product, offers from the app (or auto), no tiers in use. */
+  private bundlesSpot(): boolean {
+    const c = this.c;
+    return Boolean(c.productId) && (c.offersMode === "app" || c.offersMode === "auto") && !this.useTiers();
+  }
+
   /** Quantity tiers are skipped when the bundles app renders its own offers. */
   private useTiers(): boolean {
     const c = this.c;
@@ -329,8 +355,9 @@ export default class Hero extends LitElement {
     });
     const quantity = this.selectedQuantity(form);
     // Product landing page: "buy now" takes the customer to Salla's quick-buy section, which handles
-    // options, login and payment. (Bundles app offers are added by the app itself, see watchBundleAdd.)
-    if (c.ctaAction === "buy_now" && !bundlesWidget() && quickBuySection()) {
+    // login and payment. A product with options checks out right here instead, so the options the
+    // customer just picked are kept. (Bundles app offers are added by the app itself, see watchBundleAdd.)
+    if (c.ctaAction === "buy_now" && !bundlesWidget() && hasQuickBuy() && !this.product?.hasOptions) {
       goToPurchase(quantity);
       return;
     }
@@ -403,7 +430,7 @@ export default class Hero extends LitElement {
       window.location.href = c.ctaLink;
       return;
     }
-    if (quickBuySection()) {
+    if (hasQuickBuy()) {
       const i = this.tierIndex();
       goToPurchase(i >= 0 ? c.tiers[i].qty : 1);
       return;
@@ -447,7 +474,7 @@ export default class Hero extends LitElement {
    */
   private mountBundlesApp() {
     const c = this.c;
-    if (!c.productId || c.offersMode === "none" || this.useTiers() || !bundlesAppInstalled()) return;
+    if (!this.bundlesSpot()) return;
     const mount = this.lightRoot?.querySelector<HTMLElement>("#bundle-pro-widget");
     if (!mount || mount.dataset.wahajMounted === c.productId) return;
     mount.dataset.wahajMounted = c.productId;
@@ -465,33 +492,69 @@ export default class Hero extends LitElement {
    * when the Hero button is pressed. For "buy now", the customer then goes straight on to checkout.
    */
   private watchBundleAdd(e: Event) {
+    if (!(e.target as HTMLElement)?.closest?.(".wahaj-cta")) return;
+    this.armCheckout();
+  }
+
+  /**
+   * Salla's own sticky bar ("اطلبه الآن" / "اشتري الآن") sells the product alone. While the bundles
+   * app's offers show in the hero, a press on it buys the chosen offer instead, like the hero button.
+   * Apple Pay in the same bar is left alone.
+   */
+  private onSallaBar = (e: Event) => {
+    const btn = (e.target as HTMLElement)?.closest?.("button");
+    if (!btn || btn.closest("salla-quick-buy")) return;
+    const bar = btn.closest("div.fixed");
+    if (!bar?.querySelector("salla-quick-buy")) return;
+    const cta = this.lightRoot?.querySelector<HTMLButtonElement>(".wahaj-buy .wahaj-cta");
+    if (!cta || !bundlesWidget()) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    this.armCheckout();
+    cta.click();
+  };
+
+  private armCheckout() {
     const c = this.c;
     if (c.ctaAction !== "buy_now" || !bundlesWidget()) return;
-    if (!(e.target as HTMLElement)?.closest?.(".wahaj-cta")) return;
     const salla = (window as Dict).salla;
-    const ev = salla?.cart?.event;
-    if (typeof ev?.onItemAdded !== "function") return;
     // pointerdown and click both arrive for one press (the bundles app may stop the click itself).
     if (Date.now() - this.bundleArmedAt < 1500) return;
     this.bundleArmedAt = Date.now();
     const id = ++this.bundleWatch;
+    const ev = salla?.cart?.event;
     let timer = 0;
+    let sawAppSignal = false;
+    const checkout = () => {
+      done();
+      if (typeof salla?.cart?.submit === "function") salla.cart.submit();
+      else window.location.href = salla?.url?.get?.("cart") || "/cart";
+    };
+    // The bundles app says when the whole bundle is in the cart (bundlepro:added) or failed.
+    const onAdded = () => {
+      if (id !== this.bundleWatch) return done();
+      sawAppSignal = true;
+      checkout();
+    };
+    const onFailed = () => done();
+    // Older versions of the app send no signal: then wait until cart items stop arriving.
+    const onItem = () => {
+      if (id !== this.bundleWatch) return done();
+      if (sawAppSignal) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => !sawAppSignal && checkout(), 2500);
+    };
     const done = () => {
-      ev.offItemAdded?.(handler);
+      document.removeEventListener("bundlepro:added", onAdded);
+      document.removeEventListener("bundlepro:failed", onFailed);
+      ev?.offItemAdded?.(onItem);
+      window.clearTimeout(timer);
       window.clearTimeout(expire);
     };
-    // A bundle can be several cart items: wait until they stop arriving, then continue.
-    const handler = () => {
-      if (id !== this.bundleWatch) return done();
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        done();
-        if (typeof salla.cart.submit === "function") salla.cart.submit();
-        else window.location.href = salla.url?.get?.("cart") || "/cart";
-      }, 800);
-    };
     const expire = window.setTimeout(done, 20000);
-    ev.onItemAdded(handler);
+    document.addEventListener("bundlepro:added", onAdded);
+    document.addEventListener("bundlepro:failed", onFailed);
+    if (typeof ev?.onItemAdded === "function") ev.onItemAdded(onItem);
   }
 
   private lightTemplate(): TemplateResult {
@@ -506,7 +569,9 @@ export default class Hero extends LitElement {
     const outOfStock = p ? !p.available : false;
     const tierIndex = this.tierIndex();
     const tiers = tierIndex >= 0 ? c.tiers : [];
-    const appOffers = c.offersMode !== "none" && !this.useTiers() && bundlesAppInstalled();
+    // The spot is there from the first render, so the app finds it even when its script loads later.
+    const spot = this.bundlesSpot();
+    const appOffers = spot && bundlesAppInstalled();
     return html`
       <div
         class="wahaj-buy"
@@ -516,7 +581,9 @@ export default class Hero extends LitElement {
         dir="${direction()}"
         style="--wahaj-accent:${c.accent};--wahaj-accent-soft:${hexToRgba(c.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(tiers.length, 1), 3)}"
       >
-        ${appOffers ? html`<div id="bundle-pro-widget" class="bp-widget-mount"></div>` : nothing}
+        ${spot
+          ? html`<div id="bundle-pro-widget" class="bp-widget-mount" style="--color-primary:${c.ctaColor};--wahaj-accent:${c.ctaColor}"></div>`
+          : nothing}
         ${tiers.length
           ? html`<p class="wahaj-label" id="${this.uid}-tiers">${c.offersTitle}</p>
               <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(e: KeyboardEvent) => this.arrowKeys(e, tiers.length, (i) => (this.activeTier = i), this.tierIndex())}>
@@ -803,8 +870,10 @@ export default class Hero extends LitElement {
     const p = this.product;
     const dir = direction();
     const rtl = dir === "rtl";
-    // A linked product shows its own photos; the manual gallery is the fallback.
-    const gallery = p?.images.length ? p.images : c.gallery.length ? c.gallery : [PLACEHOLDER_IMAGE];
+    // A linked product shows its own photos first, then the photos added in the hero's gallery.
+    const own = p?.images ?? [];
+    const merged = [...own, ...c.gallery.filter((u) => !own.includes(u))];
+    const gallery = merged.length ? merged : [PLACEHOLDER_IMAGE];
     const active = Math.min(this.activeImage, gallery.length - 1);
     const price = p && p.price ? this.money(p.price) : c.priceAfter ? this.money(c.priceAfter) : null;
     const before = p ? (p.regular ? this.money(p.regular) : null) : c.priceBefore ? this.money(c.priceBefore) : null;

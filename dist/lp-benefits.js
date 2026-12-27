@@ -1,7 +1,7 @@
-import { css as v, nothing as o, html as n, LitElement as k } from "lit";
+import { css as v, nothing as o, html as a, LitElement as k } from "lit";
 function g() {
-  var r, i, a, s, l, f, y, u, b;
-  const t = window, e = ((a = (i = (r = t.salla) == null ? void 0 : r.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((f = (l = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : l.getLocale) == null ? void 0 : f.call(l)) || ((b = (u = (y = t.salla) == null ? void 0 : y.config) == null ? void 0 : u.get) == null ? void 0 : b.call(u, "user.language_code"));
+  var r, i, n, s, l, f, y, p, b;
+  const t = window, e = ((n = (i = (r = t.salla) == null ? void 0 : r.lang) == null ? void 0 : i.getLocale) == null ? void 0 : n.call(i)) || ((f = (l = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : l.getLocale) == null ? void 0 : f.call(l)) || ((b = (p = (y = t.salla) == null ? void 0 : y.config) == null ? void 0 : p.get) == null ? void 0 : b.call(p, "user.language_code"));
   return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
 function $() {
@@ -37,7 +37,7 @@ function A(t, e) {
 function S(t) {
   return Array.isArray(t) ? t.filter((e) => e && typeof e == "object") : [];
 }
-function p(t, e, r) {
+function u(t, e, r) {
   if (t[r] !== void 0 && t[r] !== "") return t[r];
   const i = t[`${e}.${r}`];
   return i !== void 0 ? i : t[r];
@@ -56,7 +56,7 @@ function z(t) {
 }
 function C(t, e) {
   let r = t.replace("#", "");
-  r.length === 3 && (r = r.split("").map((a) => a + a).join(""));
+  r.length === 3 && (r = r.split("").map((n) => n + n).join(""));
   const i = Number.parseInt(r, 16);
   return `rgba(${i >> 16 & 255},${i >> 8 & 255},${i & 255},${e})`;
 }
@@ -157,7 +157,7 @@ const O = v`
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
 
-  .section { padding: 3.5rem 1rem; }
+  .section { padding: 3.5rem 1rem; overflow-x: clip; }
   .container { max-width: 1140px; margin-inline: auto; }
 
   .head { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
@@ -194,6 +194,9 @@ const O = v`
   /* Horizontal scroller with prev/next buttons */
   .scroller { position: relative; }
   .track {
+    /* position: relative keeps absolutely positioned bits inside the cards (screen-reader labels)
+       clipped by the scroller; without it they stick out and widen the whole page on phones. */
+    position: relative;
     display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
     scroll-behavior: smooth; scrollbar-width: none; padding: 0.25rem 0.1rem 0.75rem;
     overscroll-behavior-x: contain;
@@ -225,30 +228,30 @@ const O = v`
   }
 `;
 function W(t, e, r) {
-  return t == null ? r : S(t).map((a) => ({
-    image: z(p(a, e, "image")),
-    title: c(p(a, e, "title")).trim(),
-    text: c(p(a, e, "text")).trim(),
-    points: c(p(a, e, "points")).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
-  })).filter((a) => a.title || a.text || a.image);
+  return t == null ? r : S(t).map((n) => ({
+    image: z(u(n, e, "image")),
+    title: c(u(n, e, "title")).trim(),
+    text: c(u(n, e, "text")).trim(),
+    points: c(u(n, e, "points")).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+  })).filter((n) => n.title || n.text || n.image);
 }
 function I(t) {
   return A(t, "end") === "start" ? "start" : "end";
 }
 function T(t, e, r) {
-  return n`<div class="rows">
-    ${t.map((i, a) => {
-    const s = a % 2 === 0 == (e === "start");
-    return n`<article class="row ${s ? "img-start" : "img-end"}">
+  return a`<div class="rows">
+    ${t.map((i, n) => {
+    const s = n % 2 === 0 == (e === "start");
+    return a`<article class="row ${s ? "img-start" : "img-end"}">
         <div class="row-media">
           <img src="${i.image || E}" alt="${i.title}" loading="lazy" decoding="async" />
         </div>
         <div class="row-body">
-          ${i.title ? n`<h3>${i.title}</h3>` : o}
-          ${i.text ? n`<p>${i.text}</p>` : o}
-          ${i.points.length ? n`<ul class="checks">
+          ${i.title ? a`<h3>${i.title}</h3>` : o}
+          ${i.text ? a`<p>${i.text}</p>` : o}
+          ${i.points.length ? a`<ul class="checks">
                 ${i.points.map(
-      (l) => n`<li><span class="tick" style="color:${r};background:${C(r, 0.12)}" aria-hidden="true">✓</span>${l}</li>`
+      (l) => a`<li><span class="tick" style="color:${r};background:${C(r, 0.12)}" aria-hidden="true">✓</span>${l}</li>`
     )}
               </ul>` : o}
         </div>
@@ -303,12 +306,12 @@ const F = v`
   }
   render() {
     const e = this.data;
-    return e.rows.length ? n`
+    return e.rows.length ? a`
       <section class="section" dir="${$()}" style="background:${e.bg}" aria-label="${e.title || o}">
         <div class="container">
-          ${e.title || e.subtitle ? n`<div class="head">
-                ${e.title ? n`<h2>${e.title}</h2>` : o}
-                ${e.subtitle ? n`<p>${e.subtitle}</p>` : o}
+          ${e.title || e.subtitle ? a`<div class="head">
+                ${e.title ? a`<h2>${e.title}</h2>` : o}
+                ${e.subtitle ? a`<p>${e.subtitle}</p>` : o}
               </div>` : o}
           ${T(e.rows, e.first, e.accent)}
         </div>

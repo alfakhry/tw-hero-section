@@ -17,7 +17,7 @@ export const baseStyles = css`
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
 
-  .section { padding: 3.5rem 1rem; }
+  .section { padding: 3.5rem 1rem; overflow-x: clip; }
   .container { max-width: 1140px; margin-inline: auto; }
 
   .head { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
@@ -54,6 +54,9 @@ export const baseStyles = css`
   /* Horizontal scroller with prev/next buttons */
   .scroller { position: relative; }
   .track {
+    /* position: relative keeps absolutely positioned bits inside the cards (screen-reader labels)
+       clipped by the scroller; without it they stick out and widen the whole page on phones. */
+    position: relative;
     display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
     scroll-behavior: smooth; scrollbar-width: none; padding: 0.25rem 0.1rem 0.75rem;
     overscroll-behavior-x: contain;
