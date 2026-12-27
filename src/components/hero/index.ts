@@ -161,6 +161,7 @@ export default class Hero extends LitElement {
       if (this.topPaused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
       if (n > 1 && window.matchMedia?.("(max-width: 820px)").matches) this.topIndex = (this.topIndex + 1) % n;
     }, 4000);
+    document.addEventListener("click", this.onSallaBar, true);
     // The bundles app's script can load after this element first renders: look for it for a
     // while and render again (with its offers spot) once it is there.
     if (!bundlesAppInstalled()) {
@@ -180,6 +181,7 @@ export default class Hero extends LitElement {
     super.disconnectedCallback();
     window.clearInterval(this.topTimer);
     window.clearInterval(this.appTimer);
+    document.removeEventListener("click", this.onSallaBar, true);
   }
 
   /* ----------------------------------------------------------------- data */
@@ -353,8 +355,9 @@ export default class Hero extends LitElement {
     });
     const quantity = this.selectedQuantity(form);
     // Product landing page: "buy now" takes the customer to Salla's quick-buy section, which handles
-    // options, login and payment. (Bundles app offers are added by the app itself, see watchBundleAdd.)
-    if (c.ctaAction === "buy_now" && !bundlesWidget() && hasQuickBuy()) {
+    // login and payment. A product with options checks out right here instead, so the options the
+    // customer just picked are kept. (Bundles app offers are added by the app itself, see watchBundleAdd.)
+    if (c.ctaAction === "buy_now" && !bundlesWidget() && hasQuickBuy() && !this.product?.hasOptions) {
       goToPurchase(quantity);
       return;
     }
@@ -489,9 +492,31 @@ export default class Hero extends LitElement {
    * when the Hero button is pressed. For "buy now", the customer then goes straight on to checkout.
    */
   private watchBundleAdd(e: Event) {
+    if (!(e.target as HTMLElement)?.closest?.(".wahaj-cta")) return;
+    this.armCheckout();
+  }
+
+  /**
+   * Salla's own sticky bar ("اطلبه الآن" / "اشتري الآن") sells the product alone. While the bundles
+   * app's offers show in the hero, a press on it buys the chosen offer instead, like the hero button.
+   * Apple Pay in the same bar is left alone.
+   */
+  private onSallaBar = (e: Event) => {
+    const btn = (e.target as HTMLElement)?.closest?.("button");
+    if (!btn || btn.closest("salla-quick-buy")) return;
+    const bar = btn.closest("div.fixed");
+    if (!bar?.querySelector("salla-quick-buy")) return;
+    const cta = this.lightRoot?.querySelector<HTMLButtonElement>(".wahaj-buy .wahaj-cta");
+    if (!cta || !bundlesWidget()) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    this.armCheckout();
+    cta.click();
+  };
+
+  private armCheckout() {
     const c = this.c;
     if (c.ctaAction !== "buy_now" || !bundlesWidget()) return;
-    if (!(e.target as HTMLElement)?.closest?.(".wahaj-cta")) return;
     const salla = (window as Dict).salla;
     // pointerdown and click both arrive for one press (the bundles app may stop the click itself).
     if (Date.now() - this.bundleArmedAt < 1500) return;
@@ -845,8 +870,10 @@ export default class Hero extends LitElement {
     const p = this.product;
     const dir = direction();
     const rtl = dir === "rtl";
-    // A linked product shows its own photos; the manual gallery is the fallback.
-    const gallery = p?.images.length ? p.images : c.gallery.length ? c.gallery : [PLACEHOLDER_IMAGE];
+    // A linked product shows its own photos first, then the photos added in the hero's gallery.
+    const own = p?.images ?? [];
+    const merged = [...own, ...c.gallery.filter((u) => !own.includes(u))];
+    const gallery = merged.length ? merged : [PLACEHOLDER_IMAGE];
     const active = Math.min(this.activeImage, gallery.length - 1);
     const price = p && p.price ? this.money(p.price) : c.priceAfter ? this.money(c.priceAfter) : null;
     const before = p ? (p.regular ? this.money(p.regular) : null) : c.priceBefore ? this.money(c.priceBefore) : null;

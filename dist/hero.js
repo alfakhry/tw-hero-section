@@ -1,13 +1,13 @@
-import { html as s, LitElement as o2, render as n2, nothing as u, css as s2 } from "lit";
-function q() {
-  var e, i, a, o, n, d, l, c, h;
-  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((d = (n = (o = r.Salla) == null ? void 0 : o.lang) == null ? void 0 : n.getLocale) == null ? void 0 : d.call(n)) || ((h = (c = (l = r.salla) == null ? void 0 : l.config) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "user.language_code"));
+import { html as s, LitElement as ot, render as nt, nothing as u, css as st } from "lit";
+function Z() {
+  var e, i, a, n, o, c, l, d, h;
+  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((c = (o = (n = r.Salla) == null ? void 0 : n.lang) == null ? void 0 : o.getLocale) == null ? void 0 : c.call(o)) || ((h = (d = (l = r.salla) == null ? void 0 : l.config) == null ? void 0 : d.get) == null ? void 0 : h.call(d, "user.language_code"));
   return String(t || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
 function P() {
   var t;
   const r = (document.documentElement.getAttribute("dir") || ((t = document.body) == null ? void 0 : t.getAttribute("dir")) || "").toLowerCase();
-  return r === "rtl" || r === "ltr" ? r : ["ar", "he", "fa", "ur"].includes(q()) ? "rtl" : "ltr";
+  return r === "rtl" || r === "ltr" ? r : ["ar", "he", "fa", "ur"].includes(Z()) ? "rtl" : "ltr";
 }
 const z = {
   ar: {
@@ -61,32 +61,32 @@ const z = {
     save: "Save"
   }
 };
-function b(r, t = {}) {
-  let i = (z[q()] || z.en)[r] ?? z.en[r] ?? r;
-  return Object.entries(t).forEach(([a, o]) => i = i.replace(`{${a}}`, String(o))), i;
+function w(r, t = {}) {
+  let i = (z[Z()] || z.en)[r] ?? z.en[r] ?? r;
+  return Object.entries(t).forEach(([a, n]) => i = i.replace(`{${a}}`, String(n))), i;
 }
-function y(r) {
+function C(r) {
   if (r == null) return "";
   if (typeof r == "string") return r;
   if (typeof r == "number") return String(r);
   if (typeof r == "object") {
     const t = r;
-    return t[q()] || t.ar || t.en || Object.values(t).find((e) => typeof e == "string" && e) || "";
+    return t[Z()] || t.ar || t.en || Object.values(t).find((e) => typeof e == "string" && e) || "";
   }
   return "";
 }
-function C(r, t) {
+function v(r, t) {
   return r == null || r === "" ? t : Array.isArray(r) ? r.length > 0 : !(r === !1 || r === 0 || r === "0" || r === "false");
 }
-function H(r, t) {
-  const e = y(r).trim();
+function j(r, t) {
+  const e = C(r).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(e) ? e : t;
 }
 function D(r, t, e = -1 / 0, i = 1 / 0) {
-  const a = Number.parseFloat(y(r));
+  const a = Number.parseFloat(C(r));
   return Number.isFinite(a) ? Math.min(i, Math.max(e, a)) : t;
 }
-function E(r, t) {
+function V(r, t) {
   const e = Array.isArray(r) ? r[0] : r;
   if (e && typeof e == "object") {
     const i = e.value ?? e.key ?? e.id;
@@ -97,13 +97,13 @@ function E(r, t) {
 function N(r) {
   return Array.isArray(r) ? r.filter((t) => t && typeof t == "object") : [];
 }
-function k(r, t, e) {
+function x(r, t, e) {
   if (r[e] !== void 0 && r[e] !== "") return r[e];
   const i = r[`${t}.${e}`];
   return i !== void 0 ? i : r[e];
 }
 function L(r) {
-  const t = y(r).trim();
+  const t = C(r).trim();
   if (!t) return "";
   if (t.startsWith("#")) return t;
   if (t.startsWith("/")) return /^\/[\/\\]/.test(t) ? "" : t;
@@ -122,22 +122,22 @@ function G(r, t) {
 }
 function X(r) {
   let t = r.replace("#", "");
-  t.length === 3 && (t = t.split("").map((d) => d + d).join(""));
-  const e = Number.parseInt(t, 16), [i, a, o] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((d) => {
-    const l = d / 255;
+  t.length === 3 && (t = t.split("").map((c) => c + c).join(""));
+  const e = Number.parseInt(t, 16), [i, a, n] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((c) => {
+    const l = c / 255;
     return l <= 0.03928 ? l / 12.92 : ((l + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * i + 0.7152 * a + 0.0722 * o > 0.45 ? "#111827" : "#ffffff";
+  return 0.2126 * i + 0.7152 * a + 0.0722 * n > 0.45 ? "#111827" : "#ffffff";
 }
-const i2 = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
-function l2() {
+const it = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
+function lt() {
   if (Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(
     (e) => e.href.includes("sallaicons")
   )) return;
   const t = document.createElement("link");
-  t.rel = "stylesheet", t.href = i2, document.head.appendChild(t);
+  t.rel = "stylesheet", t.href = it, document.head.appendChild(t);
 }
-const c2 = "https://cdn.salla.network/images/placeholder.png", d2 = {
+const ct = "https://cdn.salla.network/images/placeholder.png", dt = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -219,10 +219,10 @@ Elegant gift wrapping`,
   "عبوة مقاومة للتسريب": "Leak-proof pack",
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
-function M(r) {
-  return q() === "ar" ? r : d2[r] ?? r;
+function H(r) {
+  return Z() === "ar" ? r : dt[r] ?? r;
 }
-const u2 = {
+const ut = {
   tabby: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath d=%22M54.2996 35H15.7004C11.9815 35 9 32.0493 9 28.4395V20.5605C9 16.9193 12.0136 14 15.7004 14H54.2996C58.0185 14 61 16.9507 61 20.5605V28.4395C61 32.0493 58.0185 35 54.2996 35Z%22 fill=%22%235AFEAE%22/%3E%3Cpath d=%22M51.6387 20.7489L48.9778 30.6995V30.7309H51.0616L53.7225 20.7803H51.6387V20.7489ZM18.746 26.3991C18.4254 26.556 18.1048 26.6188 17.7521 26.6188C17.0148 26.6188 16.598 26.4933 16.5339 25.8968V25.8655C16.5339 25.8341 16.5339 25.8341 16.5339 25.8027V24.0762V23.8879V22.6637V22.1614V21.9731V20.8116L14.6744 21.0314C15.9248 20.7803 16.6301 19.8386 16.6301 18.8655V18.269H14.5462V21.0628L14.418 21.0942V26.2421C14.4821 27.6861 15.4759 28.565 17.0468 28.565C17.6239 28.565 18.233 28.4394 18.7139 28.2197L18.746 26.3991Z%22 fill=%22%23292929%22/%3E%3Cpath d=%22M19.0667 20.3722L13.2319 21.2511V22.6951L19.0667 21.8161V20.3722ZM19.0667 22.5067L13.2319 23.3856V24.7668L19.0667 23.8879C19.0667 23.8879 19.0667 22.5067 19.0667 22.5067ZM25.6068 23.1659C25.5106 21.565 24.4847 20.5919 22.8176 20.5919C21.8559 20.5919 21.0544 20.9686 20.5094 21.6592C19.9644 22.3498 19.6758 23.3543 19.6758 24.5785C19.6758 25.8027 19.9644 26.8072 20.5094 27.4977C21.0544 28.1883 21.8559 28.5336 22.8176 28.5336C24.4847 28.5336 25.5106 27.5919 25.6068 25.9596V28.3767H27.6906V20.7803L25.6068 21.0942V23.1659ZM25.735 24.5785C25.735 25.991 24.9656 26.9327 23.7794 26.9327C22.5612 26.9327 21.8238 26.0538 21.8238 24.5785C21.8238 23.1031 22.5612 22.2242 23.7794 22.2242C24.3565 22.2242 24.8694 22.4439 25.2221 22.8834C25.5427 23.2915 25.735 23.8879 25.735 24.5785ZM33.7498 20.5919C32.0827 20.5919 31.0568 21.5336 30.9607 23.1659V18.5516L28.8768 18.8655V28.3767H30.9607V25.9596C31.0568 27.5919 32.0827 28.5336 33.7498 28.5336C35.7054 28.5336 36.8916 27.0583 36.8916 24.5785C36.8916 22.0986 35.7054 20.5919 33.7498 20.5919ZM32.8201 26.9327C31.6339 26.9327 30.8645 26.0224 30.8645 24.5785C30.8645 23.8879 31.0568 23.2915 31.3774 22.8834C31.7301 22.4439 32.211 22.2242 32.8201 22.2242C34.0383 22.2242 34.7757 23.1031 34.7757 24.5785C34.7757 26.0538 34.0383 26.9327 32.8201 26.9327ZM42.534 20.5919C40.867 20.5919 39.8411 21.5336 39.7449 23.1659V18.5516L37.661 18.8655V28.3767H39.7449V25.9596C39.8411 27.5919 40.867 28.5336 42.534 28.5336C44.4896 28.5336 45.6758 27.0583 45.6758 24.5785C45.6758 22.0986 44.4896 20.5919 42.534 20.5919ZM41.6043 26.9327C40.4181 26.9327 39.6487 26.0224 39.6487 24.5785C39.6487 23.8879 39.8411 23.2915 40.1616 22.8834C40.5143 22.4439 40.9952 22.2242 41.6043 22.2242C42.8226 22.2242 43.5599 23.1031 43.5599 24.5785C43.5599 26.0538 42.8226 26.9327 41.6043 26.9327ZM45.6758 20.7489H47.8879L49.6832 28.3767H47.6956C47.6956 28.3767 45.6758 20.7489 45.6758 20.7489ZM55.4218 21.5336V20.9372H55.1653V20.8117H55.8386V20.9372H55.5821V21.5336H55.4218ZM55.8706 21.5336V20.7803H56.1271L56.2554 21.1256C56.2874 21.2197 56.3195 21.2511 56.3195 21.2825C56.3195 21.2511 56.3515 21.2197 56.3836 21.1256L56.5118 20.7803H56.7683V21.5336H56.608V20.9372L56.3836 21.5336H56.2233L56.0309 20.9372V21.5336H55.8706Z%22 fill=%22%23292929%22/%3E%3C/svg%3E",
   mada: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cg clip-path=%22url(%23clip0_552_209)%22%3E%3Cpath d=%22M31.1505 26.1096H10V34.9842H31.1505V26.1096Z%22 fill=%22%2384B740%22/%3E%3Cpath d=%22M31.1505 14H10V22.8825H31.1505V14Z%22 fill=%22%23259BD6%22/%3E%3Cpath d=%22M52.3007 33.1808L52.2065 33.2045C51.88 33.2836 51.7606 33.3153 51.522 33.3153C50.9694 33.3153 50.3163 32.9593 50.3163 31.2825C50.3163 30.4203 50.4293 29.2734 51.4592 29.2734H51.4655C51.6413 29.2893 51.8423 29.313 52.2191 29.4554L52.3007 29.487V33.1808ZM52.4703 24.8203L52.3007 24.8599V27.9605L52.15 27.9051L52.106 27.8893C51.9365 27.826 51.5471 27.6836 51.1703 27.6836C49.1106 27.6836 48.6772 29.6452 48.6772 31.2904C48.6772 33.5446 49.682 34.8418 51.4341 34.8418C52.1751 34.8418 52.7215 34.7469 53.2741 34.5175C53.7827 34.3119 53.9649 34.0192 53.9649 33.3944V24.496C53.475 24.6068 52.9664 24.7175 52.4703 24.8203Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M58.4236 33.2362L58.3357 33.2678L58.0217 33.3706C57.7265 33.4656 57.4628 33.5209 57.2618 33.5209C56.7783 33.5209 56.4894 33.2204 56.4894 32.7062C56.4894 32.374 56.6087 31.8124 57.4 31.8124H58.4236V33.2362ZM57.7014 27.6441C57.0671 27.6441 56.414 27.7865 55.604 28.1028L55.0764 28.3006L55.2523 29.8034L55.7672 29.5899C56.3073 29.3684 56.9792 29.226 57.4816 29.226C57.7077 29.226 58.3985 29.226 58.3985 30.1673V30.5786H57.4377C55.6856 30.5786 54.8755 31.2825 54.8755 32.7932C54.8755 34.0825 55.6228 34.8576 56.8788 34.8576C57.2681 34.8576 57.8082 34.7627 58.2729 34.6204L58.298 34.6125L58.3231 34.6204L58.4801 34.652C58.9699 34.7627 59.4786 34.8735 59.9747 34.9921V30.0565C59.9747 28.4588 59.2086 27.6441 57.7014 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M46.2219 33.2362L46.134 33.2678L45.82 33.3706C45.5249 33.4656 45.2674 33.5209 45.0602 33.5209C44.5766 33.5209 44.2877 33.2204 44.2877 32.7062C44.2877 32.374 44.4071 31.8125 45.192 31.8125H46.2157L46.2219 33.2362ZM45.506 27.6441C44.8655 27.6441 44.2187 27.7865 43.4086 28.1028L42.8811 28.3006L43.0569 29.8034L43.5718 29.5899C44.1119 29.3684 44.7839 29.226 45.2862 29.226C45.5123 29.226 46.2031 29.226 46.2031 30.1673V30.5786H45.2423C43.4902 30.5786 42.6738 31.2825 42.6738 32.7932C42.6738 34.0825 43.4211 34.8576 44.6834 34.8576C45.0727 34.8576 45.6128 34.7627 46.0775 34.6204L46.1026 34.6125L46.1277 34.6204L46.2785 34.652C46.7746 34.7627 47.2769 34.8735 47.7731 35V30.0644C47.7793 28.4509 47.0132 27.6441 45.506 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M39.6092 27.6599C38.8117 27.6599 38.1523 27.9921 37.9074 28.1345L37.8446 28.174L37.7881 28.1187C37.449 27.8102 36.9529 27.652 36.2621 27.652C35.6529 27.652 35.0815 27.7627 34.4598 27.9921C33.926 28.1978 33.7188 28.522 33.7188 29.1311V34.7706H35.3892V29.5582L35.4708 29.5266C35.8099 29.3842 36.0109 29.3605 36.2056 29.3605C36.6891 29.3605 36.934 29.6848 36.934 30.3175V34.7785H38.5793V30.2305C38.5793 29.9616 38.5354 29.8034 38.5291 29.7718L38.4726 29.6373L38.5856 29.574C38.8368 29.4317 39.1131 29.3605 39.402 29.3605C39.7348 29.3605 40.1305 29.5266 40.1305 30.3175V34.7785H41.7695V30.1119C41.7695 28.4588 41.0661 27.6599 39.6092 27.6599Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M57.1929 19.7898C56.948 19.7898 56.5398 19.7582 56.2195 19.6791L56.1253 19.6554V16.6102C56.1253 16.3571 56.0876 16.1989 56.0813 16.1752L56.0311 16.0486L56.1379 15.9932C56.163 15.9774 56.1881 15.9695 56.2195 15.9537L56.2383 15.9379C56.276 15.922 56.3137 15.9062 56.3514 15.8904C56.3702 15.8825 56.3828 15.8746 56.3953 15.8746C56.7659 15.748 57.105 15.7639 57.2557 15.748H57.262C58.2856 15.748 58.4049 16.8949 58.4049 17.7571C58.3986 19.4339 57.7392 19.7898 57.1929 19.7898ZM57.1866 14C57.174 14 57.1552 14 57.1426 14C56.1818 14 55.1959 14.3322 54.8442 14.9808C54.6558 15.2972 54.5491 15.6927 54.5428 16.1593V19.2995C54.5428 19.5684 54.4988 19.6712 54.4926 19.6949L54.436 19.8294H51.4029V17.6463H51.3966C51.3589 15.3446 50.2788 14.0791 48.7151 14.0791H48.533H47.1891C47.1263 14.6407 47.0761 15.0362 47.0133 15.5978H48.533C49.3305 15.5978 49.7513 16.452 49.7513 17.765V19.9639L49.6445 19.8927C49.6257 19.8848 49.4938 19.8294 49.2866 19.8294H46.6616C46.6114 20.2486 46.5486 20.7944 46.4795 21.3401H54.5491C54.8254 21.2689 55.1457 21.2057 55.422 21.1503C55.8302 21.4034 56.59 21.5379 57.1112 21.5379C58.8633 21.5379 60 20.0588 60 17.7808C59.9937 15.5266 58.8947 14.0475 57.1866 14Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M43.038 22.2656H43.1134C44.8654 22.2656 45.6818 21.5379 45.6818 19.7424C45.6818 18.4531 44.9345 17.4249 43.6786 17.4249H42.0646C41.5811 17.4249 41.2922 17.0769 41.2922 16.4915C41.2922 16.0961 41.4115 15.6057 42.2028 15.6057H45.7321C45.8074 15.0283 45.8451 14.6644 45.9142 14.087H42.2468C40.5386 14.087 39.6783 14.9887 39.6783 16.4915C39.6783 17.9785 40.4256 18.7537 41.6816 18.7537H43.2955C43.779 18.7537 44.0679 19.2362 44.0679 19.7424C44.0679 20.0746 43.9486 20.7627 43.1636 20.7627H42.8936L37.7253 20.7469H36.7833C35.9858 20.7469 35.4269 20.1774 35.4269 18.8565V17.9469C35.4269 16.5706 35.8602 15.7164 36.7833 15.7164H38.3156C38.3847 15.1311 38.4286 14.7593 38.4914 14.2057H36.5824H36.4002C34.8366 14.2057 33.7564 15.5266 33.7188 17.8283V17.9153V18.8565C33.7564 21.1582 34.8366 22.2576 36.4002 22.2576H36.5824H37.9262L40.727 22.2656H42.3975H43.038Z%22 fill=%22%2327292D%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id=%22clip0_552_209%22%3E%3Crect width=%2250%22 height=%2221%22 fill=%22white%22 transform=%22translate(10 14)%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E",
   mastercard: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C33.1169 36.3704 30.0255 37.6119 26.6475 37.6119C19.1102 37.6119 13 31.4308 13 23.806C13 16.1811 19.1102 10 26.6475 10C30.0255 10 33.1169 11.2415 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3525 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3525 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23ED0006%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C38.4344 31.7816 40.2951 28.0136 40.2951 23.806C40.2951 19.5983 38.4344 15.8303 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3524 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3524 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23F9A000%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 13.2981C38.4344 15.8304 40.2951 19.5984 40.2951 23.806C40.2951 28.0136 38.4344 31.7816 35.5 34.3138C32.5657 31.7816 30.705 28.0136 30.705 23.806C30.705 19.5984 32.5657 15.8304 35.5 13.2981Z%22 fill=%22%23FF5E00%22/%3E%3C/svg%3E",
@@ -251,7 +251,7 @@ function Q(r, t) {
   })}
   </span>`;
 }
-function p2() {
+function pt() {
   return Array.from(document.querySelectorAll("body *")).find((r) => /^SALLA-HERO(-|$)/.test(r.tagName));
 }
 function O(r, t = "start") {
@@ -259,13 +259,13 @@ function O(r, t = "start") {
   const e = (i = window.matchMedia) == null ? void 0 : i.call(window, "(prefers-reduced-motion: reduce)").matches;
   r.scrollIntoView({ behavior: e ? "auto" : "smooth", block: t });
 }
-function r2() {
+function rt() {
   const r = document.querySelector("section.s-block--fast-checkout");
   if (r) return r;
   const t = document.querySelector("salla-mini-checkout-widget");
   return (t == null ? void 0 : t.closest("section")) ?? t;
 }
-function a2() {
+function at() {
   for (const r of Array.from(document.querySelectorAll("salla-quick-buy"))) {
     const t = r.closest("div.fixed");
     if (!t || t.offsetWidth === 0 || getComputedStyle(t).display === "none") continue;
@@ -277,7 +277,7 @@ function a2() {
   return null;
 }
 function U() {
-  return !!(r2() || a2());
+  return !!(rt() || at());
 }
 function J(r, t) {
   if (!(t > 1)) return;
@@ -289,49 +289,49 @@ function J(r, t) {
   const i = r.querySelector('input[name="quantity"]');
   i && (i.value = String(t), i.dispatchEvent(new Event("input", { bubbles: !0 })), i.dispatchEvent(new Event("change", { bubbles: !0 })));
 }
-function _() {
+function T() {
   const r = document.getElementById("bundle-pro-widget");
   return r && r.childElementCount > 0 && r.offsetHeight > 0 ? r : null;
 }
 function K(r) {
-  const t = p2(), e = t == null ? void 0 : t.dataset.wahajLink;
+  const t = pt(), e = t == null ? void 0 : t.dataset.wahajLink;
   if ((t == null ? void 0 : t.dataset.wahajAction) === "link" && e) {
     window.location.href = e;
     return;
   }
-  const i = _();
+  const i = T();
   if (i) {
     O(i, "center");
     return;
   }
-  const a = r2();
+  const a = rt();
   if (a) {
     J(a, r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), O(a);
     return;
   }
-  const o = a2();
-  if (o) {
-    o.click();
-    const n = r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1);
-    if (n > 1) {
-      let d = 0;
+  const n = at();
+  if (n) {
+    n.click();
+    const o = r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1);
+    if (o > 1) {
+      let c = 0;
       const l = window.setInterval(() => {
         var h;
-        const c = (h = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : h.closest("div.fixed");
-        c != null && c.querySelector("salla-quantity-input") ? (window.clearInterval(l), J(c, n)) : ++d > 30 && window.clearInterval(l);
+        const d = (h = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : h.closest("div.fixed");
+        d != null && d.querySelector("salla-quantity-input") ? (window.clearInterval(l), J(d, o)) : ++c > 30 && window.clearInterval(l);
       }, 100);
     }
     return;
   }
   t ? O(t) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const t2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+const tt = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, e2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+</svg>`, et = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, I = {
+</svg>`, S = {
   شحن: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  توصيل: () => I.شحن(),
+  توصيل: () => S.شحن(),
   استرجاع: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   ضمان: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   امان: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>`,
@@ -339,7 +339,7 @@ const t2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   هدية: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.8-3.2-5.5-3.4-5.5-1 0 1.6 3 1 5.5 1zm0 0c1.8-3.2 5.5-3.4 5.5-1 0 1.6-3 1-5.5 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
   وقت: () => s`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
   تقييم: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
-}, h2 = () => s`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, f2 = [
+}, ht = () => s`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, ft = [
   ["mada", "mada"],
   ["applepay", "Apple Pay"],
   ["stcpay", "STC Pay"],
@@ -347,7 +347,7 @@ const t2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   ["tamara", "Tamara"],
   ["mastercard", "Mastercard"],
   ["googlepay", "Google Pay"]
-], g2 = `
+], mt = `
 .wahaj-buy .wahaj-form fieldset{border:0;margin:0;padding:0;min-width:0}
 .wahaj-buy{display:flex;flex-direction:column;gap:14px;font-family:inherit}
 .wahaj-buy .wahaj-label{font-weight:700;font-size:15px;color:#111827;margin:0}
@@ -376,17 +376,17 @@ const t2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 @media (max-width:820px){.wahaj-buy .wahaj-cta{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.wahaj-buy .wahaj-cta,.wahaj-buy .wahaj-tier{transition:none}}
 `;
-function m2() {
+function gt() {
   if (document.getElementById("wahaj-hero-light")) return;
   const r = document.createElement("style");
-  r.id = "wahaj-hero-light", r.textContent = g2, document.head.appendChild(r);
+  r.id = "wahaj-hero-light", r.textContent = mt, document.head.appendChild(r);
 }
-function T() {
+function E() {
   var t;
   const r = window;
   return !!(r.__BUNDLE_PRO_LOADER_SRC__ || r.__BUNDLE_PRO__ || r.__BUNDLE_PRO_INITIALIZED__ || typeof ((t = r.BundlePro) == null ? void 0 : t.mount) == "function" || document.querySelector('script[src*="/widget/storefront"]'));
 }
-function S(r) {
+function M(r) {
   r && typeof r == "object" && (r = r.amount ?? r.value);
   const t = Number.parseFloat(String(r ?? ""));
   return Number.isFinite(t) ? t : 0;
@@ -395,95 +395,103 @@ function W(r) {
   const e = r.replace(/[\u0660-\u0669]/g, (i) => String(i.charCodeAt(0) - 1632)).replace(/[\u06F0-\u06F9]/g, (i) => String(i.charCodeAt(0) - 1776)).replace(/[,\u066C]/g, "").replace(/\u066B/g, ".").match(/\d+(?:\.\d+)?/);
   return e ? Number(e[0]) : null;
 }
-function w2(r) {
+function wt(r) {
   return Number.isInteger(r) ? String(r) : r.toFixed(2);
 }
-const Z = class Z extends o2 {
+const I = class I extends ot {
   constructor() {
-    super(), this.loadedId = "", this.lightRoot = null, this.topTimer = 0, this.topPaused = !1, this.topStopped = !1, this.uid = `wahaj-${Math.random().toString(36).slice(2, 8)}`, this.appTimer = 0, this.sdkTries = 0, this.bundleWatch = 0, this.bundleArmedAt = 0, this.activeImage = 0, this.activeTab = 0, this.activeTier = -1, this.topIndex = 0, this.product = null;
+    super(), this.loadedId = "", this.lightRoot = null, this.topTimer = 0, this.topPaused = !1, this.topStopped = !1, this.uid = `wahaj-${Math.random().toString(36).slice(2, 8)}`, this.appTimer = 0, this.sdkTries = 0, this.bundleWatch = 0, this.bundleArmedAt = 0, this.onSallaBar = (t) => {
+      var n, o, c;
+      const e = (o = (n = t.target) == null ? void 0 : n.closest) == null ? void 0 : o.call(n, "button");
+      if (!e || e.closest("salla-quick-buy")) return;
+      const i = e.closest("div.fixed");
+      if (!(i != null && i.querySelector("salla-quick-buy"))) return;
+      const a = (c = this.lightRoot) == null ? void 0 : c.querySelector(".wahaj-buy .wahaj-cta");
+      !a || !T() || (t.preventDefault(), t.stopImmediatePropagation(), this.armCheckout(), a.click());
+    }, this.activeImage = 0, this.activeTab = 0, this.activeTier = -1, this.topIndex = 0, this.product = null;
   }
   connectedCallback() {
-    if (super.connectedCallback(), l2(), this.topTimer = window.setInterval(() => {
+    if (super.connectedCallback(), lt(), this.topTimer = window.setInterval(() => {
       var e, i, a;
       const t = N((e = this.config) == null ? void 0 : e.top_bar).length;
       this.topPaused || (i = window.matchMedia) != null && i.call(window, "(prefers-reduced-motion: reduce)").matches || t > 1 && ((a = window.matchMedia) != null && a.call(window, "(max-width: 820px)").matches) && (this.topIndex = (this.topIndex + 1) % t);
-    }, 4e3), !T()) {
+    }, 4e3), document.addEventListener("click", this.onSallaBar, !0), !E()) {
       let t = 0;
       this.appTimer = window.setInterval(() => {
-        T() ? (window.clearInterval(this.appTimer), this.requestUpdate()) : ++t > 50 && window.clearInterval(this.appTimer);
+        E() ? (window.clearInterval(this.appTimer), this.requestUpdate()) : ++t > 50 && window.clearInterval(this.appTimer);
       }, 300);
     }
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), window.clearInterval(this.topTimer), window.clearInterval(this.appTimer);
+    super.disconnectedCallback(), window.clearInterval(this.topTimer), window.clearInterval(this.appTimer), document.removeEventListener("click", this.onSallaBar, !0);
   }
   /* ----------------------------------------------------------------- data */
   get c() {
-    const t = this.config || {}, e = (n, d) => n == null ? d : y(n).trim(), i = (n, d, l) => N(n).map((c) => Object.fromEntries(l.map((h) => [h, h === "icon" ? k(c, d, h) : y(k(c, d, h))]))), a = E(t.product, "").trim(), o = N(t.tiers).map((n) => ({
-      title: y(k(n, "tiers", "title")).trim(),
-      subtitle: y(k(n, "tiers", "subtitle")).trim(),
-      qty: Math.max(1, Math.round(D(k(n, "tiers", "qty"), 1, 1, 99))),
-      price: y(k(n, "tiers", "price")).trim(),
-      compare: y(k(n, "tiers", "compare")).trim(),
-      badge: y(k(n, "tiers", "badge")).trim()
-    })).filter((n) => n.title);
+    const t = this.config || {}, e = (o, c) => o == null ? c : C(o).trim(), i = (o, c, l) => N(o).map((d) => Object.fromEntries(l.map((h) => [h, h === "icon" ? x(d, c, h) : C(x(d, c, h))]))), a = V(t.product, "").trim(), n = N(t.tiers).map((o) => ({
+      title: C(x(o, "tiers", "title")).trim(),
+      subtitle: C(x(o, "tiers", "subtitle")).trim(),
+      qty: Math.max(1, Math.round(D(x(o, "tiers", "qty"), 1, 1, 99))),
+      price: C(x(o, "tiers", "price")).trim(),
+      compare: C(x(o, "tiers", "compare")).trim(),
+      badge: C(x(o, "tiers", "badge")).trim()
+    })).filter((o) => o.title);
     return {
       productId: /^\d+$/.test(a) ? a : "",
-      bg: H(t.bg_color, "#ffffff"),
-      accent: H(t.accent_color, "#1a8917"),
-      showTopBar: C(t.show_top_bar, !0),
-      topBar: i(t.top_bar, "top_bar", ["icon", "text"]).filter((n) => n.text),
-      gallery: i(t.gallery, "gallery", ["image"]).map((n) => L(n.image)).filter(Boolean),
+      bg: j(t.bg_color, "#ffffff"),
+      accent: j(t.accent_color, "#1a8917"),
+      showTopBar: v(t.show_top_bar, !0),
+      topBar: i(t.top_bar, "top_bar", ["icon", "text"]).filter((o) => o.text),
+      gallery: i(t.gallery, "gallery", ["image"]).map((o) => L(o.image)).filter(Boolean),
       ratingValue: D(t.rating_value, 4.8, 0, 5),
       ratingCount: e(t.rating_count, "5000"),
-      starsColor: H(t.stars_color, "#f5a623"),
-      title: e(t.headline ?? t.title, M("عطر فاخر يدوم طويلاً — رائحة تبقى معك طوال اليوم")),
+      starsColor: j(t.stars_color, "#f5a623"),
+      title: e(t.headline ?? t.title, H("عطر فاخر يدوم طويلاً — رائحة تبقى معك طوال اليوم")),
       subtitle: e(t.subheadline ?? t.subtitle, ""),
-      priceFrom: C(t.price_from, !1),
+      priceFrom: v(t.price_from, !1),
       priceAfter: e(t.price_after, "149"),
       priceBefore: e(t.price_before, "249"),
       savings: e(t.savings_label, ""),
-      stock: e(t.stock_label, M("الكمية محدودة")),
-      points: i(t.points, "points", ["text"]).map((n) => n.text).filter(Boolean),
-      offersMode: E(t.offers_mode, "auto"),
-      offersTitle: e(t.offers_title, M("اختر العرض المناسب")),
-      tiers: o,
+      stock: e(t.stock_label, H("الكمية محدودة")),
+      points: i(t.points, "points", ["text"]).map((o) => o.text).filter(Boolean),
+      offersMode: V(t.offers_mode, "auto"),
+      offersTitle: e(t.offers_title, H("اختر العرض المناسب")),
+      tiers: n,
       defaultTier: Math.max(0, Math.round(D(t.default_tier, 2, 1, 6)) - 1),
-      showQty: C(t.show_qty, !0),
-      ctaText: e(t.cta_text, M("اشترِ الآن")),
-      ctaColor: H(t.cta_color, "#1a8917"),
-      ctaAction: E(t.cta_action, "buy_now"),
+      showQty: v(t.show_qty, !0),
+      ctaText: e(t.cta_text, H("اشترِ الآن")),
+      ctaColor: j(t.cta_color, "#1a8917"),
+      ctaAction: V(t.cta_action, "buy_now"),
       ctaLink: L(t.cta_link),
-      showQuickOrder: C(t.show_quick_order, !0),
-      showSallaOffers: C(t.show_salla_offers, !0),
-      secureLabel: e(t.secure_label, b("secureCheckout")),
-      payments: f2.filter(([n]) => C(t[`pay_${n}`], ["mada", "applepay", "stcpay", "tabby", "mastercard"].includes(n))),
-      showTrust: C(t.show_trust, !0),
-      trust: i(t.trust, "trust", ["icon", "text"]).filter((n) => n.text),
-      showReview: C(t.show_review, !0),
-      review: i(t.reviews, "reviews", ["avatar", "name", "text"]).find((n) => n.text),
-      showTabs: C(t.show_tabs, !0),
-      tabs: i(t.tabs, "tabs", ["title", "content"]).filter((n) => n.title && n.content),
-      showLogos: C(t.show_logos, !0),
-      logosTitle: e(t.logos_title, b("recommendedBy")),
-      logos: i(t.logos, "logos", ["name", "image"]).filter((n) => n.name || n.image)
+      showQuickOrder: v(t.show_quick_order, !0),
+      showSallaOffers: v(t.show_salla_offers, !0),
+      secureLabel: e(t.secure_label, w("secureCheckout")),
+      payments: ft.filter(([o]) => v(t[`pay_${o}`], ["mada", "applepay", "stcpay", "tabby", "mastercard"].includes(o))),
+      showTrust: v(t.show_trust, !0),
+      trust: i(t.trust, "trust", ["icon", "text"]).filter((o) => o.text),
+      showReview: v(t.show_review, !0),
+      review: i(t.reviews, "reviews", ["avatar", "name", "text"]).find((o) => o.text),
+      showTabs: v(t.show_tabs, !0),
+      tabs: i(t.tabs, "tabs", ["title", "content"]).filter((o) => o.title && o.content),
+      showLogos: v(t.show_logos, !0),
+      logosTitle: e(t.logos_title, w("recommendedBy")),
+      logos: i(t.logos, "logos", ["name", "image"]).filter((o) => o.name || o.image)
     };
   }
   /** Arrow keys move between radio cards / tabs (focus follows the selection). */
   arrowKeys(t, e, i, a) {
-    const o = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    if (!(t.key in o) || e < 2) return;
+    const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!(t.key in n) || e < 2) return;
     t.preventDefault();
-    const n = P() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -o[t.key] : o[t.key], d = (Math.max(a, 0) + n + e) % e;
-    i(d);
+    const o = P() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -n[t.key] : n[t.key], c = (Math.max(a, 0) + o + e) % e;
+    i(c);
     const l = t.currentTarget;
     requestAnimationFrame(() => {
-      var c;
-      return (c = l.querySelectorAll('[role="radio"],[role="tab"]')[d]) == null ? void 0 : c.focus();
+      var d;
+      return (d = l.querySelectorAll('[role="radio"],[role="tab"]')[c]) == null ? void 0 : d.focus();
     });
   }
   async loadProduct(t) {
-    var i, a, o, n, d;
+    var i, a, n, o, c;
     const e = window.salla;
     if (!((i = e == null ? void 0 : e.product) != null && i.getDetails)) {
       this.sdkTries++ < 20 && window.setTimeout(() => this.loadProduct(t), 500);
@@ -492,23 +500,23 @@ const Z = class Z extends o2 {
     this.loadedId = t;
     try {
       await ((a = e.onReady) == null ? void 0 : a.call(e));
-      const l = await e.product.getDetails(t, ["images", "options"]), c = (l == null ? void 0 : l.data) ?? l;
-      if (!c || this.loadedId !== t) return;
-      const h = S(c.sale_price) || S(c.price), m = S(c.regular_price) || S(c.price), p = (Array.isArray(c.images) ? c.images : []).map((w) => {
-        var v;
-        return L((w == null ? void 0 : w.url) ?? ((v = w == null ? void 0 : w.image) == null ? void 0 : v.url) ?? w);
-      }).filter(Boolean), g = L(((o = c.image) == null ? void 0 : o.url) ?? c.thumbnail);
+      const l = await e.product.getDetails(t, ["images", "options"]), d = (l == null ? void 0 : l.data) ?? l;
+      if (!d || this.loadedId !== t) return;
+      const h = M(d.sale_price) || M(d.price), m = M(d.regular_price) || M(d.price), b = (Array.isArray(d.images) ? d.images : []).map((p) => {
+        var g;
+        return L((p == null ? void 0 : p.url) ?? ((g = p == null ? void 0 : p.image) == null ? void 0 : g.url) ?? p);
+      }).filter(Boolean), y = L(((n = d.image) == null ? void 0 : n.url) ?? d.thumbnail);
       this.product = {
         id: t,
-        name: y(c.name),
+        name: C(d.name),
         price: h,
         regular: m > h ? m : 0,
-        images: p.length ? p : g ? [g] : [],
-        available: c.is_available !== !1 && c.status !== "out" && c.status !== "out-and-notify",
-        hasOptions: Array.isArray(c.options) && c.options.length > 0,
-        options: c.options,
+        images: b.length ? b : y ? [y] : [],
+        available: d.is_available !== !1 && d.status !== "out" && d.status !== "out-and-notify",
+        hasOptions: Array.isArray(d.options) && d.options.length > 0,
+        options: d.options,
         // Amounts come back in the visitor's selected currency.
-        currency: y(((d = (n = e.config) == null ? void 0 : n.get) == null ? void 0 : d.call(n, "user.currency_code")) || c.currency || "SAR")
+        currency: C(((c = (o = e.config) == null ? void 0 : o.get) == null ? void 0 : c.call(o, "user.currency_code")) || d.currency || "SAR")
       };
     } catch {
       this.product = null;
@@ -527,7 +535,7 @@ const Z = class Z extends o2 {
   /** Quantity tiers are skipped when the bundles app renders its own offers. */
   useTiers() {
     const t = this.c;
-    return t.offersMode === "none" || t.offersMode === "app" || t.offersMode === "auto" && t.productId && T() ? !1 : t.tiers.length > 0;
+    return t.offersMode === "none" || t.offersMode === "app" || t.offersMode === "auto" && t.productId && E() ? !1 : t.tiers.length > 0;
   }
   tierIndex() {
     const t = this.c;
@@ -545,58 +553,58 @@ const Z = class Z extends o2 {
    * product is added to the cart and the customer is taken to the cart instead.
    */
   async submit(t) {
-    var l, c, h;
+    var l, d, h, m;
     t.preventDefault();
     const e = this.c, i = window.salla, a = t.target;
     if (!e.productId || !((l = i == null ? void 0 : i.cart) != null && l.addItem)) {
       e.ctaLink && (window.location.href = e.ctaLink);
       return;
     }
-    const o = {};
-    new FormData(a).forEach((m, p) => {
-      const g = p.match(/^options\[(\d+)\]$/);
-      g && typeof m == "string" && m && (o[g[1]] = m);
+    const n = {};
+    new FormData(a).forEach((b, y) => {
+      const p = y.match(/^options\[(\d+)\]$/);
+      p && typeof b == "string" && b && (n[p[1]] = b);
     });
-    const n = this.selectedQuantity(a);
-    if (e.ctaAction === "buy_now" && !_() && U()) {
-      K(n);
+    const o = this.selectedQuantity(a);
+    if (e.ctaAction === "buy_now" && !T() && U() && !((d = this.product) != null && d.hasOptions)) {
+      K(o);
       return;
     }
-    const d = a.querySelector(".wahaj-cta");
-    d == null || d.setAttribute("disabled", ""), d == null || d.setAttribute("aria-busy", "true");
+    const c = a.querySelector(".wahaj-cta");
+    c == null || c.setAttribute("disabled", ""), c == null || c.setAttribute("aria-busy", "true");
     try {
-      if (e.ctaAction === "buy_now" && await this.quickCheckout(a, n)) return;
-      await i.cart.addItem({ id: e.productId, quantity: n, options: o }), e.ctaAction === "buy_now" ? window.location.href = ((h = (c = i.url) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "cart")) || "/cart" : e.ctaAction === "link" && e.ctaLink && (window.location.href = e.ctaLink);
+      if (e.ctaAction === "buy_now" && await this.quickCheckout(a, o)) return;
+      await i.cart.addItem({ id: e.productId, quantity: o, options: n }), e.ctaAction === "buy_now" ? window.location.href = ((m = (h = i.url) == null ? void 0 : h.get) == null ? void 0 : m.call(h, "cart")) || "/cart" : e.ctaAction === "link" && e.ctaLink && (window.location.href = e.ctaLink);
     } catch {
     } finally {
-      d == null || d.removeAttribute("disabled"), d == null || d.removeAttribute("aria-busy");
+      c == null || c.removeAttribute("disabled"), c == null || c.removeAttribute("aria-busy");
     }
   }
   /** Returns true when the customer is on the way to checkout (or the login window opened). */
   async quickCheckout(t, e) {
-    var l, c, h, m, p, g, w, v, A, x;
+    var l, d, h, m, b, y, p, g, k, _;
     const i = window.salla, a = (l = i == null ? void 0 : i.api) == null ? void 0 : l.request;
     if (typeof a != "function") return !1;
-    const o = t.querySelector("salla-product-options");
-    if (o && typeof o.reportValidity == "function" && !await o.reportValidity() || !t.reportValidity()) return !0;
-    const n = new FormData(t);
-    n.set("id", this.c.productId), n.set("quantity", String(e)), n.set("source", "buy_now");
-    const d = (f) => {
-      var j, R, F, V, Y;
-      const $ = ((j = f == null ? void 0 : f.data) == null ? void 0 : j.url) || ((R = f == null ? void 0 : f.data) == null ? void 0 : R.redirect);
-      return $ ? (window.location.href = $, !0) : ((F = f == null ? void 0 : f.data) == null ? void 0 : F.to) === "login" ? ((Y = (V = i.event) == null ? void 0 : V.dispatch) == null || Y.call(V, "login::open"), !0) : !1;
+    const n = t.querySelector("salla-product-options");
+    if (n && typeof n.reportValidity == "function" && !await n.reportValidity() || !t.reportValidity()) return !0;
+    const o = new FormData(t);
+    o.set("id", this.c.productId), o.set("quantity", String(e)), o.set("source", "buy_now");
+    const c = (f) => {
+      var A, R, F, $, Y;
+      const q = ((A = f == null ? void 0 : f.data) == null ? void 0 : A.url) || ((R = f == null ? void 0 : f.data) == null ? void 0 : R.redirect);
+      return q ? (window.location.href = q, !0) : ((F = f == null ? void 0 : f.data) == null ? void 0 : F.to) === "login" ? ((Y = ($ = i.event) == null ? void 0 : $.dispatch) == null || Y.call($, "login::open"), !0) : !1;
     };
     try {
-      return d(await a.call(i.api, "checkout/mini", n, "post"));
+      return c(await a.call(i.api, "checkout/mini", o, "post"));
     } catch (f) {
-      if (((m = (h = (c = f == null ? void 0 : f.response) == null ? void 0 : c.data) == null ? void 0 : h.error) == null ? void 0 : m.code) === "token_not_provided")
+      if (((m = (h = (d = f == null ? void 0 : f.response) == null ? void 0 : d.data) == null ? void 0 : h.error) == null ? void 0 : m.code) === "token_not_provided")
         try {
-          return d(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, n, "post"));
+          return c(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, o, "post"));
         } catch {
           return !1;
         }
-      const j = (w = (g = (p = f == null ? void 0 : f.response) == null ? void 0 : p.data) == null ? void 0 : g.error) == null ? void 0 : w.message;
-      return j && ((v = f == null ? void 0 : f.response) == null ? void 0 : v.status) === 422 ? ((x = (A = i.notify) == null ? void 0 : A.error) == null || x.call(A, j), !0) : !1;
+      const A = (p = (y = (b = f == null ? void 0 : f.response) == null ? void 0 : b.data) == null ? void 0 : y.error) == null ? void 0 : p.message;
+      return A && ((g = f == null ? void 0 : f.response) == null ? void 0 : g.status) === 422 ? ((_ = (k = i.notify) == null ? void 0 : k.error) == null || _.call(k, A), !0) : !1;
     }
   }
   /** Manual mode button: use the page's own purchase control, else follow the merchant link. */
@@ -624,7 +632,7 @@ const Z = class Z extends o2 {
       (i = this.lightRoot) == null || i.remove(), this.lightRoot = null;
       return;
     }
-    m2(), this.lightRoot || (this.lightRoot = document.createElement("div"), this.lightRoot.slot = "buy", this.appendChild(this.lightRoot)), n2(this.lightTemplate(), this.lightRoot), this.mountBundlesApp();
+    gt(), this.lightRoot || (this.lightRoot = document.createElement("div"), this.lightRoot.slot = "buy", this.appendChild(this.lightRoot)), nt(this.lightTemplate(), this.lightRoot), this.mountBundlesApp();
   }
   /**
    * Hands the product to the bundles app ("عروض المنتجات والباقات").
@@ -632,46 +640,50 @@ const Z = class Z extends o2 {
    * already ran, it can re-mount through window.BundlePro.mount (if exposed) or the "wahaj:product" event.
    */
   mountBundlesApp() {
-    var a, o;
+    var a, n;
     const t = this.c;
     if (!this.bundlesSpot()) return;
     const e = (a = this.lightRoot) == null ? void 0 : a.querySelector("#bundle-pro-widget");
     if (!e || e.dataset.wahajMounted === t.productId) return;
     e.dataset.wahajMounted = t.productId;
     const i = window;
-    i.__BUNDLE_PRO_PRODUCT_ID__ = t.productId, typeof ((o = i.BundlePro) == null ? void 0 : o.mount) == "function" && i.BundlePro.mount(e, t.productId), document.dispatchEvent(new CustomEvent("wahaj:product", { detail: { productId: t.productId, element: e } }));
+    i.__BUNDLE_PRO_PRODUCT_ID__ = t.productId, typeof ((n = i.BundlePro) == null ? void 0 : n.mount) == "function" && i.BundlePro.mount(e, t.productId), document.dispatchEvent(new CustomEvent("wahaj:product", { detail: { productId: t.productId, element: e } }));
   }
   /**
    * With the bundles app's offers in the Hero, the app adds the chosen bundle to the cart itself
    * when the Hero button is pressed. For "buy now", the customer then goes straight on to checkout.
    */
   watchBundleAdd(t) {
-    var w, v, A;
-    if (this.c.ctaAction !== "buy_now" || !_() || !((v = (w = t.target) == null ? void 0 : w.closest) != null && v.call(w, ".wahaj-cta"))) return;
-    const i = window.salla;
+    var e, i;
+    (i = (e = t.target) == null ? void 0 : e.closest) != null && i.call(e, ".wahaj-cta") && this.armCheckout();
+  }
+  armCheckout() {
+    var y;
+    if (this.c.ctaAction !== "buy_now" || !T()) return;
+    const e = window.salla;
     if (Date.now() - this.bundleArmedAt < 1500) return;
     this.bundleArmedAt = Date.now();
-    const a = ++this.bundleWatch, o = (A = i == null ? void 0 : i.cart) == null ? void 0 : A.event;
-    let n = 0, d = !1;
-    const l = () => {
-      var x, f, $;
-      p(), typeof ((x = i == null ? void 0 : i.cart) == null ? void 0 : x.submit) == "function" ? i.cart.submit() : window.location.href = (($ = (f = i == null ? void 0 : i.url) == null ? void 0 : f.get) == null ? void 0 : $.call(f, "cart")) || "/cart";
-    }, c = () => {
-      if (a !== this.bundleWatch) return p();
-      d = !0, l();
-    }, h = () => p(), m = () => {
-      if (a !== this.bundleWatch) return p();
-      d || (window.clearTimeout(n), n = window.setTimeout(() => !d && l(), 2500));
-    }, p = () => {
-      var x;
-      document.removeEventListener("bundlepro:added", c), document.removeEventListener("bundlepro:failed", h), (x = o == null ? void 0 : o.offItemAdded) == null || x.call(o, m), window.clearTimeout(n), window.clearTimeout(g);
-    }, g = window.setTimeout(p, 2e4);
-    document.addEventListener("bundlepro:added", c), document.addEventListener("bundlepro:failed", h), typeof (o == null ? void 0 : o.onItemAdded) == "function" && o.onItemAdded(m);
+    const i = ++this.bundleWatch, a = (y = e == null ? void 0 : e.cart) == null ? void 0 : y.event;
+    let n = 0, o = !1;
+    const c = () => {
+      var p, g, k;
+      m(), typeof ((p = e == null ? void 0 : e.cart) == null ? void 0 : p.submit) == "function" ? e.cart.submit() : window.location.href = ((k = (g = e == null ? void 0 : e.url) == null ? void 0 : g.get) == null ? void 0 : k.call(g, "cart")) || "/cart";
+    }, l = () => {
+      if (i !== this.bundleWatch) return m();
+      o = !0, c();
+    }, d = () => m(), h = () => {
+      if (i !== this.bundleWatch) return m();
+      o || (window.clearTimeout(n), n = window.setTimeout(() => !o && c(), 2500));
+    }, m = () => {
+      var p;
+      document.removeEventListener("bundlepro:added", l), document.removeEventListener("bundlepro:failed", d), (p = a == null ? void 0 : a.offItemAdded) == null || p.call(a, h), window.clearTimeout(n), window.clearTimeout(b);
+    }, b = window.setTimeout(m, 2e4);
+    document.addEventListener("bundlepro:added", l), document.addEventListener("bundlepro:failed", d), typeof (a == null ? void 0 : a.onItemAdded) == "function" && a.onItemAdded(h);
   }
   lightTemplate() {
     const t = this.c, e = this.product;
-    e ? e.regular && (t.savings || s`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
-    const i = e ? !e.available : !1, a = this.tierIndex(), o = a >= 0 ? t.tiers : [], n = this.bundlesSpot(), d = n && T();
+    e ? e.regular && (t.savings || s`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
+    const i = e ? !e.available : !1, a = this.tierIndex(), n = a >= 0 ? t.tiers : [], o = this.bundlesSpot(), c = o && E();
     return s`
       <div
         class="wahaj-buy"
@@ -679,13 +691,13 @@ const Z = class Z extends o2 {
         @keydown=${{ handleEvent: (l) => (l.key === "Enter" || l.key === " ") && this.watchBundleAdd(l), capture: !0 }}
         @click=${{ handleEvent: (l) => this.watchBundleAdd(l), capture: !0 }}
         dir="${P()}"
-        style="--wahaj-accent:${t.accent};--wahaj-accent-soft:${G(t.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(o.length, 1), 3)}"
+        style="--wahaj-accent:${t.accent};--wahaj-accent-soft:${G(t.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(n.length, 1), 3)}"
       >
-        ${n ? s`<div id="bundle-pro-widget" class="bp-widget-mount" style="--color-primary:${t.ctaColor};--wahaj-accent:${t.ctaColor}"></div>` : u}
-        ${o.length ? s`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
-              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(l) => this.arrowKeys(l, o.length, (c) => this.activeTier = c, this.tierIndex())}>
-                ${o.map(
-      (l, c) => s`<button type="button" class="wahaj-tier" role="radio" aria-checked="${c === a}" tabindex="${c === a ? 0 : -1}" @click=${() => this.activeTier = c}>
+        ${o ? s`<div id="bundle-pro-widget" class="bp-widget-mount" style="--color-primary:${t.ctaColor};--wahaj-accent:${t.ctaColor}"></div>` : u}
+        ${n.length ? s`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
+              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(l) => this.arrowKeys(l, n.length, (d) => this.activeTier = d, this.tierIndex())}>
+                ${n.map(
+      (l, d) => s`<button type="button" class="wahaj-tier" role="radio" aria-checked="${d === a}" tabindex="${d === a ? 0 : -1}" @click=${() => this.activeTier = d}>
                     ${l.badge ? s`<span class="wahaj-badge">${l.badge}</span>` : u}
                     <strong>${l.title}</strong>
                     ${this.tierPrice(l) !== u ? s`<span class="wahaj-tier-price">${this.tierPrice(l)}</span>` : u}
@@ -697,11 +709,11 @@ const Z = class Z extends o2 {
           <input type="hidden" name="id" .value=${t.productId} />
           ${e != null && e.hasOptions ? s`<salla-product-options product-id="${t.productId}" options="${JSON.stringify(e.options)}"></salla-product-options>` : u}
           <div class="wahaj-row">
-            ${t.showQty && !o.length && !d ? s`<select class="wahaj-qty" name="quantity" aria-label="${b("quantity")}">
+            ${t.showQty && !n.length && !c ? s`<select class="wahaj-qty" name="quantity" aria-label="${w("quantity")}">
                   ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((l) => s`<option value="${l}">${l}</option>`)}
                 </select>` : u}
             <button class="wahaj-cta" type="submit" style="background:${t.ctaColor};color:${X(t.ctaColor)}" ?disabled=${i}>
-              ${i ? b("outOfStock") : t.ctaText}
+              ${i ? w("outOfStock") : t.ctaText}
             </button>
           </div>
         </form>
@@ -712,13 +724,13 @@ const Z = class Z extends o2 {
   }
   /* ------------------------------------------------------------ rendering */
   icon(t) {
-    const e = E(t, "").trim();
-    return I[e] ? I[e]() : I.ضمان();
+    const e = V(t, "").trim();
+    return S[e] ? S[e]() : S.ضمان();
   }
   /** Price with the riyal symbol on its left (SAMA guidance), in both languages. */
   money(t) {
-    var o;
-    const e = ((o = this.product) == null ? void 0 : o.currency) || "SAR", i = typeof t == "number" ? t : W(t), a = i !== null ? w2(i) : t;
+    var n;
+    const e = ((n = this.product) == null ? void 0 : n.currency) || "SAR", i = typeof t == "number" ? t : W(t), a = i !== null ? wt(i) : t;
     return e.toUpperCase() === "SAR" ? s`<span class="money" dir="ltr"><i class="sar sicon-sar" aria-hidden="true"></i>${a}<span class="sr-only"> SAR</span></span>` : s`<span class="money" dir="ltr">${a} ${e}</span>`;
   }
   /**
@@ -733,27 +745,27 @@ const Z = class Z extends o2 {
       const l = Math.round((e.regular || e.price) * t.qty * 100) / 100;
       l > i && (a = l);
     }
-    const o = (l, c) => c !== null ? this.money(c) : l, n = o(t.price, i);
-    if (!n) return u;
-    const d = a !== null && i !== null && a <= i ? "" : o(t.compare, a);
-    return s`${n}${d ? s`<s>${d}</s>` : u}`;
+    const n = (l, d) => d !== null ? this.money(d) : l, o = n(t.price, i);
+    if (!o) return u;
+    const c = a !== null && i !== null && a <= i ? "" : n(t.compare, a);
+    return s`${o}${c ? s`<s>${c}</s>` : u}`;
   }
   renderTopBar(t, e) {
     if (!t.showTopBar || !t.topBar.length) return u;
-    const i = t.topBar.length, a = this.topIndex % i, o = (d) => {
-      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + d + i) % i;
-    }, n = (d) => () => {
-      this.topStopped || (this.topPaused = d);
+    const i = t.topBar.length, a = this.topIndex % i, n = (c) => {
+      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + c + i) % i;
+    }, o = (c) => () => {
+      this.topStopped || (this.topPaused = c);
     };
-    return s`<div class="top" @mouseenter=${n(!0)} @mouseleave=${n(!1)} @focusin=${n(!0)} @focusout=${n(!1)}>
+    return s`<div class="top" @mouseenter=${o(!0)} @mouseleave=${o(!1)} @focusin=${o(!0)} @focusout=${o(!1)}>
       <div class="container top-bar-inner">
-        <button class="top-nav" type="button" aria-label="${b("previous")}" @click=${() => o(-1)}>${e ? e2 : t2}</button>
+        <button class="top-nav" type="button" aria-label="${w("previous")}" @click=${() => n(-1)}>${e ? et : tt}</button>
         <ul class="top-list">
           ${t.topBar.map(
-      (d, l) => s`<li class="top-item ${l === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(d.icon)}</span>${d.text}</li>`
+      (c, l) => s`<li class="top-item ${l === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(c.icon)}</span>${c.text}</li>`
     )}
         </ul>
-        <button class="top-nav" type="button" aria-label="${b("next")}" @click=${() => o(1)}>${e ? t2 : e2}</button>
+        <button class="top-nav" type="button" aria-label="${w("next")}" @click=${() => n(1)}>${e ? tt : et}</button>
       </div>
     </div>`;
   }
@@ -761,9 +773,9 @@ const Z = class Z extends o2 {
     const e = this.tierIndex(), i = e >= 0 ? t.tiers : [];
     return s`
       ${i.length ? s`<p class="label" id="tiers-label">${t.offersTitle}</p>
-            <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(a) => this.arrowKeys(a, i.length, (o) => this.activeTier = o, e)} style="--cols:${Math.min(i.length, 3)}">
+            <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(a) => this.arrowKeys(a, i.length, (n) => this.activeTier = n, e)} style="--cols:${Math.min(i.length, 3)}">
               ${i.map(
-      (a, o) => s`<button type="button" class="tier" role="radio" aria-checked="${o === e}" tabindex="${o === e ? 0 : -1}" @click=${() => this.activeTier = o}>
+      (a, n) => s`<button type="button" class="tier" role="radio" aria-checked="${n === e}" tabindex="${n === e ? 0 : -1}" @click=${() => this.activeTier = n}>
                   ${a.badge ? s`<span class="badge">${a.badge}</span>` : u}
                   <strong>${a.title}</strong>
                   ${this.tierPrice(a) !== u ? s`<span class="tp">${this.tierPrice(a)}</span>` : u}
@@ -781,17 +793,17 @@ const Z = class Z extends o2 {
     if (!t.showTabs || !t.tabs.length) return u;
     const e = Math.min(Math.max(this.activeTab, 0), t.tabs.length - 1);
     return s`<div class="tabs">
-        <div class="tabs-head" role="tablist" @keydown=${(a) => this.arrowKeys(a, t.tabs.length, (o) => this.activeTab = o, e)}>
+        <div class="tabs-head" role="tablist" @keydown=${(a) => this.arrowKeys(a, t.tabs.length, (n) => this.activeTab = n, e)}>
           ${t.tabs.map(
-      (a, o) => s`<button
+      (a, n) => s`<button
               class="tab"
               role="tab"
               type="button"
-              id="tab-${o}"
-              aria-controls="${o === e ? "panel" : u}"
-              aria-selected="${o === e}"
-              tabindex="${o === e ? 0 : -1}"
-              @click=${() => this.activeTab = o}
+              id="tab-${n}"
+              aria-controls="${n === e ? "panel" : u}"
+              aria-selected="${n === e}"
+              tabindex="${n === e ? 0 : -1}"
+              @click=${() => this.activeTab = n}
             >${a.title}</button>`
     )}
         </div>
@@ -799,28 +811,28 @@ const Z = class Z extends o2 {
       </div>
       <div class="acc">
         ${t.tabs.map(
-      (a, o) => s`<div class="acc-item">
-            <button class="acc-q" type="button" aria-expanded="${o === this.activeTab}" @click=${() => this.activeTab = this.activeTab === o ? -1 : o}>
-              <span>${a.title}</span><span aria-hidden="true">${o === this.activeTab ? "−" : "+"}</span>
+      (a, n) => s`<div class="acc-item">
+            <button class="acc-q" type="button" aria-expanded="${n === this.activeTab}" @click=${() => this.activeTab = this.activeTab === n ? -1 : n}>
+              <span>${a.title}</span><span aria-hidden="true">${n === this.activeTab ? "−" : "+"}</span>
             </button>
-            ${o === this.activeTab ? s`<div class="acc-a">${a.content}</div>` : u}
+            ${n === this.activeTab ? s`<div class="acc-a">${a.content}</div>` : u}
           </div>`
     )}
       </div>`;
   }
   render() {
-    const t = this.c, e = this.product, i = P(), a = i === "rtl", o = e != null && e.images.length ? e.images : t.gallery.length ? t.gallery : [c2], n = Math.min(this.activeImage, o.length - 1), d = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, l = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, c = e ? e.regular ? t.savings || s`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, h = e ? !e.available : !1, m = t.review ? L(t.review.avatar) : "";
+    const t = this.c, e = this.product, i = P(), a = i === "rtl", n = (e == null ? void 0 : e.images) ?? [], o = [...n, ...t.gallery.filter((p) => !n.includes(p))], c = o.length ? o : [ct], l = Math.min(this.activeImage, c.length - 1), d = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, h = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, m = e ? e.regular ? t.savings || s`${w("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, b = e ? !e.available : !1, y = t.review ? L(t.review.avatar) : "";
     return s`
-      <link rel="stylesheet" href="${i2}" />
+      <link rel="stylesheet" href="${it}" />
       <section dir="${i}" style="background:${t.bg};--accent:${t.accent};--accent-soft:${G(t.accent, 0.1)}" aria-label="${t.title}">
         ${this.renderTopBar(t, a)}
         <div class="container">
           <div class="wrap">
             <div class="gallery">
-              <img class="main-img" src="${o[n]}" alt="${t.title}" />
-              ${o.length > 1 ? s`<div class="thumbs">
-                    ${o.slice(0, 6).map(
-      (p, g) => s`<button class="thumb-btn" type="button" aria-label="${b("image", { n: g + 1 })}" aria-pressed="${g === n}" @click=${() => this.activeImage = g}>
+              <img class="main-img" src="${c[l]}" alt="${t.title}" />
+              ${c.length > 1 ? s`<div class="thumbs">
+                    ${c.slice(0, 6).map(
+      (p, g) => s`<button class="thumb-btn" type="button" aria-label="${w("image", { n: g + 1 })}" aria-pressed="${g === l}" @click=${() => this.activeImage = g}>
                         <img src="${p}" alt="" loading="lazy" decoding="async" />
                       </button>`
     )}
@@ -830,19 +842,19 @@ const Z = class Z extends o2 {
             <div class="info">
               <div class="rating">
                 ${Q(t.ratingValue, t.starsColor)}
-                <span class="sr-only">${b("rating", { value: t.ratingValue })}</span>
+                <span class="sr-only">${w("rating", { value: t.ratingValue })}</span>
                 <strong aria-hidden="true">${t.ratingValue}/5</strong>
-                ${t.ratingCount ? s`<span>· ${b("ratedBy", { count: t.ratingCount })}</span>` : u}
+                ${t.ratingCount ? s`<span>· ${w("ratedBy", { count: t.ratingCount })}</span>` : u}
               </div>
 
               <h1 class="title">${t.title}</h1>
               ${t.subtitle ? s`<p class="subtitle">${t.subtitle}</p>` : u}
 
               <div class="price-row">
-                ${d ? s`<span class="price">${t.priceFrom ? s`<span class="from">${b("startingFrom")}</span>` : u}${d}</span>` : u}
-                ${l ? s`<span class="price-before">${l}</span>` : u}
-                ${c ? s`<span class="savings">${c}</span>` : u}
-                ${h ? s`<span class="stock out"><span class="dot"></span>${b("outOfStock")}</span>` : t.stock ? s`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
+                ${d ? s`<span class="price">${t.priceFrom ? s`<span class="from">${w("startingFrom")}</span>` : u}${d}</span>` : u}
+                ${h ? s`<span class="price-before">${h}</span>` : u}
+                ${m ? s`<span class="savings">${m}</span>` : u}
+                ${b ? s`<span class="stock out"><span class="dot"></span>${w("outOfStock")}</span>` : t.stock ? s`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
               </div>
 
               ${t.points.length ? s`<ul class="points">${t.points.map((p) => s`<li><span class="tick" aria-hidden="true">✓</span><span>${p}</span></li>`)}</ul>` : u}
@@ -850,8 +862,8 @@ const Z = class Z extends o2 {
               ${t.productId ? s`<slot name="buy"></slot>` : this.renderManualBuy(t)}
 
               ${t.payments.length ? s`<div class="pay">
-                    <ul aria-label="${b("securePayment")}">
-                      ${t.payments.map(([p, g]) => s`<li><img src="${u2[p]}" alt="${g}" loading="lazy" decoding="async" /></li>`)}
+                    <ul aria-label="${w("securePayment")}">
+                      ${t.payments.map(([p, g]) => s`<li><img src="${ut[p]}" alt="${g}" loading="lazy" decoding="async" /></li>`)}
                     </ul>
                     ${t.secureLabel ? s`<span class="secure">${t.secureLabel}</span>` : u}
                   </div>` : u}
@@ -861,7 +873,7 @@ const Z = class Z extends o2 {
                   </div>` : u}
 
               ${t.showReview && t.review ? s`<div class="review">
-                    ${m ? s`<img class="avatar" src="${m}" alt="${t.review.name}" loading="lazy" />` : s`<span class="avatar" aria-hidden="true">${h2()}</span>`}
+                    ${y ? s`<img class="avatar" src="${y}" alt="${t.review.name}" loading="lazy" />` : s`<span class="avatar" aria-hidden="true">${ht()}</span>`}
                     <div>
                       <p class="rtext">${t.review.text}</p>
                       ${t.review.name ? s`<div class="rname">${t.review.name}</div>` : u}
@@ -886,14 +898,14 @@ const Z = class Z extends o2 {
     `;
   }
 };
-Z.properties = {
+I.properties = {
   config: { type: Object },
   activeImage: { state: !0 },
   activeTab: { state: !0 },
   activeTier: { state: !0 },
   topIndex: { state: !0 },
   product: { state: !0 }
-}, Z.styles = s2`
+}, I.styles = st`
     :host { display: block; font-family: inherit; color: #1f2937; }
     * { box-sizing: border-box; }
     img { display: block; max-width: 100%; }
@@ -1015,7 +1027,7 @@ Z.properties = {
       .logos-title { width: 100%; }
     }
   `;
-let B = Z;
+let B = I;
 typeof B < "u" && B.registerSallaComponent("salla-hero");
 export {
   B as default
