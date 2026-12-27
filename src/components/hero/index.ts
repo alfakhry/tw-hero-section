@@ -88,7 +88,11 @@ function ensureLightStyles() {
 function bundlesAppInstalled(): boolean {
   const w = window as Dict;
   return Boolean(
-    w.__BUNDLE_PRO_LOADER_SRC__ || w.__BUNDLE_PRO__ || document.querySelector('script[src*="/widget/storefront"]')
+    w.__BUNDLE_PRO_LOADER_SRC__ ||
+      w.__BUNDLE_PRO__ ||
+      w.__BUNDLE_PRO_INITIALIZED__ ||
+      typeof w.BundlePro?.mount === "function" ||
+      document.querySelector('script[src*="/widget/storefront"]')
   );
 }
 
@@ -157,11 +161,25 @@ export default class Hero extends LitElement {
       if (this.topPaused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
       if (n > 1 && window.matchMedia?.("(max-width: 820px)").matches) this.topIndex = (this.topIndex + 1) % n;
     }, 4000);
+    // The bundles app's script can load after this element first renders: look for it for a
+    // while and render again (with its offers spot) once it is there.
+    if (!bundlesAppInstalled()) {
+      let tries = 0;
+      this.appTimer = window.setInterval(() => {
+        if (bundlesAppInstalled()) {
+          window.clearInterval(this.appTimer);
+          this.requestUpdate();
+        } else if (++tries > 50) window.clearInterval(this.appTimer);
+      }, 300);
+    }
   }
+
+  private appTimer = 0;
 
   disconnectedCallback() {
     super.disconnectedCallback();
     window.clearInterval(this.topTimer);
+    window.clearInterval(this.appTimer);
   }
 
   /* ----------------------------------------------------------------- data */
@@ -286,6 +304,12 @@ export default class Hero extends LitElement {
   }
 
   /* -------------------------------------------------------------- actions */
+
+  /** Where the bundles app's offers go: a linked product, offers from the app (or auto), no tiers in use. */
+  private bundlesSpot(): boolean {
+    const c = this.c;
+    return Boolean(c.productId) && (c.offersMode === "app" || c.offersMode === "auto") && !this.useTiers();
+  }
 
   /** Quantity tiers are skipped when the bundles app renders its own offers. */
   private useTiers(): boolean {
@@ -447,7 +471,7 @@ export default class Hero extends LitElement {
    */
   private mountBundlesApp() {
     const c = this.c;
-    if (!c.productId || c.offersMode === "none" || this.useTiers() || !bundlesAppInstalled()) return;
+    if (!this.bundlesSpot()) return;
     const mount = this.lightRoot?.querySelector<HTMLElement>("#bundle-pro-widget");
     if (!mount || mount.dataset.wahajMounted === c.productId) return;
     mount.dataset.wahajMounted = c.productId;
@@ -520,7 +544,9 @@ export default class Hero extends LitElement {
     const outOfStock = p ? !p.available : false;
     const tierIndex = this.tierIndex();
     const tiers = tierIndex >= 0 ? c.tiers : [];
-    const appOffers = c.offersMode !== "none" && !this.useTiers() && bundlesAppInstalled();
+    // The spot is there from the first render, so the app finds it even when its script loads later.
+    const spot = this.bundlesSpot();
+    const appOffers = spot && bundlesAppInstalled();
     return html`
       <div
         class="wahaj-buy"
@@ -530,7 +556,9 @@ export default class Hero extends LitElement {
         dir="${direction()}"
         style="--wahaj-accent:${c.accent};--wahaj-accent-soft:${hexToRgba(c.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(tiers.length, 1), 3)}"
       >
-        ${appOffers ? html`<div id="bundle-pro-widget" class="bp-widget-mount"></div>` : nothing}
+        ${spot
+          ? html`<div id="bundle-pro-widget" class="bp-widget-mount" style="--color-primary:${c.ctaColor};--wahaj-accent:${c.ctaColor}"></div>`
+          : nothing}
         ${tiers.length
           ? html`<p class="wahaj-label" id="${this.uid}-tiers">${c.offersTitle}</p>
               <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(e: KeyboardEvent) => this.arrowKeys(e, tiers.length, (i) => (this.activeTier = i), this.tierIndex())}>

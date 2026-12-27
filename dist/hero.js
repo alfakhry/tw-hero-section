@@ -1,15 +1,15 @@
-import { html as l, LitElement as o2, render as n2, nothing as u, css as s2 } from "lit";
-function I() {
-  var e, i, a, o, n, s, d, c, h;
-  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((s = (n = (o = r.Salla) == null ? void 0 : o.lang) == null ? void 0 : n.getLocale) == null ? void 0 : s.call(n)) || ((h = (c = (d = r.salla) == null ? void 0 : d.config) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "user.language_code"));
+import { html as s, LitElement as o2, render as n2, nothing as u, css as s2 } from "lit";
+function q() {
+  var e, i, a, o, n, d, l, c, h;
+  const r = window, t = ((a = (i = (e = r.salla) == null ? void 0 : e.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((d = (n = (o = r.Salla) == null ? void 0 : o.lang) == null ? void 0 : n.getLocale) == null ? void 0 : d.call(n)) || ((h = (c = (l = r.salla) == null ? void 0 : l.config) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "user.language_code"));
   return String(t || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
-function q() {
+function P() {
   var t;
   const r = (document.documentElement.getAttribute("dir") || ((t = document.body) == null ? void 0 : t.getAttribute("dir")) || "").toLowerCase();
-  return r === "rtl" || r === "ltr" ? r : ["ar", "he", "fa", "ur"].includes(I()) ? "rtl" : "ltr";
+  return r === "rtl" || r === "ltr" ? r : ["ar", "he", "fa", "ur"].includes(q()) ? "rtl" : "ltr";
 }
-const P = {
+const z = {
   ar: {
     previous: "السابق",
     next: "التالي",
@@ -62,7 +62,7 @@ const P = {
   }
 };
 function b(r, t = {}) {
-  let i = (P[I()] || P.en)[r] ?? P.en[r] ?? r;
+  let i = (z[q()] || z.en)[r] ?? z.en[r] ?? r;
   return Object.entries(t).forEach(([a, o]) => i = i.replace(`{${a}}`, String(o))), i;
 }
 function y(r) {
@@ -71,7 +71,7 @@ function y(r) {
   if (typeof r == "number") return String(r);
   if (typeof r == "object") {
     const t = r;
-    return t[I()] || t.ar || t.en || Object.values(t).find((e) => typeof e == "string" && e) || "";
+    return t[q()] || t.ar || t.en || Object.values(t).find((e) => typeof e == "string" && e) || "";
   }
   return "";
 }
@@ -82,11 +82,11 @@ function H(r, t) {
   const e = y(r).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(e) ? e : t;
 }
-function z(r, t, e = -1 / 0, i = 1 / 0) {
+function D(r, t, e = -1 / 0, i = 1 / 0) {
   const a = Number.parseFloat(y(r));
   return Number.isFinite(a) ? Math.min(i, Math.max(e, a)) : t;
 }
-function M(r, t) {
+function E(r, t) {
   const e = Array.isArray(r) ? r[0] : r;
   if (e && typeof e == "object") {
     const i = e.value ?? e.key ?? e.id;
@@ -94,7 +94,7 @@ function M(r, t) {
   }
   return e ? String(e) : t;
 }
-function D(r) {
+function N(r) {
   return Array.isArray(r) ? r.filter((t) => t && typeof t == "object") : [];
 }
 function k(r, t, e) {
@@ -122,10 +122,10 @@ function G(r, t) {
 }
 function X(r) {
   let t = r.replace("#", "");
-  t.length === 3 && (t = t.split("").map((s) => s + s).join(""));
-  const e = Number.parseInt(t, 16), [i, a, o] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((s) => {
-    const d = s / 255;
-    return d <= 0.03928 ? d / 12.92 : ((d + 0.055) / 1.055) ** 2.4;
+  t.length === 3 && (t = t.split("").map((d) => d + d).join(""));
+  const e = Number.parseInt(t, 16), [i, a, o] = [e >> 16 & 255, e >> 8 & 255, e & 255].map((d) => {
+    const l = d / 255;
+    return l <= 0.03928 ? l / 12.92 : ((l + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * i + 0.7152 * a + 0.0722 * o > 0.45 ? "#111827" : "#ffffff";
 }
@@ -219,8 +219,8 @@ Elegant gift wrapping`,
   "عبوة مقاومة للتسريب": "Leak-proof pack",
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
-function E(r) {
-  return I() === "ar" ? r : d2[r] ?? r;
+function M(r) {
+  return q() === "ar" ? r : d2[r] ?? r;
 }
 const u2 = {
   tabby: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath d=%22M54.2996 35H15.7004C11.9815 35 9 32.0493 9 28.4395V20.5605C9 16.9193 12.0136 14 15.7004 14H54.2996C58.0185 14 61 16.9507 61 20.5605V28.4395C61 32.0493 58.0185 35 54.2996 35Z%22 fill=%22%235AFEAE%22/%3E%3Cpath d=%22M51.6387 20.7489L48.9778 30.6995V30.7309H51.0616L53.7225 20.7803H51.6387V20.7489ZM18.746 26.3991C18.4254 26.556 18.1048 26.6188 17.7521 26.6188C17.0148 26.6188 16.598 26.4933 16.5339 25.8968V25.8655C16.5339 25.8341 16.5339 25.8341 16.5339 25.8027V24.0762V23.8879V22.6637V22.1614V21.9731V20.8116L14.6744 21.0314C15.9248 20.7803 16.6301 19.8386 16.6301 18.8655V18.269H14.5462V21.0628L14.418 21.0942V26.2421C14.4821 27.6861 15.4759 28.565 17.0468 28.565C17.6239 28.565 18.233 28.4394 18.7139 28.2197L18.746 26.3991Z%22 fill=%22%23292929%22/%3E%3Cpath d=%22M19.0667 20.3722L13.2319 21.2511V22.6951L19.0667 21.8161V20.3722ZM19.0667 22.5067L13.2319 23.3856V24.7668L19.0667 23.8879C19.0667 23.8879 19.0667 22.5067 19.0667 22.5067ZM25.6068 23.1659C25.5106 21.565 24.4847 20.5919 22.8176 20.5919C21.8559 20.5919 21.0544 20.9686 20.5094 21.6592C19.9644 22.3498 19.6758 23.3543 19.6758 24.5785C19.6758 25.8027 19.9644 26.8072 20.5094 27.4977C21.0544 28.1883 21.8559 28.5336 22.8176 28.5336C24.4847 28.5336 25.5106 27.5919 25.6068 25.9596V28.3767H27.6906V20.7803L25.6068 21.0942V23.1659ZM25.735 24.5785C25.735 25.991 24.9656 26.9327 23.7794 26.9327C22.5612 26.9327 21.8238 26.0538 21.8238 24.5785C21.8238 23.1031 22.5612 22.2242 23.7794 22.2242C24.3565 22.2242 24.8694 22.4439 25.2221 22.8834C25.5427 23.2915 25.735 23.8879 25.735 24.5785ZM33.7498 20.5919C32.0827 20.5919 31.0568 21.5336 30.9607 23.1659V18.5516L28.8768 18.8655V28.3767H30.9607V25.9596C31.0568 27.5919 32.0827 28.5336 33.7498 28.5336C35.7054 28.5336 36.8916 27.0583 36.8916 24.5785C36.8916 22.0986 35.7054 20.5919 33.7498 20.5919ZM32.8201 26.9327C31.6339 26.9327 30.8645 26.0224 30.8645 24.5785C30.8645 23.8879 31.0568 23.2915 31.3774 22.8834C31.7301 22.4439 32.211 22.2242 32.8201 22.2242C34.0383 22.2242 34.7757 23.1031 34.7757 24.5785C34.7757 26.0538 34.0383 26.9327 32.8201 26.9327ZM42.534 20.5919C40.867 20.5919 39.8411 21.5336 39.7449 23.1659V18.5516L37.661 18.8655V28.3767H39.7449V25.9596C39.8411 27.5919 40.867 28.5336 42.534 28.5336C44.4896 28.5336 45.6758 27.0583 45.6758 24.5785C45.6758 22.0986 44.4896 20.5919 42.534 20.5919ZM41.6043 26.9327C40.4181 26.9327 39.6487 26.0224 39.6487 24.5785C39.6487 23.8879 39.8411 23.2915 40.1616 22.8834C40.5143 22.4439 40.9952 22.2242 41.6043 22.2242C42.8226 22.2242 43.5599 23.1031 43.5599 24.5785C43.5599 26.0538 42.8226 26.9327 41.6043 26.9327ZM45.6758 20.7489H47.8879L49.6832 28.3767H47.6956C47.6956 28.3767 45.6758 20.7489 45.6758 20.7489ZM55.4218 21.5336V20.9372H55.1653V20.8117H55.8386V20.9372H55.5821V21.5336H55.4218ZM55.8706 21.5336V20.7803H56.1271L56.2554 21.1256C56.2874 21.2197 56.3195 21.2511 56.3195 21.2825C56.3195 21.2511 56.3515 21.2197 56.3836 21.1256L56.5118 20.7803H56.7683V21.5336H56.608V20.9372L56.3836 21.5336H56.2233L56.0309 20.9372V21.5336H55.8706Z%22 fill=%22%23292929%22/%3E%3C/svg%3E",
@@ -233,10 +233,10 @@ const u2 = {
 };
 function Q(r, t) {
   const e = `lp-star-${t.replace("#", "")}`;
-  return l`<span class="stars" aria-hidden="true">
+  return s`<span class="stars" aria-hidden="true">
     ${[0, 1, 2, 3, 4].map((i) => {
     const a = Math.round(Math.max(0, Math.min(1, r - i)) * 100);
-    return l`<svg viewBox="0 0 20 20">
+    return s`<svg viewBox="0 0 20 20">
         <defs>
           <linearGradient id="${e}-${a}">
             <stop offset="${a}%" stop-color="${t}"></stop>
@@ -254,7 +254,7 @@ function Q(r, t) {
 function p2() {
   return Array.from(document.querySelectorAll("body *")).find((r) => /^SALLA-HERO(-|$)/.test(r.tagName));
 }
-function N(r, t = "start") {
+function O(r, t = "start") {
   var i;
   const e = (i = window.matchMedia) == null ? void 0 : i.call(window, "(prefers-reduced-motion: reduce)").matches;
   r.scrollIntoView({ behavior: e ? "auto" : "smooth", block: t });
@@ -301,12 +301,12 @@ function K(r) {
   }
   const i = _();
   if (i) {
-    N(i, "center");
+    O(i, "center");
     return;
   }
   const a = r2();
   if (a) {
-    J(a, r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), N(a);
+    J(a, r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), O(a);
     return;
   }
   const o = a2();
@@ -314,32 +314,32 @@ function K(r) {
     o.click();
     const n = r ?? Number((t == null ? void 0 : t.dataset.wahajQty) || 1);
     if (n > 1) {
-      let s = 0;
-      const d = window.setInterval(() => {
+      let d = 0;
+      const l = window.setInterval(() => {
         var h;
         const c = (h = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : h.closest("div.fixed");
-        c != null && c.querySelector("salla-quantity-input") ? (window.clearInterval(d), J(c, n)) : ++s > 30 && window.clearInterval(d);
+        c != null && c.querySelector("salla-quantity-input") ? (window.clearInterval(l), J(c, n)) : ++d > 30 && window.clearInterval(l);
       }, 100);
     }
     return;
   }
-  t ? N(t) : window.scrollTo({ top: 0, behavior: "smooth" });
+  t ? O(t) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const t2 = l`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+const t2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, e2 = l`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+</svg>`, e2 = s`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</svg>`, S = {
-  شحن: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  توصيل: () => S.شحن(),
-  استرجاع: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  ضمان: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  امان: () => l`<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  دعم: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  هدية: () => l`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.8-3.2-5.5-3.4-5.5-1 0 1.6 3 1 5.5 1zm0 0c1.8-3.2 5.5-3.4 5.5-1 0 1.6-3 1-5.5 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  وقت: () => l`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
-  تقييم: () => l`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
-}, h2 = () => l`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, f2 = [
+</svg>`, I = {
+  شحن: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  توصيل: () => I.شحن(),
+  استرجاع: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ضمان: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  امان: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  دعم: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  هدية: () => s`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.8-3.2-5.5-3.4-5.5-1 0 1.6 3 1 5.5 1zm0 0c1.8-3.2 5.5-3.4 5.5-1 0 1.6-3 1-5.5 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  وقت: () => s`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  تقييم: () => s`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
+}, h2 = () => s`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z"/></svg>`, f2 = [
   ["mada", "mada"],
   ["applepay", "Apple Pay"],
   ["stcpay", "STC Pay"],
@@ -381,11 +381,12 @@ function m2() {
   const r = document.createElement("style");
   r.id = "wahaj-hero-light", r.textContent = g2, document.head.appendChild(r);
 }
-function O() {
+function T() {
+  var t;
   const r = window;
-  return !!(r.__BUNDLE_PRO_LOADER_SRC__ || r.__BUNDLE_PRO__ || document.querySelector('script[src*="/widget/storefront"]'));
+  return !!(r.__BUNDLE_PRO_LOADER_SRC__ || r.__BUNDLE_PRO__ || r.__BUNDLE_PRO_INITIALIZED__ || typeof ((t = r.BundlePro) == null ? void 0 : t.mount) == "function" || document.querySelector('script[src*="/widget/storefront"]'));
 }
-function T(r) {
+function S(r) {
   r && typeof r == "object" && (r = r.amount ?? r.value);
   const t = Number.parseFloat(String(r ?? ""));
   return Number.isFinite(t) ? t : 0;
@@ -397,26 +398,31 @@ function W(r) {
 function w2(r) {
   return Number.isInteger(r) ? String(r) : r.toFixed(2);
 }
-const B = class B extends o2 {
+const Z = class Z extends o2 {
   constructor() {
-    super(), this.loadedId = "", this.lightRoot = null, this.topTimer = 0, this.topPaused = !1, this.topStopped = !1, this.uid = `wahaj-${Math.random().toString(36).slice(2, 8)}`, this.sdkTries = 0, this.bundleWatch = 0, this.bundleArmedAt = 0, this.activeImage = 0, this.activeTab = 0, this.activeTier = -1, this.topIndex = 0, this.product = null;
+    super(), this.loadedId = "", this.lightRoot = null, this.topTimer = 0, this.topPaused = !1, this.topStopped = !1, this.uid = `wahaj-${Math.random().toString(36).slice(2, 8)}`, this.appTimer = 0, this.sdkTries = 0, this.bundleWatch = 0, this.bundleArmedAt = 0, this.activeImage = 0, this.activeTab = 0, this.activeTier = -1, this.topIndex = 0, this.product = null;
   }
   connectedCallback() {
-    super.connectedCallback(), l2(), this.topTimer = window.setInterval(() => {
+    if (super.connectedCallback(), l2(), this.topTimer = window.setInterval(() => {
       var e, i, a;
-      const t = D((e = this.config) == null ? void 0 : e.top_bar).length;
+      const t = N((e = this.config) == null ? void 0 : e.top_bar).length;
       this.topPaused || (i = window.matchMedia) != null && i.call(window, "(prefers-reduced-motion: reduce)").matches || t > 1 && ((a = window.matchMedia) != null && a.call(window, "(max-width: 820px)").matches) && (this.topIndex = (this.topIndex + 1) % t);
-    }, 4e3);
+    }, 4e3), !T()) {
+      let t = 0;
+      this.appTimer = window.setInterval(() => {
+        T() ? (window.clearInterval(this.appTimer), this.requestUpdate()) : ++t > 50 && window.clearInterval(this.appTimer);
+      }, 300);
+    }
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), window.clearInterval(this.topTimer);
+    super.disconnectedCallback(), window.clearInterval(this.topTimer), window.clearInterval(this.appTimer);
   }
   /* ----------------------------------------------------------------- data */
   get c() {
-    const t = this.config || {}, e = (n, s) => n == null ? s : y(n).trim(), i = (n, s, d) => D(n).map((c) => Object.fromEntries(d.map((h) => [h, h === "icon" ? k(c, s, h) : y(k(c, s, h))]))), a = M(t.product, "").trim(), o = D(t.tiers).map((n) => ({
+    const t = this.config || {}, e = (n, d) => n == null ? d : y(n).trim(), i = (n, d, l) => N(n).map((c) => Object.fromEntries(l.map((h) => [h, h === "icon" ? k(c, d, h) : y(k(c, d, h))]))), a = E(t.product, "").trim(), o = N(t.tiers).map((n) => ({
       title: y(k(n, "tiers", "title")).trim(),
       subtitle: y(k(n, "tiers", "subtitle")).trim(),
-      qty: Math.max(1, Math.round(z(k(n, "tiers", "qty"), 1, 1, 99))),
+      qty: Math.max(1, Math.round(D(k(n, "tiers", "qty"), 1, 1, 99))),
       price: y(k(n, "tiers", "price")).trim(),
       compare: y(k(n, "tiers", "compare")).trim(),
       badge: y(k(n, "tiers", "badge")).trim()
@@ -428,25 +434,25 @@ const B = class B extends o2 {
       showTopBar: C(t.show_top_bar, !0),
       topBar: i(t.top_bar, "top_bar", ["icon", "text"]).filter((n) => n.text),
       gallery: i(t.gallery, "gallery", ["image"]).map((n) => L(n.image)).filter(Boolean),
-      ratingValue: z(t.rating_value, 4.8, 0, 5),
+      ratingValue: D(t.rating_value, 4.8, 0, 5),
       ratingCount: e(t.rating_count, "5000"),
       starsColor: H(t.stars_color, "#f5a623"),
-      title: e(t.headline ?? t.title, E("عطر فاخر يدوم طويلاً — رائحة تبقى معك طوال اليوم")),
+      title: e(t.headline ?? t.title, M("عطر فاخر يدوم طويلاً — رائحة تبقى معك طوال اليوم")),
       subtitle: e(t.subheadline ?? t.subtitle, ""),
       priceFrom: C(t.price_from, !1),
       priceAfter: e(t.price_after, "149"),
       priceBefore: e(t.price_before, "249"),
       savings: e(t.savings_label, ""),
-      stock: e(t.stock_label, E("الكمية محدودة")),
+      stock: e(t.stock_label, M("الكمية محدودة")),
       points: i(t.points, "points", ["text"]).map((n) => n.text).filter(Boolean),
-      offersMode: M(t.offers_mode, "auto"),
-      offersTitle: e(t.offers_title, E("اختر العرض المناسب")),
+      offersMode: E(t.offers_mode, "auto"),
+      offersTitle: e(t.offers_title, M("اختر العرض المناسب")),
       tiers: o,
-      defaultTier: Math.max(0, Math.round(z(t.default_tier, 2, 1, 6)) - 1),
+      defaultTier: Math.max(0, Math.round(D(t.default_tier, 2, 1, 6)) - 1),
       showQty: C(t.show_qty, !0),
-      ctaText: e(t.cta_text, E("اشترِ الآن")),
+      ctaText: e(t.cta_text, M("اشترِ الآن")),
       ctaColor: H(t.cta_color, "#1a8917"),
-      ctaAction: M(t.cta_action, "buy_now"),
+      ctaAction: E(t.cta_action, "buy_now"),
       ctaLink: L(t.cta_link),
       showQuickOrder: C(t.show_quick_order, !0),
       showSallaOffers: C(t.show_salla_offers, !0),
@@ -468,16 +474,16 @@ const B = class B extends o2 {
     const o = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
     if (!(t.key in o) || e < 2) return;
     t.preventDefault();
-    const n = q() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -o[t.key] : o[t.key], s = (Math.max(a, 0) + n + e) % e;
-    i(s);
-    const d = t.currentTarget;
+    const n = P() === "rtl" && t.key.startsWith("Arrow") && (t.key === "ArrowRight" || t.key === "ArrowLeft") ? -o[t.key] : o[t.key], d = (Math.max(a, 0) + n + e) % e;
+    i(d);
+    const l = t.currentTarget;
     requestAnimationFrame(() => {
       var c;
-      return (c = d.querySelectorAll('[role="radio"],[role="tab"]')[s]) == null ? void 0 : c.focus();
+      return (c = l.querySelectorAll('[role="radio"],[role="tab"]')[d]) == null ? void 0 : c.focus();
     });
   }
   async loadProduct(t) {
-    var i, a, o, n, s;
+    var i, a, o, n, d;
     const e = window.salla;
     if (!((i = e == null ? void 0 : e.product) != null && i.getDetails)) {
       this.sdkTries++ < 20 && window.setTimeout(() => this.loadProduct(t), 500);
@@ -486,9 +492,9 @@ const B = class B extends o2 {
     this.loadedId = t;
     try {
       await ((a = e.onReady) == null ? void 0 : a.call(e));
-      const d = await e.product.getDetails(t, ["images", "options"]), c = (d == null ? void 0 : d.data) ?? d;
+      const l = await e.product.getDetails(t, ["images", "options"]), c = (l == null ? void 0 : l.data) ?? l;
       if (!c || this.loadedId !== t) return;
-      const h = T(c.sale_price) || T(c.price), m = T(c.regular_price) || T(c.price), p = (Array.isArray(c.images) ? c.images : []).map((w) => {
+      const h = S(c.sale_price) || S(c.price), m = S(c.regular_price) || S(c.price), p = (Array.isArray(c.images) ? c.images : []).map((w) => {
         var v;
         return L((w == null ? void 0 : w.url) ?? ((v = w == null ? void 0 : w.image) == null ? void 0 : v.url) ?? w);
       }).filter(Boolean), g = L(((o = c.image) == null ? void 0 : o.url) ?? c.thumbnail);
@@ -502,7 +508,7 @@ const B = class B extends o2 {
         hasOptions: Array.isArray(c.options) && c.options.length > 0,
         options: c.options,
         // Amounts come back in the visitor's selected currency.
-        currency: y(((s = (n = e.config) == null ? void 0 : n.get) == null ? void 0 : s.call(n, "user.currency_code")) || c.currency || "SAR")
+        currency: y(((d = (n = e.config) == null ? void 0 : n.get) == null ? void 0 : d.call(n, "user.currency_code")) || c.currency || "SAR")
       };
     } catch {
       this.product = null;
@@ -513,10 +519,15 @@ const B = class B extends o2 {
     t && t !== this.loadedId && this.loadProduct(t), !t && this.loadedId && (this.loadedId = "", this.product = null);
   }
   /* -------------------------------------------------------------- actions */
+  /** Where the bundles app's offers go: a linked product, offers from the app (or auto), no tiers in use. */
+  bundlesSpot() {
+    const t = this.c;
+    return !!t.productId && (t.offersMode === "app" || t.offersMode === "auto") && !this.useTiers();
+  }
   /** Quantity tiers are skipped when the bundles app renders its own offers. */
   useTiers() {
     const t = this.c;
-    return t.offersMode === "none" || t.offersMode === "app" || t.offersMode === "auto" && t.productId && O() ? !1 : t.tiers.length > 0;
+    return t.offersMode === "none" || t.offersMode === "app" || t.offersMode === "auto" && t.productId && T() ? !1 : t.tiers.length > 0;
   }
   tierIndex() {
     const t = this.c;
@@ -534,10 +545,10 @@ const B = class B extends o2 {
    * product is added to the cart and the customer is taken to the cart instead.
    */
   async submit(t) {
-    var d, c, h;
+    var l, c, h;
     t.preventDefault();
     const e = this.c, i = window.salla, a = t.target;
-    if (!e.productId || !((d = i == null ? void 0 : i.cart) != null && d.addItem)) {
+    if (!e.productId || !((l = i == null ? void 0 : i.cart) != null && l.addItem)) {
       e.ctaLink && (window.location.href = e.ctaLink);
       return;
     }
@@ -551,36 +562,36 @@ const B = class B extends o2 {
       K(n);
       return;
     }
-    const s = a.querySelector(".wahaj-cta");
-    s == null || s.setAttribute("disabled", ""), s == null || s.setAttribute("aria-busy", "true");
+    const d = a.querySelector(".wahaj-cta");
+    d == null || d.setAttribute("disabled", ""), d == null || d.setAttribute("aria-busy", "true");
     try {
       if (e.ctaAction === "buy_now" && await this.quickCheckout(a, n)) return;
       await i.cart.addItem({ id: e.productId, quantity: n, options: o }), e.ctaAction === "buy_now" ? window.location.href = ((h = (c = i.url) == null ? void 0 : c.get) == null ? void 0 : h.call(c, "cart")) || "/cart" : e.ctaAction === "link" && e.ctaLink && (window.location.href = e.ctaLink);
     } catch {
     } finally {
-      s == null || s.removeAttribute("disabled"), s == null || s.removeAttribute("aria-busy");
+      d == null || d.removeAttribute("disabled"), d == null || d.removeAttribute("aria-busy");
     }
   }
   /** Returns true when the customer is on the way to checkout (or the login window opened). */
   async quickCheckout(t, e) {
-    var d, c, h, m, p, g, w, v, A, x;
-    const i = window.salla, a = (d = i == null ? void 0 : i.api) == null ? void 0 : d.request;
+    var l, c, h, m, p, g, w, v, A, x;
+    const i = window.salla, a = (l = i == null ? void 0 : i.api) == null ? void 0 : l.request;
     if (typeof a != "function") return !1;
     const o = t.querySelector("salla-product-options");
     if (o && typeof o.reportValidity == "function" && !await o.reportValidity() || !t.reportValidity()) return !0;
     const n = new FormData(t);
     n.set("id", this.c.productId), n.set("quantity", String(e)), n.set("source", "buy_now");
-    const s = (f) => {
-      var j, F, R, V, Y;
-      const $ = ((j = f == null ? void 0 : f.data) == null ? void 0 : j.url) || ((F = f == null ? void 0 : f.data) == null ? void 0 : F.redirect);
-      return $ ? (window.location.href = $, !0) : ((R = f == null ? void 0 : f.data) == null ? void 0 : R.to) === "login" ? ((Y = (V = i.event) == null ? void 0 : V.dispatch) == null || Y.call(V, "login::open"), !0) : !1;
+    const d = (f) => {
+      var j, R, F, V, Y;
+      const $ = ((j = f == null ? void 0 : f.data) == null ? void 0 : j.url) || ((R = f == null ? void 0 : f.data) == null ? void 0 : R.redirect);
+      return $ ? (window.location.href = $, !0) : ((F = f == null ? void 0 : f.data) == null ? void 0 : F.to) === "login" ? ((Y = (V = i.event) == null ? void 0 : V.dispatch) == null || Y.call(V, "login::open"), !0) : !1;
     };
     try {
-      return s(await a.call(i.api, "checkout/mini", n, "post"));
+      return d(await a.call(i.api, "checkout/mini", n, "post"));
     } catch (f) {
       if (((m = (h = (c = f == null ? void 0 : f.response) == null ? void 0 : c.data) == null ? void 0 : h.error) == null ? void 0 : m.code) === "token_not_provided")
         try {
-          return s(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, n, "post"));
+          return d(await a.call(i.api, `checkout/quick-purchase/${this.c.productId}`, n, "post"));
         } catch {
           return !1;
         }
@@ -623,7 +634,7 @@ const B = class B extends o2 {
   mountBundlesApp() {
     var a, o;
     const t = this.c;
-    if (!t.productId || t.offersMode === "none" || this.useTiers() || !O()) return;
+    if (!this.bundlesSpot()) return;
     const e = (a = this.lightRoot) == null ? void 0 : a.querySelector("#bundle-pro-widget");
     if (!e || e.dataset.wahajMounted === t.productId) return;
     e.dataset.wahajMounted = t.productId;
@@ -641,16 +652,16 @@ const B = class B extends o2 {
     if (Date.now() - this.bundleArmedAt < 1500) return;
     this.bundleArmedAt = Date.now();
     const a = ++this.bundleWatch, o = (A = i == null ? void 0 : i.cart) == null ? void 0 : A.event;
-    let n = 0, s = !1;
-    const d = () => {
+    let n = 0, d = !1;
+    const l = () => {
       var x, f, $;
       p(), typeof ((x = i == null ? void 0 : i.cart) == null ? void 0 : x.submit) == "function" ? i.cart.submit() : window.location.href = (($ = (f = i == null ? void 0 : i.url) == null ? void 0 : f.get) == null ? void 0 : $.call(f, "cart")) || "/cart";
     }, c = () => {
       if (a !== this.bundleWatch) return p();
-      s = !0, d();
+      d = !0, l();
     }, h = () => p(), m = () => {
       if (a !== this.bundleWatch) return p();
-      s || (window.clearTimeout(n), n = window.setTimeout(() => !s && d(), 2500));
+      d || (window.clearTimeout(n), n = window.setTimeout(() => !d && l(), 2500));
     }, p = () => {
       var x;
       document.removeEventListener("bundlepro:added", c), document.removeEventListener("bundlepro:failed", h), (x = o == null ? void 0 : o.offItemAdded) == null || x.call(o, m), window.clearTimeout(n), window.clearTimeout(g);
@@ -659,56 +670,56 @@ const B = class B extends o2 {
   }
   lightTemplate() {
     const t = this.c, e = this.product;
-    e ? e.regular && (t.savings || l`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
-    const i = e ? !e.available : !1, a = this.tierIndex(), o = a >= 0 ? t.tiers : [], n = t.offersMode !== "none" && !this.useTiers() && O();
-    return l`
+    e ? e.regular && (t.savings || s`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}`) : t.savings;
+    const i = e ? !e.available : !1, a = this.tierIndex(), o = a >= 0 ? t.tiers : [], n = this.bundlesSpot(), d = n && T();
+    return s`
       <div
         class="wahaj-buy"
-        @pointerdown=${{ handleEvent: (s) => this.watchBundleAdd(s), capture: !0 }}
-        @keydown=${{ handleEvent: (s) => (s.key === "Enter" || s.key === " ") && this.watchBundleAdd(s), capture: !0 }}
-        @click=${{ handleEvent: (s) => this.watchBundleAdd(s), capture: !0 }}
-        dir="${q()}"
+        @pointerdown=${{ handleEvent: (l) => this.watchBundleAdd(l), capture: !0 }}
+        @keydown=${{ handleEvent: (l) => (l.key === "Enter" || l.key === " ") && this.watchBundleAdd(l), capture: !0 }}
+        @click=${{ handleEvent: (l) => this.watchBundleAdd(l), capture: !0 }}
+        dir="${P()}"
         style="--wahaj-accent:${t.accent};--wahaj-accent-soft:${G(t.accent, 0.1)};--wahaj-cols:${Math.min(Math.max(o.length, 1), 3)}"
       >
-        ${n ? l`<div id="bundle-pro-widget" class="bp-widget-mount"></div>` : u}
-        ${o.length ? l`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
-              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(s) => this.arrowKeys(s, o.length, (d) => this.activeTier = d, this.tierIndex())}>
+        ${n ? s`<div id="bundle-pro-widget" class="bp-widget-mount" style="--color-primary:${t.ctaColor};--wahaj-accent:${t.ctaColor}"></div>` : u}
+        ${o.length ? s`<p class="wahaj-label" id="${this.uid}-tiers">${t.offersTitle}</p>
+              <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(l) => this.arrowKeys(l, o.length, (c) => this.activeTier = c, this.tierIndex())}>
                 ${o.map(
-      (s, d) => l`<button type="button" class="wahaj-tier" role="radio" aria-checked="${d === a}" tabindex="${d === a ? 0 : -1}" @click=${() => this.activeTier = d}>
-                    ${s.badge ? l`<span class="wahaj-badge">${s.badge}</span>` : u}
-                    <strong>${s.title}</strong>
-                    ${this.tierPrice(s) !== u ? l`<span class="wahaj-tier-price">${this.tierPrice(s)}</span>` : u}
-                    ${s.subtitle ? l`<small>${s.subtitle}</small>` : u}
+      (l, c) => s`<button type="button" class="wahaj-tier" role="radio" aria-checked="${c === a}" tabindex="${c === a ? 0 : -1}" @click=${() => this.activeTier = c}>
+                    ${l.badge ? s`<span class="wahaj-badge">${l.badge}</span>` : u}
+                    <strong>${l.title}</strong>
+                    ${this.tierPrice(l) !== u ? s`<span class="wahaj-tier-price">${this.tierPrice(l)}</span>` : u}
+                    ${l.subtitle ? s`<small>${l.subtitle}</small>` : u}
                   </button>`
     )}
               </div>` : u}
-        <form class="wahaj-form product-form" @submit=${(s) => this.submit(s)}>
+        <form class="wahaj-form product-form" @submit=${(l) => this.submit(l)}>
           <input type="hidden" name="id" .value=${t.productId} />
-          ${e != null && e.hasOptions ? l`<salla-product-options product-id="${t.productId}" options="${JSON.stringify(e.options)}"></salla-product-options>` : u}
+          ${e != null && e.hasOptions ? s`<salla-product-options product-id="${t.productId}" options="${JSON.stringify(e.options)}"></salla-product-options>` : u}
           <div class="wahaj-row">
-            ${t.showQty && !o.length && !n ? l`<select class="wahaj-qty" name="quantity" aria-label="${b("quantity")}">
-                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s) => l`<option value="${s}">${s}</option>`)}
+            ${t.showQty && !o.length && !d ? s`<select class="wahaj-qty" name="quantity" aria-label="${b("quantity")}">
+                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((l) => s`<option value="${l}">${l}</option>`)}
                 </select>` : u}
             <button class="wahaj-cta" type="submit" style="background:${t.ctaColor};color:${X(t.ctaColor)}" ?disabled=${i}>
               ${i ? b("outOfStock") : t.ctaText}
             </button>
           </div>
         </form>
-        ${t.showQuickOrder && !i ? l`<salla-quick-order product-id="${t.productId}"></salla-quick-order>` : u}
-        ${t.showSallaOffers ? l`<salla-offer product-id="${t.productId}"></salla-offer>` : u}
+        ${t.showQuickOrder && !i ? s`<salla-quick-order product-id="${t.productId}"></salla-quick-order>` : u}
+        ${t.showSallaOffers ? s`<salla-offer product-id="${t.productId}"></salla-offer>` : u}
       </div>
     `;
   }
   /* ------------------------------------------------------------ rendering */
   icon(t) {
-    const e = M(t, "").trim();
-    return S[e] ? S[e]() : S.ضمان();
+    const e = E(t, "").trim();
+    return I[e] ? I[e]() : I.ضمان();
   }
   /** Price with the riyal symbol on its left (SAMA guidance), in both languages. */
   money(t) {
     var o;
     const e = ((o = this.product) == null ? void 0 : o.currency) || "SAR", i = typeof t == "number" ? t : W(t), a = i !== null ? w2(i) : t;
-    return e.toUpperCase() === "SAR" ? l`<span class="money" dir="ltr"><i class="sar sicon-sar" aria-hidden="true"></i>${a}<span class="sr-only"> SAR</span></span>` : l`<span class="money" dir="ltr">${a} ${e}</span>`;
+    return e.toUpperCase() === "SAR" ? s`<span class="money" dir="ltr"><i class="sar sicon-sar" aria-hidden="true"></i>${a}<span class="sr-only"> SAR</span></span>` : s`<span class="money" dir="ltr">${a} ${e}</span>`;
   }
   /**
    * Price line of a quantity card. The merchant types plain numbers; with a linked product an
@@ -719,27 +730,27 @@ const B = class B extends o2 {
     const e = this.product;
     let i = W(t.price), a = W(t.compare);
     if (e && e.price && (i === null && (i = Math.round(e.price * t.qty * 100) / 100), a === null)) {
-      const d = Math.round((e.regular || e.price) * t.qty * 100) / 100;
-      d > i && (a = d);
+      const l = Math.round((e.regular || e.price) * t.qty * 100) / 100;
+      l > i && (a = l);
     }
-    const o = (d, c) => c !== null ? this.money(c) : d, n = o(t.price, i);
+    const o = (l, c) => c !== null ? this.money(c) : l, n = o(t.price, i);
     if (!n) return u;
-    const s = a !== null && i !== null && a <= i ? "" : o(t.compare, a);
-    return l`${n}${s ? l`<s>${s}</s>` : u}`;
+    const d = a !== null && i !== null && a <= i ? "" : o(t.compare, a);
+    return s`${n}${d ? s`<s>${d}</s>` : u}`;
   }
   renderTopBar(t, e) {
     if (!t.showTopBar || !t.topBar.length) return u;
-    const i = t.topBar.length, a = this.topIndex % i, o = (s) => {
-      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + s + i) % i;
-    }, n = (s) => () => {
-      this.topStopped || (this.topPaused = s);
+    const i = t.topBar.length, a = this.topIndex % i, o = (d) => {
+      this.topStopped = !0, this.topPaused = !0, this.topIndex = (a + d + i) % i;
+    }, n = (d) => () => {
+      this.topStopped || (this.topPaused = d);
     };
-    return l`<div class="top" @mouseenter=${n(!0)} @mouseleave=${n(!1)} @focusin=${n(!0)} @focusout=${n(!1)}>
+    return s`<div class="top" @mouseenter=${n(!0)} @mouseleave=${n(!1)} @focusin=${n(!0)} @focusout=${n(!1)}>
       <div class="container top-bar-inner">
         <button class="top-nav" type="button" aria-label="${b("previous")}" @click=${() => o(-1)}>${e ? e2 : t2}</button>
         <ul class="top-list">
           ${t.topBar.map(
-      (s, d) => l`<li class="top-item ${d === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(s.icon)}</span>${s.text}</li>`
+      (d, l) => s`<li class="top-item ${l === a ? "on" : ""}"><span class="ic" aria-hidden="true">${this.icon(d.icon)}</span>${d.text}</li>`
     )}
         </ul>
         <button class="top-nav" type="button" aria-label="${b("next")}" @click=${() => o(1)}>${e ? t2 : e2}</button>
@@ -748,15 +759,15 @@ const B = class B extends o2 {
   }
   renderManualBuy(t) {
     const e = this.tierIndex(), i = e >= 0 ? t.tiers : [];
-    return l`
-      ${i.length ? l`<p class="label" id="tiers-label">${t.offersTitle}</p>
+    return s`
+      ${i.length ? s`<p class="label" id="tiers-label">${t.offersTitle}</p>
             <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(a) => this.arrowKeys(a, i.length, (o) => this.activeTier = o, e)} style="--cols:${Math.min(i.length, 3)}">
               ${i.map(
-      (a, o) => l`<button type="button" class="tier" role="radio" aria-checked="${o === e}" tabindex="${o === e ? 0 : -1}" @click=${() => this.activeTier = o}>
-                  ${a.badge ? l`<span class="badge">${a.badge}</span>` : u}
+      (a, o) => s`<button type="button" class="tier" role="radio" aria-checked="${o === e}" tabindex="${o === e ? 0 : -1}" @click=${() => this.activeTier = o}>
+                  ${a.badge ? s`<span class="badge">${a.badge}</span>` : u}
                   <strong>${a.title}</strong>
-                  ${this.tierPrice(a) !== u ? l`<span class="tp">${this.tierPrice(a)}</span>` : u}
-                  ${a.subtitle ? l`<small>${a.subtitle}</small>` : u}
+                  ${this.tierPrice(a) !== u ? s`<span class="tp">${this.tierPrice(a)}</span>` : u}
+                  ${a.subtitle ? s`<small>${a.subtitle}</small>` : u}
                 </button>`
     )}
             </div>` : u}
@@ -769,10 +780,10 @@ const B = class B extends o2 {
     var i;
     if (!t.showTabs || !t.tabs.length) return u;
     const e = Math.min(Math.max(this.activeTab, 0), t.tabs.length - 1);
-    return l`<div class="tabs">
+    return s`<div class="tabs">
         <div class="tabs-head" role="tablist" @keydown=${(a) => this.arrowKeys(a, t.tabs.length, (o) => this.activeTab = o, e)}>
           ${t.tabs.map(
-      (a, o) => l`<button
+      (a, o) => s`<button
               class="tab"
               role="tab"
               type="button"
@@ -788,18 +799,18 @@ const B = class B extends o2 {
       </div>
       <div class="acc">
         ${t.tabs.map(
-      (a, o) => l`<div class="acc-item">
+      (a, o) => s`<div class="acc-item">
             <button class="acc-q" type="button" aria-expanded="${o === this.activeTab}" @click=${() => this.activeTab = this.activeTab === o ? -1 : o}>
               <span>${a.title}</span><span aria-hidden="true">${o === this.activeTab ? "−" : "+"}</span>
             </button>
-            ${o === this.activeTab ? l`<div class="acc-a">${a.content}</div>` : u}
+            ${o === this.activeTab ? s`<div class="acc-a">${a.content}</div>` : u}
           </div>`
     )}
       </div>`;
   }
   render() {
-    const t = this.c, e = this.product, i = q(), a = i === "rtl", o = e != null && e.images.length ? e.images : t.gallery.length ? t.gallery : [c2], n = Math.min(this.activeImage, o.length - 1), s = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, d = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, c = e ? e.regular ? t.savings || l`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, h = e ? !e.available : !1, m = t.review ? L(t.review.avatar) : "";
-    return l`
+    const t = this.c, e = this.product, i = P(), a = i === "rtl", o = e != null && e.images.length ? e.images : t.gallery.length ? t.gallery : [c2], n = Math.min(this.activeImage, o.length - 1), d = e && e.price ? this.money(e.price) : t.priceAfter ? this.money(t.priceAfter) : null, l = e ? e.regular ? this.money(e.regular) : null : t.priceBefore ? this.money(t.priceBefore) : null, c = e ? e.regular ? t.savings || s`${b("save")} ${this.money(Math.round((e.regular - e.price) * 100) / 100)}` : "" : t.savings, h = e ? !e.available : !1, m = t.review ? L(t.review.avatar) : "";
+    return s`
       <link rel="stylesheet" href="${i2}" />
       <section dir="${i}" style="background:${t.bg};--accent:${t.accent};--accent-soft:${G(t.accent, 0.1)}" aria-label="${t.title}">
         ${this.renderTopBar(t, a)}
@@ -807,9 +818,9 @@ const B = class B extends o2 {
           <div class="wrap">
             <div class="gallery">
               <img class="main-img" src="${o[n]}" alt="${t.title}" />
-              ${o.length > 1 ? l`<div class="thumbs">
+              ${o.length > 1 ? s`<div class="thumbs">
                     ${o.slice(0, 6).map(
-      (p, g) => l`<button class="thumb-btn" type="button" aria-label="${b("image", { n: g + 1 })}" aria-pressed="${g === n}" @click=${() => this.activeImage = g}>
+      (p, g) => s`<button class="thumb-btn" type="button" aria-label="${b("image", { n: g + 1 })}" aria-pressed="${g === n}" @click=${() => this.activeImage = g}>
                         <img src="${p}" alt="" loading="lazy" decoding="async" />
                       </button>`
     )}
@@ -821,39 +832,39 @@ const B = class B extends o2 {
                 ${Q(t.ratingValue, t.starsColor)}
                 <span class="sr-only">${b("rating", { value: t.ratingValue })}</span>
                 <strong aria-hidden="true">${t.ratingValue}/5</strong>
-                ${t.ratingCount ? l`<span>· ${b("ratedBy", { count: t.ratingCount })}</span>` : u}
+                ${t.ratingCount ? s`<span>· ${b("ratedBy", { count: t.ratingCount })}</span>` : u}
               </div>
 
               <h1 class="title">${t.title}</h1>
-              ${t.subtitle ? l`<p class="subtitle">${t.subtitle}</p>` : u}
+              ${t.subtitle ? s`<p class="subtitle">${t.subtitle}</p>` : u}
 
               <div class="price-row">
-                ${s ? l`<span class="price">${t.priceFrom ? l`<span class="from">${b("startingFrom")}</span>` : u}${s}</span>` : u}
-                ${d ? l`<span class="price-before">${d}</span>` : u}
-                ${c ? l`<span class="savings">${c}</span>` : u}
-                ${h ? l`<span class="stock out"><span class="dot"></span>${b("outOfStock")}</span>` : t.stock ? l`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
+                ${d ? s`<span class="price">${t.priceFrom ? s`<span class="from">${b("startingFrom")}</span>` : u}${d}</span>` : u}
+                ${l ? s`<span class="price-before">${l}</span>` : u}
+                ${c ? s`<span class="savings">${c}</span>` : u}
+                ${h ? s`<span class="stock out"><span class="dot"></span>${b("outOfStock")}</span>` : t.stock ? s`<span class="stock"><span class="dot"></span>${t.stock}</span>` : u}
               </div>
 
-              ${t.points.length ? l`<ul class="points">${t.points.map((p) => l`<li><span class="tick" aria-hidden="true">✓</span><span>${p}</span></li>`)}</ul>` : u}
+              ${t.points.length ? s`<ul class="points">${t.points.map((p) => s`<li><span class="tick" aria-hidden="true">✓</span><span>${p}</span></li>`)}</ul>` : u}
 
-              ${t.productId ? l`<slot name="buy"></slot>` : this.renderManualBuy(t)}
+              ${t.productId ? s`<slot name="buy"></slot>` : this.renderManualBuy(t)}
 
-              ${t.payments.length ? l`<div class="pay">
+              ${t.payments.length ? s`<div class="pay">
                     <ul aria-label="${b("securePayment")}">
-                      ${t.payments.map(([p, g]) => l`<li><img src="${u2[p]}" alt="${g}" loading="lazy" decoding="async" /></li>`)}
+                      ${t.payments.map(([p, g]) => s`<li><img src="${u2[p]}" alt="${g}" loading="lazy" decoding="async" /></li>`)}
                     </ul>
-                    ${t.secureLabel ? l`<span class="secure">${t.secureLabel}</span>` : u}
+                    ${t.secureLabel ? s`<span class="secure">${t.secureLabel}</span>` : u}
                   </div>` : u}
 
-              ${t.showTrust && t.trust.length ? l`<div class="trust-card">
-                    ${t.trust.map((p) => l`<div class="trust-row"><span class="ic" aria-hidden="true">${this.icon(p.icon)}</span><span>${p.text}</span></div>`)}
+              ${t.showTrust && t.trust.length ? s`<div class="trust-card">
+                    ${t.trust.map((p) => s`<div class="trust-row"><span class="ic" aria-hidden="true">${this.icon(p.icon)}</span><span>${p.text}</span></div>`)}
                   </div>` : u}
 
-              ${t.showReview && t.review ? l`<div class="review">
-                    ${m ? l`<img class="avatar" src="${m}" alt="${t.review.name}" loading="lazy" />` : l`<span class="avatar" aria-hidden="true">${h2()}</span>`}
+              ${t.showReview && t.review ? s`<div class="review">
+                    ${m ? s`<img class="avatar" src="${m}" alt="${t.review.name}" loading="lazy" />` : s`<span class="avatar" aria-hidden="true">${h2()}</span>`}
                     <div>
                       <p class="rtext">${t.review.text}</p>
-                      ${t.review.name ? l`<div class="rname">${t.review.name}</div>` : u}
+                      ${t.review.name ? s`<div class="rname">${t.review.name}</div>` : u}
                       ${Q(5, t.starsColor)}
                     </div>
                   </div>` : u}
@@ -863,11 +874,11 @@ const B = class B extends o2 {
           </div>
         </div>
 
-        ${t.showLogos && t.logos.length ? l`<div class="logos">
+        ${t.showLogos && t.logos.length ? s`<div class="logos">
               <div class="container logos-inner">
-                ${t.logosTitle ? l`<span class="logos-title">${t.logosTitle}</span>` : u}
+                ${t.logosTitle ? s`<span class="logos-title">${t.logosTitle}</span>` : u}
                 ${t.logos.map(
-      (p) => L(p.image) ? l`<span class="logo"><img src="${L(p.image)}" alt="${p.name || ""}" loading="lazy" /></span>` : l`<span class="logo">${p.name}</span>`
+      (p) => L(p.image) ? s`<span class="logo"><img src="${L(p.image)}" alt="${p.name || ""}" loading="lazy" /></span>` : s`<span class="logo">${p.name}</span>`
     )}
               </div>
             </div>` : u}
@@ -875,14 +886,14 @@ const B = class B extends o2 {
     `;
   }
 };
-B.properties = {
+Z.properties = {
   config: { type: Object },
   activeImage: { state: !0 },
   activeTab: { state: !0 },
   activeTier: { state: !0 },
   topIndex: { state: !0 },
   product: { state: !0 }
-}, B.styles = s2`
+}, Z.styles = s2`
     :host { display: block; font-family: inherit; color: #1f2937; }
     * { box-sizing: border-box; }
     img { display: block; max-width: 100%; }
@@ -1004,8 +1015,8 @@ B.properties = {
       .logos-title { width: 100%; }
     }
   `;
-let Z = B;
-typeof Z < "u" && Z.registerSallaComponent("salla-hero");
+let B = Z;
+typeof B < "u" && B.registerSallaComponent("salla-hero");
 export {
-  Z as default
+  B as default
 };
