@@ -80,19 +80,64 @@ export function hasQuickBuy(): boolean {
   return !!(quickBuySection() || quickBuyMobileButton());
 }
 
-/** Puts the chosen quantity into Salla's quick-buy section (its own quantity control). */
-function setQuickBuyQuantity(section: HTMLElement, qty: number) {
-  if (!(qty > 1)) return;
-  const input = section.querySelector<HTMLElement & { setValue?: (n: number) => unknown }>("salla-quantity-input");
+/** Writes the quantity into Salla's quantity control. Returns false when it already shows it, or is not there yet. */
+function writeQuantity(root: HTMLElement, qty: number): boolean {
+  const input = root.querySelector<HTMLElement & { setValue?: (n: number) => unknown }>("salla-quantity-input");
+  const field = root.querySelector<HTMLInputElement>('input[name="quantity"]');
+  if (field && Number(field.value) === qty) return false;
   if (typeof input?.setValue === "function") {
     input.setValue(qty);
-    return;
+    return true;
   }
-  const field = section.querySelector<HTMLInputElement>('input[name="quantity"]');
-  if (field) {
-    field.value = String(qty);
-    field.dispatchEvent(new Event("input", { bubbles: true }));
-    field.dispatchEvent(new Event("change", { bubbles: true }));
+  if (!field) return false;
+  field.value = String(qty);
+  field.dispatchEvent(new Event("input", { bubbles: true }));
+  field.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+}
+
+let quantityTimer = 0;
+
+/**
+ * Puts the chosen quantity into Salla's quick buy. The widget draws its quantity control late and can
+ * draw it again at 1, so the quantity is checked for a few seconds, until the customer touches the widget.
+ */
+function setQuickBuyQuantity(find: () => HTMLElement | null | undefined, qty: number) {
+  window.clearInterval(quantityTimer);
+  let touched: HTMLElement | null = null;
+  let tries = 0;
+  const stop = () => {
+    window.clearInterval(quantityTimer);
+    touched?.removeEventListener("pointerdown", stop, true);
+    touched?.removeEventListener("keydown", stop, true);
+  };
+  const apply = () => {
+    const root = find();
+    if (root && root !== touched) {
+      touched?.removeEventListener("pointerdown", stop, true);
+      touched?.removeEventListener("keydown", stop, true);
+      touched = root;
+      root.addEventListener("pointerdown", stop, true);
+      root.addEventListener("keydown", stop, true);
+    }
+    if (root) writeQuantity(root, qty);
+    if (++tries > 20) stop();
+  };
+  quantityTimer = window.setInterval(apply, 200);
+  apply();
+}
+
+/**
+ * Salla's quick-buy section stores the visitor's cart in the SDK without its { cart } wrapper. Every
+ * cart.addItem() after that fails ("Cannot read properties of undefined (reading 'id')"), so neither the
+ * hero nor the bundles app can add to the cart. This puts the wrapper back; call it before adding.
+ */
+export function repairSallaCart() {
+  const w = window as unknown as { salla?: any; Salla?: any };
+  for (const sdk of new Set([w.salla, w.Salla])) {
+    const api = sdk?.cart?.api;
+    const latest = api?.latestCart;
+    if (latest && typeof latest === "object" && !latest.cart) api.latestCart = latest.id ? { cart: latest } : null;
   }
 }
 
@@ -100,6 +145,11 @@ function setQuickBuyQuantity(section: HTMLElement, qty: number) {
 export function bundlesWidget(): HTMLElement | null {
   const w = document.getElementById("bundle-pro-widget");
   return w && w.childElementCount > 0 && w.offsetHeight > 0 ? w : null;
+}
+
+/** The app's offers are drawn and can be bought (not its loading placeholder or an error). */
+export function bundlesReady(): boolean {
+  return !!bundlesWidget()?.querySelector("[data-bp-bar-id]");
 }
 
 /**
@@ -124,25 +174,18 @@ export function goToPurchase(qty?: number) {
   }
   const section = quickBuySection();
   if (section) {
-    setQuickBuyQuantity(section, qty ?? Number(hero?.dataset.wahajQty || 1));
+    const want = qty ?? Number(hero?.dataset.wahajQty || 1);
+    if (want > 1) setQuickBuyQuantity(quickBuySection, want);
     scrollTo(section);
     return;
   }
   const mobile = quickBuyMobileButton();
   if (mobile) {
     mobile.click();
-    // The sheet builds its quantity control when it opens: set the quantity once it is there.
+    // The sheet builds its quantity control when it opens.
     const want = qty ?? Number(hero?.dataset.wahajQty || 1);
-    if (want > 1) {
-      let tries = 0;
-      const t = window.setInterval(() => {
-        const sheet = document.querySelector("salla-mini-checkout-widget")?.closest<HTMLElement>("div.fixed");
-        if (sheet?.querySelector("salla-quantity-input")) {
-          window.clearInterval(t);
-          setQuickBuyQuantity(sheet, want);
-        } else if (++tries > 30) window.clearInterval(t);
-      }, 100);
-    }
+    if (want > 1)
+      setQuickBuyQuantity(() => document.querySelector("salla-mini-checkout-widget")?.closest<HTMLElement>("div.fixed"), want);
     return;
   }
   if (hero) scrollTo(hero);

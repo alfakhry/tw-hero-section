@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.1
+
+### Fixed
+- Ordering a bundle failed ("Cannot read properties of undefined (reading 'id')") on pages with Salla's
+  quick buy: Salla leaves the visitor's cart in the SDK in the wrong shape. The hero repairs it before
+  anything is added, for its own button, the bundles app and Salla's sticky bar.
+- The quantity chosen in the hero stays set in Salla's quick buy, also when the widget redraws itself at 1.
+- Pressing the button while the bundles app is still loading waits for its offers instead of selling one piece.
+- The quantity card picked before the bundles app loads stays picked in the app's offers.
+
 ## 0.7.0 — 2026-11-09
 
 ### Changed

@@ -1,15 +1,15 @@
-import { css as Z, html as n, nothing as s, LitElement as P } from "lit";
-function x() {
-  var r, i, a, o, C, d, c, u, p;
-  const e = window, t = ((a = (i = (r = e.salla) == null ? void 0 : r.lang) == null ? void 0 : i.getLocale) == null ? void 0 : a.call(i)) || ((d = (C = (o = e.Salla) == null ? void 0 : o.lang) == null ? void 0 : C.getLocale) == null ? void 0 : d.call(C)) || ((p = (u = (c = e.salla) == null ? void 0 : c.config) == null ? void 0 : u.get) == null ? void 0 : p.call(u, "user.language_code"));
-  return String(t || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
+import { css as P, html as a, nothing as l, LitElement as B } from "lit";
+function v() {
+  var r, n, i, s, o, c, C, f, E;
+  const t = window, e = ((i = (n = (r = t.salla) == null ? void 0 : r.lang) == null ? void 0 : n.getLocale) == null ? void 0 : i.call(n)) || ((c = (o = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : o.getLocale) == null ? void 0 : c.call(o)) || ((E = (f = (C = t.salla) == null ? void 0 : C.config) == null ? void 0 : f.get) == null ? void 0 : E.call(f, "user.language_code"));
+  return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
-function S() {
-  var t;
-  const e = (document.documentElement.getAttribute("dir") || ((t = document.body) == null ? void 0 : t.getAttribute("dir")) || "").toLowerCase();
-  return e === "rtl" || e === "ltr" ? e : ["ar", "he", "fa", "ur"].includes(x()) ? "rtl" : "ltr";
+function D() {
+  var e;
+  const t = (document.documentElement.getAttribute("dir") || ((e = document.body) == null ? void 0 : e.getAttribute("dir")) || "").toLowerCase();
+  return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(v()) ? "rtl" : "ltr";
 }
-const L = {
+const x = {
   ar: {
     previous: "السابق",
     next: "التالي",
@@ -61,78 +61,78 @@ const L = {
     save: "Save"
   }
 };
-function f(e, t = {}) {
-  let i = (L[x()] || L.en)[e] ?? L.en[e] ?? e;
-  return Object.entries(t).forEach(([a, o]) => i = i.replace(`{${a}}`, String(o))), i;
+function p(t, e = {}) {
+  let n = (x[v()] || x.en)[t] ?? x.en[t] ?? t;
+  return Object.entries(e).forEach(([i, s]) => n = n.replace(`{${i}}`, String(s))), n;
 }
-function g(e) {
-  if (e == null) return "";
-  if (typeof e == "string") return e;
-  if (typeof e == "number") return String(e);
-  if (typeof e == "object") {
-    const t = e;
-    return t[x()] || t.ar || t.en || Object.values(t).find((r) => typeof r == "string" && r) || "";
+function h(t) {
+  if (t == null) return "";
+  if (typeof t == "string") return t;
+  if (typeof t == "number") return String(t);
+  if (typeof t == "object") {
+    const e = t;
+    return e[v()] || e.ar || e.en || Object.values(e).find((r) => typeof r == "string" && r) || "";
   }
   return "";
 }
-function h(e, t) {
-  return e == null ? t : g(e).trim();
+function u(t, e) {
+  return t == null ? e : h(t).trim();
 }
-function b(e, t) {
-  return e == null || e === "" ? t : Array.isArray(e) ? e.length > 0 : !(e === !1 || e === 0 || e === "0" || e === "false");
+function m(t, e) {
+  return t == null || t === "" ? e : Array.isArray(t) ? t.length > 0 : !(t === !1 || t === 0 || t === "0" || t === "false");
 }
-function y(e, t) {
-  const r = g(e).trim();
-  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(r) ? r : t;
+function b(t, e) {
+  const r = h(t).trim();
+  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(r) ? r : e;
 }
-function B(e, t, r = -1 / 0, i = 1 / 0) {
-  const a = Number.parseFloat(g(e));
-  return Number.isFinite(a) ? Math.min(i, Math.max(r, a)) : t;
+function N(t, e, r = -1 / 0, n = 1 / 0) {
+  const i = Number.parseFloat(h(t));
+  return Number.isFinite(i) ? Math.min(n, Math.max(r, i)) : e;
 }
-function M(e, t) {
-  const r = Array.isArray(e) ? e[0] : e;
+function S(t, e) {
+  const r = Array.isArray(t) ? t[0] : t;
   if (r && typeof r == "object") {
-    const i = r.value ?? r.key ?? r.id;
-    return i ? String(i) : t;
+    const n = r.value ?? r.key ?? r.id;
+    return n ? String(n) : e;
   }
-  return r ? String(r) : t;
+  return r ? String(r) : e;
 }
-function D(e) {
-  return Array.isArray(e) ? e.filter((t) => t && typeof t == "object") : [];
+function W(t) {
+  return Array.isArray(t) ? t.filter((e) => e && typeof e == "object") : [];
 }
-function m(e, t, r) {
-  if (e[r] !== void 0 && e[r] !== "") return e[r];
-  const i = e[`${t}.${r}`];
-  return i !== void 0 ? i : e[r];
+function g(t, e, r) {
+  if (t[r] !== void 0 && t[r] !== "") return t[r];
+  const n = t[`${e}.${r}`];
+  return n !== void 0 ? n : t[r];
 }
-function A(e) {
-  const t = g(e).trim();
-  if (!t) return "";
-  if (t.startsWith("#")) return t;
-  if (t.startsWith("/")) return /^\/[\/\\]/.test(t) ? "" : t;
+function A(t) {
+  const e = h(t).trim();
+  if (!e) return "";
+  if (e.startsWith("#")) return e;
+  if (e.startsWith("/")) return /^\/[\/\\]/.test(e) ? "" : e;
   try {
-    const r = new URL(t);
+    const r = new URL(e);
     return r.protocol === "https:" || r.protocol === "http:" ? r.href : "";
   } catch {
     return "";
   }
 }
-function N(e, t) {
-  let r = e.replace("#", "");
-  r.length === 3 && (r = r.split("").map((a) => a + a).join(""));
-  const i = Number.parseInt(r, 16);
-  return `rgba(${i >> 16 & 255},${i >> 8 & 255},${i & 255},${t})`;
+function q(t, e) {
+  let r = t.replace("#", "");
+  r.length === 3 && (r = r.split("").map((i) => i + i).join(""));
+  const n = Number.parseInt(r, 16);
+  return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${e})`;
 }
-function W(e) {
-  let t = e.replace("#", "");
-  t.length === 3 && (t = t.split("").map((d) => d + d).join(""));
-  const r = Number.parseInt(t, 16), [i, a, o] = [r >> 16 & 255, r >> 8 & 255, r & 255].map((d) => {
-    const c = d / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+function T(t) {
+  let e = t.replace("#", "");
+  e.length === 3 && (e = e.split("").map((c) => c + c).join(""));
+  const r = Number.parseInt(e, 16), [n, i, s] = [r >> 16 & 255, r >> 8 & 255, r & 255].map((c) => {
+    const C = c / 255;
+    return C <= 0.03928 ? C / 12.92 : ((C + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * i + 0.7152 * a + 0.0722 * o > 0.45 ? "#111827" : "#ffffff";
+  return 0.2126 * n + 0.7152 * i + 0.0722 * s > 0.45 ? "#111827" : "#ffffff";
 }
-const q = "https://cdn.salla.network/images/placeholder.png", T = {
+const j = "https://cdn.salla.network/images/placeholder.png", z = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -214,10 +214,10 @@ Elegant gift wrapping`,
   "عبوة مقاومة للتسريب": "Leak-proof pack",
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
-function l(e) {
-  return x() === "ar" ? e : T[e] ?? e;
+function d(t) {
+  return v() === "ar" ? t : z[t] ?? t;
 }
-const j = Z`
+const Y = P`
   :host {
     display: block;
     font-family: inherit;
@@ -298,7 +298,7 @@ const j = Z`
     .track { scroll-behavior: auto; }
     .cta-btn { transition: none; }
   }
-`, z = {
+`, $ = {
   tabby: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath d=%22M54.2996 35H15.7004C11.9815 35 9 32.0493 9 28.4395V20.5605C9 16.9193 12.0136 14 15.7004 14H54.2996C58.0185 14 61 16.9507 61 20.5605V28.4395C61 32.0493 58.0185 35 54.2996 35Z%22 fill=%22%235AFEAE%22/%3E%3Cpath d=%22M51.6387 20.7489L48.9778 30.6995V30.7309H51.0616L53.7225 20.7803H51.6387V20.7489ZM18.746 26.3991C18.4254 26.556 18.1048 26.6188 17.7521 26.6188C17.0148 26.6188 16.598 26.4933 16.5339 25.8968V25.8655C16.5339 25.8341 16.5339 25.8341 16.5339 25.8027V24.0762V23.8879V22.6637V22.1614V21.9731V20.8116L14.6744 21.0314C15.9248 20.7803 16.6301 19.8386 16.6301 18.8655V18.269H14.5462V21.0628L14.418 21.0942V26.2421C14.4821 27.6861 15.4759 28.565 17.0468 28.565C17.6239 28.565 18.233 28.4394 18.7139 28.2197L18.746 26.3991Z%22 fill=%22%23292929%22/%3E%3Cpath d=%22M19.0667 20.3722L13.2319 21.2511V22.6951L19.0667 21.8161V20.3722ZM19.0667 22.5067L13.2319 23.3856V24.7668L19.0667 23.8879C19.0667 23.8879 19.0667 22.5067 19.0667 22.5067ZM25.6068 23.1659C25.5106 21.565 24.4847 20.5919 22.8176 20.5919C21.8559 20.5919 21.0544 20.9686 20.5094 21.6592C19.9644 22.3498 19.6758 23.3543 19.6758 24.5785C19.6758 25.8027 19.9644 26.8072 20.5094 27.4977C21.0544 28.1883 21.8559 28.5336 22.8176 28.5336C24.4847 28.5336 25.5106 27.5919 25.6068 25.9596V28.3767H27.6906V20.7803L25.6068 21.0942V23.1659ZM25.735 24.5785C25.735 25.991 24.9656 26.9327 23.7794 26.9327C22.5612 26.9327 21.8238 26.0538 21.8238 24.5785C21.8238 23.1031 22.5612 22.2242 23.7794 22.2242C24.3565 22.2242 24.8694 22.4439 25.2221 22.8834C25.5427 23.2915 25.735 23.8879 25.735 24.5785ZM33.7498 20.5919C32.0827 20.5919 31.0568 21.5336 30.9607 23.1659V18.5516L28.8768 18.8655V28.3767H30.9607V25.9596C31.0568 27.5919 32.0827 28.5336 33.7498 28.5336C35.7054 28.5336 36.8916 27.0583 36.8916 24.5785C36.8916 22.0986 35.7054 20.5919 33.7498 20.5919ZM32.8201 26.9327C31.6339 26.9327 30.8645 26.0224 30.8645 24.5785C30.8645 23.8879 31.0568 23.2915 31.3774 22.8834C31.7301 22.4439 32.211 22.2242 32.8201 22.2242C34.0383 22.2242 34.7757 23.1031 34.7757 24.5785C34.7757 26.0538 34.0383 26.9327 32.8201 26.9327ZM42.534 20.5919C40.867 20.5919 39.8411 21.5336 39.7449 23.1659V18.5516L37.661 18.8655V28.3767H39.7449V25.9596C39.8411 27.5919 40.867 28.5336 42.534 28.5336C44.4896 28.5336 45.6758 27.0583 45.6758 24.5785C45.6758 22.0986 44.4896 20.5919 42.534 20.5919ZM41.6043 26.9327C40.4181 26.9327 39.6487 26.0224 39.6487 24.5785C39.6487 23.8879 39.8411 23.2915 40.1616 22.8834C40.5143 22.4439 40.9952 22.2242 41.6043 22.2242C42.8226 22.2242 43.5599 23.1031 43.5599 24.5785C43.5599 26.0538 42.8226 26.9327 41.6043 26.9327ZM45.6758 20.7489H47.8879L49.6832 28.3767H47.6956C47.6956 28.3767 45.6758 20.7489 45.6758 20.7489ZM55.4218 21.5336V20.9372H55.1653V20.8117H55.8386V20.9372H55.5821V21.5336H55.4218ZM55.8706 21.5336V20.7803H56.1271L56.2554 21.1256C56.2874 21.2197 56.3195 21.2511 56.3195 21.2825C56.3195 21.2511 56.3515 21.2197 56.3836 21.1256L56.5118 20.7803H56.7683V21.5336H56.608V20.9372L56.3836 21.5336H56.2233L56.0309 20.9372V21.5336H55.8706Z%22 fill=%22%23292929%22/%3E%3C/svg%3E",
   mada: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cg clip-path=%22url(%23clip0_552_209)%22%3E%3Cpath d=%22M31.1505 26.1096H10V34.9842H31.1505V26.1096Z%22 fill=%22%2384B740%22/%3E%3Cpath d=%22M31.1505 14H10V22.8825H31.1505V14Z%22 fill=%22%23259BD6%22/%3E%3Cpath d=%22M52.3007 33.1808L52.2065 33.2045C51.88 33.2836 51.7606 33.3153 51.522 33.3153C50.9694 33.3153 50.3163 32.9593 50.3163 31.2825C50.3163 30.4203 50.4293 29.2734 51.4592 29.2734H51.4655C51.6413 29.2893 51.8423 29.313 52.2191 29.4554L52.3007 29.487V33.1808ZM52.4703 24.8203L52.3007 24.8599V27.9605L52.15 27.9051L52.106 27.8893C51.9365 27.826 51.5471 27.6836 51.1703 27.6836C49.1106 27.6836 48.6772 29.6452 48.6772 31.2904C48.6772 33.5446 49.682 34.8418 51.4341 34.8418C52.1751 34.8418 52.7215 34.7469 53.2741 34.5175C53.7827 34.3119 53.9649 34.0192 53.9649 33.3944V24.496C53.475 24.6068 52.9664 24.7175 52.4703 24.8203Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M58.4236 33.2362L58.3357 33.2678L58.0217 33.3706C57.7265 33.4656 57.4628 33.5209 57.2618 33.5209C56.7783 33.5209 56.4894 33.2204 56.4894 32.7062C56.4894 32.374 56.6087 31.8124 57.4 31.8124H58.4236V33.2362ZM57.7014 27.6441C57.0671 27.6441 56.414 27.7865 55.604 28.1028L55.0764 28.3006L55.2523 29.8034L55.7672 29.5899C56.3073 29.3684 56.9792 29.226 57.4816 29.226C57.7077 29.226 58.3985 29.226 58.3985 30.1673V30.5786H57.4377C55.6856 30.5786 54.8755 31.2825 54.8755 32.7932C54.8755 34.0825 55.6228 34.8576 56.8788 34.8576C57.2681 34.8576 57.8082 34.7627 58.2729 34.6204L58.298 34.6125L58.3231 34.6204L58.4801 34.652C58.9699 34.7627 59.4786 34.8735 59.9747 34.9921V30.0565C59.9747 28.4588 59.2086 27.6441 57.7014 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M46.2219 33.2362L46.134 33.2678L45.82 33.3706C45.5249 33.4656 45.2674 33.5209 45.0602 33.5209C44.5766 33.5209 44.2877 33.2204 44.2877 32.7062C44.2877 32.374 44.4071 31.8125 45.192 31.8125H46.2157L46.2219 33.2362ZM45.506 27.6441C44.8655 27.6441 44.2187 27.7865 43.4086 28.1028L42.8811 28.3006L43.0569 29.8034L43.5718 29.5899C44.1119 29.3684 44.7839 29.226 45.2862 29.226C45.5123 29.226 46.2031 29.226 46.2031 30.1673V30.5786H45.2423C43.4902 30.5786 42.6738 31.2825 42.6738 32.7932C42.6738 34.0825 43.4211 34.8576 44.6834 34.8576C45.0727 34.8576 45.6128 34.7627 46.0775 34.6204L46.1026 34.6125L46.1277 34.6204L46.2785 34.652C46.7746 34.7627 47.2769 34.8735 47.7731 35V30.0644C47.7793 28.4509 47.0132 27.6441 45.506 27.6441Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M39.6092 27.6599C38.8117 27.6599 38.1523 27.9921 37.9074 28.1345L37.8446 28.174L37.7881 28.1187C37.449 27.8102 36.9529 27.652 36.2621 27.652C35.6529 27.652 35.0815 27.7627 34.4598 27.9921C33.926 28.1978 33.7188 28.522 33.7188 29.1311V34.7706H35.3892V29.5582L35.4708 29.5266C35.8099 29.3842 36.0109 29.3605 36.2056 29.3605C36.6891 29.3605 36.934 29.6848 36.934 30.3175V34.7785H38.5793V30.2305C38.5793 29.9616 38.5354 29.8034 38.5291 29.7718L38.4726 29.6373L38.5856 29.574C38.8368 29.4317 39.1131 29.3605 39.402 29.3605C39.7348 29.3605 40.1305 29.5266 40.1305 30.3175V34.7785H41.7695V30.1119C41.7695 28.4588 41.0661 27.6599 39.6092 27.6599Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M57.1929 19.7898C56.948 19.7898 56.5398 19.7582 56.2195 19.6791L56.1253 19.6554V16.6102C56.1253 16.3571 56.0876 16.1989 56.0813 16.1752L56.0311 16.0486L56.1379 15.9932C56.163 15.9774 56.1881 15.9695 56.2195 15.9537L56.2383 15.9379C56.276 15.922 56.3137 15.9062 56.3514 15.8904C56.3702 15.8825 56.3828 15.8746 56.3953 15.8746C56.7659 15.748 57.105 15.7639 57.2557 15.748H57.262C58.2856 15.748 58.4049 16.8949 58.4049 17.7571C58.3986 19.4339 57.7392 19.7898 57.1929 19.7898ZM57.1866 14C57.174 14 57.1552 14 57.1426 14C56.1818 14 55.1959 14.3322 54.8442 14.9808C54.6558 15.2972 54.5491 15.6927 54.5428 16.1593V19.2995C54.5428 19.5684 54.4988 19.6712 54.4926 19.6949L54.436 19.8294H51.4029V17.6463H51.3966C51.3589 15.3446 50.2788 14.0791 48.7151 14.0791H48.533H47.1891C47.1263 14.6407 47.0761 15.0362 47.0133 15.5978H48.533C49.3305 15.5978 49.7513 16.452 49.7513 17.765V19.9639L49.6445 19.8927C49.6257 19.8848 49.4938 19.8294 49.2866 19.8294H46.6616C46.6114 20.2486 46.5486 20.7944 46.4795 21.3401H54.5491C54.8254 21.2689 55.1457 21.2057 55.422 21.1503C55.8302 21.4034 56.59 21.5379 57.1112 21.5379C58.8633 21.5379 60 20.0588 60 17.7808C59.9937 15.5266 58.8947 14.0475 57.1866 14Z%22 fill=%22%2327292D%22/%3E%3Cpath d=%22M43.038 22.2656H43.1134C44.8654 22.2656 45.6818 21.5379 45.6818 19.7424C45.6818 18.4531 44.9345 17.4249 43.6786 17.4249H42.0646C41.5811 17.4249 41.2922 17.0769 41.2922 16.4915C41.2922 16.0961 41.4115 15.6057 42.2028 15.6057H45.7321C45.8074 15.0283 45.8451 14.6644 45.9142 14.087H42.2468C40.5386 14.087 39.6783 14.9887 39.6783 16.4915C39.6783 17.9785 40.4256 18.7537 41.6816 18.7537H43.2955C43.779 18.7537 44.0679 19.2362 44.0679 19.7424C44.0679 20.0746 43.9486 20.7627 43.1636 20.7627H42.8936L37.7253 20.7469H36.7833C35.9858 20.7469 35.4269 20.1774 35.4269 18.8565V17.9469C35.4269 16.5706 35.8602 15.7164 36.7833 15.7164H38.3156C38.3847 15.1311 38.4286 14.7593 38.4914 14.2057H36.5824H36.4002C34.8366 14.2057 33.7564 15.5266 33.7188 17.8283V17.9153V18.8565C33.7564 21.1582 34.8366 22.2576 36.4002 22.2576H36.5824H37.9262L40.727 22.2656H42.3975H43.038Z%22 fill=%22%2327292D%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id=%22clip0_552_209%22%3E%3Crect width=%2250%22 height=%2221%22 fill=%22white%22 transform=%22translate(10 14)%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E",
   mastercard: "data:image/svg+xml,%3Csvg width=%2270%22 height=%2248%22 viewBox=%220 0 70 48%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2269%22 height=%2247%22 rx=%225.5%22 fill=%22white%22 stroke=%22%23D9D9D9%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C33.1169 36.3704 30.0255 37.6119 26.6475 37.6119C19.1102 37.6119 13 31.4308 13 23.806C13 16.1811 19.1102 10 26.6475 10C30.0255 10 33.1169 11.2415 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3525 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3525 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23ED0006%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 34.3139C38.4344 31.7816 40.2951 28.0136 40.2951 23.806C40.2951 19.5983 38.4344 15.8303 35.5 13.2981C37.8831 11.2415 40.9745 10 44.3524 10C51.8898 10 58 16.1811 58 23.806C58 31.4308 51.8898 37.6119 44.3524 37.6119C40.9745 37.6119 37.8831 36.3704 35.5 34.3139Z%22 fill=%22%23F9A000%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M35.5 13.2981C38.4344 15.8304 40.2951 19.5984 40.2951 23.806C40.2951 28.0136 38.4344 31.7816 35.5 34.3138C32.5657 31.7816 30.705 28.0136 30.705 23.806C30.705 19.5984 32.5657 15.8304 35.5 13.2981Z%22 fill=%22%23FF5E00%22/%3E%3C/svg%3E",
@@ -314,221 +314,224 @@ const j = Z`
   ["tamara", "Tamara"],
   ["mastercard", "Mastercard"],
   ["googlepay", "Google Pay"]
-], Y = ["mada", "applepay", "stcpay", "tabby", "mastercard"];
-function $(e, t) {
-  const r = `lp-star-${t.replace("#", "")}`;
-  return n`<span class="stars" aria-hidden="true">
-    ${[0, 1, 2, 3, 4].map((i) => {
-    const a = Math.round(Math.max(0, Math.min(1, e - i)) * 100);
-    return n`<svg viewBox="0 0 20 20">
+], O = ["mada", "applepay", "stcpay", "tabby", "mastercard"];
+function G(t, e) {
+  const r = `lp-star-${e.replace("#", "")}`;
+  return a`<span class="stars" aria-hidden="true">
+    ${[0, 1, 2, 3, 4].map((n) => {
+    const i = Math.round(Math.max(0, Math.min(1, t - n)) * 100);
+    return a`<svg viewBox="0 0 20 20">
         <defs>
-          <linearGradient id="${r}-${a}">
-            <stop offset="${a}%" stop-color="${t}"></stop>
-            <stop offset="${a}%" stop-color="#d1d5db"></stop>
+          <linearGradient id="${r}-${i}">
+            <stop offset="${i}%" stop-color="${e}"></stop>
+            <stop offset="${i}%" stop-color="#d1d5db"></stop>
           </linearGradient>
         </defs>
         <path
-          fill="url(#${r}-${a})"
+          fill="url(#${r}-${i})"
           d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"
         ></path>
       </svg>`;
   })}
   </span>`;
 }
-function O() {
-  return Array.from(document.querySelectorAll("body *")).find((e) => /^SALLA-HERO(-|$)/.test(e.tagName));
-}
-function H(e, t = "start") {
-  var i;
-  const r = (i = window.matchMedia) == null ? void 0 : i.call(window, "(prefers-reduced-motion: reduce)").matches;
-  e.scrollIntoView({ behavior: r ? "auto" : "smooth", block: t });
-}
-function G() {
-  const e = document.querySelector("section.s-block--fast-checkout");
-  if (e) return e;
-  const t = document.querySelector("salla-mini-checkout-widget");
-  return (t == null ? void 0 : t.closest("section")) ?? t;
-}
 function F() {
-  for (const e of Array.from(document.querySelectorAll("salla-quick-buy"))) {
-    const t = e.closest("div.fixed");
-    if (!t || t.offsetWidth === 0 || getComputedStyle(t).display === "none") continue;
-    const r = Array.from(t.querySelectorAll("button")).find(
-      (i) => !i.closest("salla-quick-buy") && i.offsetWidth > 0
+  return Array.from(document.querySelectorAll("body *")).find((t) => /^SALLA-HERO(-|$)/.test(t.tagName));
+}
+function L(t, e = "start") {
+  var n;
+  const r = (n = window.matchMedia) == null ? void 0 : n.call(window, "(prefers-reduced-motion: reduce)").matches;
+  t.scrollIntoView({ behavior: r ? "auto" : "smooth", block: e });
+}
+function Z() {
+  const t = document.querySelector("section.s-block--fast-checkout");
+  if (t) return t;
+  const e = document.querySelector("salla-mini-checkout-widget");
+  return (e == null ? void 0 : e.closest("section")) ?? e;
+}
+function I() {
+  for (const t of Array.from(document.querySelectorAll("salla-quick-buy"))) {
+    const e = t.closest("div.fixed");
+    if (!e || e.offsetWidth === 0 || getComputedStyle(e).display === "none") continue;
+    const r = Array.from(e.querySelectorAll("button")).find(
+      (n) => !n.closest("salla-quick-buy") && n.offsetWidth > 0
     );
     if (r) return r;
   }
   return null;
 }
-function E(e, t) {
-  if (!(t > 1)) return;
-  const r = e.querySelector("salla-quantity-input");
-  if (typeof (r == null ? void 0 : r.setValue) == "function") {
-    r.setValue(t);
-    return;
-  }
-  const i = e.querySelector('input[name="quantity"]');
-  i && (i.value = String(t), i.dispatchEvent(new Event("input", { bubbles: !0 })), i.dispatchEvent(new Event("change", { bubbles: !0 })));
+function X(t, e) {
+  const r = t.querySelector("salla-quantity-input"), n = t.querySelector('input[name="quantity"]');
+  return n && Number(n.value) === e ? !1 : typeof (r == null ? void 0 : r.setValue) == "function" ? (r.setValue(e), !0) : n ? (n.value = String(e), n.dispatchEvent(new Event("input", { bubbles: !0 })), n.dispatchEvent(new Event("change", { bubbles: !0 })), !0) : !1;
 }
-function I() {
-  const e = document.getElementById("bundle-pro-widget");
-  return e && e.childElementCount > 0 && e.offsetHeight > 0 ? e : null;
+let H = 0;
+function M(t, e) {
+  window.clearInterval(H);
+  let r = null, n = 0;
+  const i = () => {
+    window.clearInterval(H), r == null || r.removeEventListener("pointerdown", i, !0), r == null || r.removeEventListener("keydown", i, !0);
+  }, s = () => {
+    const o = t();
+    o && o !== r && (r == null || r.removeEventListener("pointerdown", i, !0), r == null || r.removeEventListener("keydown", i, !0), r = o, o.addEventListener("pointerdown", i, !0), o.addEventListener("keydown", i, !0)), o && X(o, e), ++n > 20 && i();
+  };
+  H = window.setInterval(s, 200), s();
 }
-function X(e) {
-  const t = O(), r = t == null ? void 0 : t.dataset.wahajLink;
-  if ((t == null ? void 0 : t.dataset.wahajAction) === "link" && r) {
+function R() {
+  const t = document.getElementById("bundle-pro-widget");
+  return t && t.childElementCount > 0 && t.offsetHeight > 0 ? t : null;
+}
+function Q(t) {
+  const e = F(), r = e == null ? void 0 : e.dataset.wahajLink;
+  if ((e == null ? void 0 : e.dataset.wahajAction) === "link" && r) {
     window.location.href = r;
     return;
   }
-  const i = I();
+  const n = R();
+  if (n) {
+    L(n, "center");
+    return;
+  }
+  const i = Z();
   if (i) {
-    H(i, "center");
+    const o = Number((e == null ? void 0 : e.dataset.wahajQty) || 1);
+    o > 1 && M(Z, o), L(i);
     return;
   }
-  const a = G();
-  if (a) {
-    E(a, Number((t == null ? void 0 : t.dataset.wahajQty) || 1)), H(a);
+  const s = I();
+  if (s) {
+    s.click();
+    const o = Number((e == null ? void 0 : e.dataset.wahajQty) || 1);
+    o > 1 && M(() => {
+      var c;
+      return (c = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : c.closest("div.fixed");
+    }, o);
     return;
   }
-  const o = F();
-  if (o) {
-    o.click();
-    const C = Number((t == null ? void 0 : t.dataset.wahajQty) || 1);
-    if (C > 1) {
-      let d = 0;
-      const c = window.setInterval(() => {
-        var p;
-        const u = (p = document.querySelector("salla-mini-checkout-widget")) == null ? void 0 : p.closest("div.fixed");
-        u != null && u.querySelector("salla-quantity-input") ? (window.clearInterval(c), E(u, C)) : ++d > 30 && window.clearInterval(c);
-      }, 100);
-    }
-    return;
-  }
-  t ? H(t) : window.scrollTo({ top: 0, behavior: "smooth" });
+  e ? L(e) : window.scrollTo({ top: 0, behavior: "smooth" });
 }
-function R(e, t) {
-  const r = y(e.cta_color, "#1a8917"), i = k.map(([a]) => a).filter((a) => b(e[`pay_${a}`], Y.includes(a)));
+function J(t, e) {
+  const r = b(t.cta_color, "#1a8917"), n = k.map(([i]) => i).filter((i) => m(t[`pay_${i}`], O.includes(i)));
   return {
-    enabled: b(e.show_cta, t.enabled ?? !0),
-    text: h(e.cta_text, t.text),
-    note: h(e.cta_note, ""),
+    enabled: m(t.show_cta, e.enabled ?? !0),
+    text: u(t.cta_text, e.text),
+    note: u(t.cta_note, ""),
     bg: r,
-    fg: W(r),
-    action: M(e.cta_action, "scroll"),
-    link: A(e.cta_link),
-    showRating: b(e.show_rating, !0),
-    rating: B(e.rating_value, 4.8, 0, 5),
-    ratingCount: h(e.rating_count, "5000"),
-    starsColor: y(e.stars_color, "#f5a623"),
-    payments: k.filter(([a]) => i.includes(a))
+    fg: T(r),
+    action: S(t.cta_action, "scroll"),
+    link: A(t.cta_link),
+    showRating: m(t.show_rating, !0),
+    rating: N(t.rating_value, 4.8, 0, 5),
+    ratingCount: u(t.rating_count, "5000"),
+    starsColor: b(t.stars_color, "#f5a623"),
+    payments: k.filter(([i]) => n.includes(i))
   };
 }
-function Q(e, t = "") {
-  if (!e.enabled) return s;
-  const r = `background:${e.bg};color:${e.fg}`, i = e.action === "link" && e.link ? n`<a class="cta-btn" style="${r}" href="${e.link}">${e.text}</a>` : n`<button class="cta-btn" type="button" style="${r}" @click=${() => X()}>${e.text}</button>`;
-  return n`<div class="cta-block ${t}">
-    ${e.showRating ? n`<div class="cta-rating">
-          ${$(e.rating, e.starsColor)}
-          <span class="sr-only">${f("rating", { value: e.rating })}</span>
-          <strong aria-hidden="true">${e.rating}</strong>
-          ${e.ratingCount ? n`<span>· ${f("reviews", { count: e.ratingCount })}</span>` : s}
-        </div>` : s}
-    ${i}
-    ${e.note ? n`<p class="cta-note">${e.note}</p>` : s}
-    ${e.payments.length ? n`<ul class="pay" aria-label="${f("securePayment")}">
-          ${e.payments.map(
-    ([a, o]) => n`<li><img src="${z[a]}" alt="${o}" loading="lazy" decoding="async" /></li>`
+function U(t, e = "") {
+  if (!t.enabled) return l;
+  const r = `background:${t.bg};color:${t.fg}`, n = t.action === "link" && t.link ? a`<a class="cta-btn" style="${r}" href="${t.link}">${t.text}</a>` : a`<button class="cta-btn" type="button" style="${r}" @click=${() => Q()}>${t.text}</button>`;
+  return a`<div class="cta-block ${e}">
+    ${t.showRating ? a`<div class="cta-rating">
+          ${G(t.rating, t.starsColor)}
+          <span class="sr-only">${p("rating", { value: t.rating })}</span>
+          <strong aria-hidden="true">${t.rating}</strong>
+          ${t.ratingCount ? a`<span>· ${p("reviews", { count: t.ratingCount })}</span>` : l}
+        </div>` : l}
+    ${n}
+    ${t.note ? a`<p class="cta-note">${t.note}</p>` : l}
+    ${t.payments.length ? a`<ul class="pay" aria-label="${p("securePayment")}">
+          ${t.payments.map(
+    ([i, s]) => a`<li><img src="${$[i]}" alt="${s}" loading="lazy" decoding="async" /></li>`
   )}
-        </ul>` : s}
+        </ul>` : l}
   </div>`;
 }
-n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+a`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`;
-n`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+a`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`;
-const J = () => [
-  { feature: l("مكوّنات طبيعية بالكامل"), brand: "yes", c1: "no", c2: "partial" },
-  { feature: l("ثبات يدوم أكثر من 10 ساعات"), brand: "yes", c1: "partial", c2: "no" },
-  { feature: l("ضمان استرجاع المبلغ"), brand: "yes", c1: "partial", c2: "partial" },
-  { feature: l("شحن مجاني وسريع"), brand: "yes", c1: "no", c2: "no" },
-  { feature: l("خدمة عملاء على مدار الساعة"), brand: "yes", c1: "partial", c2: "no" }
+const K = () => [
+  { feature: d("مكوّنات طبيعية بالكامل"), brand: "yes", c1: "no", c2: "partial" },
+  { feature: d("ثبات يدوم أكثر من 10 ساعات"), brand: "yes", c1: "partial", c2: "no" },
+  { feature: d("ضمان استرجاع المبلغ"), brand: "yes", c1: "partial", c2: "partial" },
+  { feature: d("شحن مجاني وسريع"), brand: "yes", c1: "no", c2: "no" },
+  { feature: d("خدمة عملاء على مدار الساعة"), brand: "yes", c1: "partial", c2: "no" }
 ];
-function V(e, t) {
-  const r = M(e, t);
-  return r === "yes" || r === "no" || r === "partial" ? r : t;
+function V(t, e) {
+  const r = S(t, e);
+  return r === "yes" || r === "no" || r === "partial" ? r : e;
 }
-const v = class v extends P {
+const w = class w extends B {
   get data() {
-    const t = this.config || {}, r = D(t.rows);
+    const e = this.config || {}, r = W(e.rows);
     return {
-      bg: y(t.bg_color, "#ffffff"),
-      accent: y(t.accent_color, "#1a8917"),
-      title: h(t.heading, l("لماذا نحن الخيار الأفضل؟")),
-      subtitle: h(t.subheading, l("قارن بنفسك بين منتجنا والبدائل المنتشرة في السوق.")),
-      showImage: b(t.show_image, !0),
-      image: A(t.image) || q,
-      brandName: h(t.brand_name, l("منتجنا")),
-      brandLogo: A(t.brand_logo),
-      c1: h(t.competitor_1, l("منتج آخر")),
-      c2: h(t.competitor_2, l("البدائل التقليدية")),
-      rows: t.rows !== void 0 && t.rows !== null ? r.map((i) => ({
-        feature: g(m(i, "rows", "feature")).trim(),
-        brand: V(m(i, "rows", "brand"), "yes"),
-        c1: V(m(i, "rows", "c1"), "no"),
-        c2: V(m(i, "rows", "c2"), "no")
-      })).filter((i) => i.feature) : J(),
-      cta: R(t, { text: l("اطلب الآن"), enabled: !1 })
+      bg: b(e.bg_color, "#ffffff"),
+      accent: b(e.accent_color, "#1a8917"),
+      title: u(e.heading, d("لماذا نحن الخيار الأفضل؟")),
+      subtitle: u(e.subheading, d("قارن بنفسك بين منتجنا والبدائل المنتشرة في السوق.")),
+      showImage: m(e.show_image, !0),
+      image: A(e.image) || j,
+      brandName: u(e.brand_name, d("منتجنا")),
+      brandLogo: A(e.brand_logo),
+      c1: u(e.competitor_1, d("منتج آخر")),
+      c2: u(e.competitor_2, d("البدائل التقليدية")),
+      rows: e.rows !== void 0 && e.rows !== null ? r.map((n) => ({
+        feature: h(g(n, "rows", "feature")).trim(),
+        brand: V(g(n, "rows", "brand"), "yes"),
+        c1: V(g(n, "rows", "c1"), "no"),
+        c2: V(g(n, "rows", "c2"), "no")
+      })).filter((n) => n.feature) : K(),
+      cta: J(e, { text: d("اطلب الآن"), enabled: !1 })
     };
   }
-  icon(t, r, i) {
-    const a = f(t === "yes" ? "yes" : t === "no" ? "no" : "partial");
-    return t === "yes" ? i ? n`<svg class="ic" viewBox="0 0 24 24" fill="none" role="img" aria-label="${a}"><circle cx="12" cy="12" r="10" stroke="${r}" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" stroke="${r}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : n`<svg class="ic small" viewBox="0 0 24 24" fill="none" role="img" aria-label="${a}"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` : t === "no" ? n`<svg class="ic small" viewBox="0 0 24 24" fill="none" role="img" aria-label="${a}"><path d="M6 6l12 12M18 6L6 18" stroke="#9ca3af" stroke-width="2.4" stroke-linecap="round"/></svg>` : n`<svg class="ic small" viewBox="0 0 24 24" fill="none" role="img" aria-label="${a}"><path d="M6 12h12" stroke="#9ca3af" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  icon(e, r, n) {
+    const i = p(e === "yes" ? "yes" : e === "no" ? "no" : "partial");
+    return e === "yes" ? n ? a`<svg class="ic" viewBox="0 0 24 24" fill="none" role="img" aria-label="${i}"><circle cx="12" cy="12" r="10" stroke="${r}" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" stroke="${r}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : a`<svg class="ic small" viewBox="0 0 24 24" fill="none" role="img" aria-label="${i}"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` : e === "no" ? a`<svg class="ic small" viewBox="0 0 24 24" fill="none" role="img" aria-label="${i}"><path d="M6 6l12 12M18 6L6 18" stroke="#9ca3af" stroke-width="2.4" stroke-linecap="round"/></svg>` : a`<svg class="ic small" viewBox="0 0 24 24" fill="none" role="img" aria-label="${i}"><path d="M6 12h12" stroke="#9ca3af" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   }
   render() {
-    const t = this.data;
-    return t.rows.length ? n`
-      <section class="section" dir="${S()}" style="background:${t.bg}" aria-label="${t.title || s}">
+    const e = this.data;
+    return e.rows.length ? a`
+      <section class="section" dir="${D()}" style="background:${e.bg}" aria-label="${e.title || l}">
         <div class="container">
-          ${t.title || t.subtitle ? n`<div class="head">
-                ${t.title ? n`<h2>${t.title}</h2>` : s}
-                ${t.subtitle ? n`<p>${t.subtitle}</p>` : s}
-              </div>` : s}
-          <div class="layout ${t.showImage ? "" : "no-image"}" style="--brand:${t.accent};--brand-bg:${N(t.accent, 0.09)}">
-            ${t.showImage ? n`<div class="media"><img src="${t.image}" alt="${t.brandName}" loading="lazy" decoding="async" /></div>` : s}
+          ${e.title || e.subtitle ? a`<div class="head">
+                ${e.title ? a`<h2>${e.title}</h2>` : l}
+                ${e.subtitle ? a`<p>${e.subtitle}</p>` : l}
+              </div>` : l}
+          <div class="layout ${e.showImage ? "" : "no-image"}" style="--brand:${e.accent};--brand-bg:${q(e.accent, 0.09)}">
+            ${e.showImage ? a`<div class="media"><img src="${e.image}" alt="${e.brandName}" loading="lazy" decoding="async" /></div>` : l}
             <table>
               <thead>
                 <tr>
-                  <th class="feature-h" scope="col"><span class="sr-only">${f("feature")}</span></th>
+                  <th class="feature-h" scope="col"><span class="sr-only">${p("feature")}</span></th>
                   <th class="brand" scope="col">
-                    ${t.brandLogo ? n`<img class="brand-logo" src="${t.brandLogo}" alt="${t.brandName}" />` : n`<span class="brand-name">${t.brandName}</span>`}
+                    ${e.brandLogo ? a`<img class="brand-logo" src="${e.brandLogo}" alt="${e.brandName}" />` : a`<span class="brand-name">${e.brandName}</span>`}
                   </th>
-                  <th scope="col">${t.c1}</th>
-                  <th scope="col">${t.c2}</th>
+                  <th scope="col">${e.c1}</th>
+                  <th scope="col">${e.c2}</th>
                 </tr>
               </thead>
               <tbody>
-                ${t.rows.map(
-      (r) => n`<tr>
+                ${e.rows.map(
+      (r) => a`<tr>
                     <td class="feature">${r.feature}</td>
-                    <td class="brand">${this.icon(r.brand, t.accent, !0)}</td>
-                    <td>${this.icon(r.c1, t.accent, !1)}</td>
-                    <td>${this.icon(r.c2, t.accent, !1)}</td>
+                    <td class="brand">${this.icon(r.brand, e.accent, !0)}</td>
+                    <td>${this.icon(r.c1, e.accent, !1)}</td>
+                    <td>${this.icon(r.c2, e.accent, !1)}</td>
                   </tr>`
     )}
               </tbody>
             </table>
           </div>
-          ${Q(t.cta)}
+          ${U(e.cta)}
         </div>
       </section>
-    ` : s;
+    ` : l;
   }
 };
-v.properties = { config: { type: Object } }, v.styles = [
-  j,
-  Z`
+w.properties = { config: { type: Object } }, w.styles = [
+  Y,
+  P`
       .layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; }
       .layout.no-image { grid-template-columns: 1fr; max-width: 820px; margin-inline: auto; }
       .media img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--lp-radius); background: #e5e7eb; }
@@ -558,8 +561,8 @@ v.properties = { config: { type: Object } }, v.styles = [
       }
     `
 ];
-let w = v;
-typeof w < "u" && w.registerSallaComponent("salla-lp-comparison");
+let y = w;
+typeof y < "u" && y.registerSallaComponent("salla-lp-comparison");
 export {
-  w as default
+  y as default
 };

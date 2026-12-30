@@ -1,7 +1,7 @@
 import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing, render, type TemplateResult } from "lit";
 import { PAYMENTS } from "../../shared/payments";
-import { bundlesWidget, chevron, chevronNext, goToPurchase, hasQuickBuy, stars } from "../../shared/cta";
+import { bundlesReady, chevron, chevronNext, goToPurchase, hasQuickBuy, repairSallaCart, stars } from "../../shared/cta";
 import { TRUST_ICONS, personIcon } from "../../shared/icons";
 import {
   PLACEHOLDER_IMAGE,
@@ -181,6 +181,7 @@ export default class Hero extends LitElement {
     super.disconnectedCallback();
     window.clearInterval(this.topTimer);
     window.clearInterval(this.appTimer);
+    window.clearInterval(this.pickTimer);
     document.removeEventListener("click", this.onSallaBar, true);
   }
 
@@ -353,11 +354,13 @@ export default class Hero extends LitElement {
       const m = key.match(/^options\[(\d+)\]$/);
       if (m && typeof value === "string" && value) options[m[1]] = value;
     });
+    repairSallaCart();
+    if (await this.waitForOffers(form)) return;
     const quantity = this.selectedQuantity(form);
     // Product landing page: "buy now" takes the customer to Salla's quick-buy section, which handles
     // login and payment. A product with options checks out right here instead, so the options the
     // customer just picked are kept. (Bundles app offers are added by the app itself, see watchBundleAdd.)
-    if (c.ctaAction === "buy_now" && !bundlesWidget() && hasQuickBuy() && !this.product?.hasOptions) {
+    if (c.ctaAction === "buy_now" && !bundlesReady() && hasQuickBuy() && !this.product?.hasOptions) {
       goToPurchase(quantity);
       return;
     }
@@ -371,6 +374,37 @@ export default class Hero extends LitElement {
       else if (c.ctaAction === "link" && c.ctaLink) window.location.href = c.ctaLink;
     } catch {
       // Salla shows its own error message (for example when a required option is missing).
+    } finally {
+      button?.removeAttribute("disabled");
+      button?.removeAttribute("aria-busy");
+    }
+  }
+
+  /**
+   * The button was pressed while the bundles app is still loading its offers: buying now would sell one
+   * piece without the bundle price. Waits for the offers and shows them instead (returns true). When the
+   * app has no offer for the product, nothing appears and the normal purchase goes on. Each page view
+   * waits once at most, and not at all when the app had its time already.
+   */
+  private async waitForOffers(form: HTMLFormElement): Promise<boolean> {
+    if (this.waited || !this.bundlesSpot() || bundlesReady()) return false;
+    const installed = bundlesAppInstalled();
+    if (!installed && this.c.offersMode !== "app") return false;
+    // Some stores load app scripts only at the visitor's first touch, which can be this very press.
+    const until = installed && this.appSeenAt ? this.appSeenAt + 6000 : Date.now() + 4000;
+    if (Date.now() >= until) return false;
+    this.waited = true;
+    const button = form.querySelector<HTMLButtonElement>(".wahaj-cta");
+    button?.setAttribute("disabled", "");
+    button?.setAttribute("aria-busy", "true");
+    try {
+      while (Date.now() < until) {
+        await new Promise((r) => window.setTimeout(r, 150));
+        if (!bundlesReady()) continue;
+        goToPurchase();
+        return true;
+      }
+      return false;
     } finally {
       button?.removeAttribute("disabled");
       button?.removeAttribute("aria-busy");
@@ -475,13 +509,38 @@ export default class Hero extends LitElement {
   private mountBundlesApp() {
     const c = this.c;
     if (!this.bundlesSpot()) return;
+    if (!this.appSeenAt && bundlesAppInstalled()) this.appSeenAt = Date.now();
     const mount = this.lightRoot?.querySelector<HTMLElement>("#bundle-pro-widget");
     if (!mount || mount.dataset.wahajMounted === c.productId) return;
     mount.dataset.wahajMounted = c.productId;
+    this.keepPickedTier(mount);
     const w = window as Dict;
     w.__BUNDLE_PRO_PRODUCT_ID__ = c.productId;
     if (typeof w.BundlePro?.mount === "function") w.BundlePro.mount(mount, c.productId);
     document.dispatchEvent(new CustomEvent("wahaj:product", { detail: { productId: c.productId, element: mount } }));
+  }
+
+  /** When the app was first seen on the page (0: not yet). */
+  private appSeenAt = 0;
+  private waited = false;
+  private pickTimer = 0;
+
+  /**
+   * The customer picked a quantity card before the bundles app replaced the cards with its own offers:
+   * pick the same offer there. Only when both lists have the same number of offers.
+   */
+  private keepPickedTier(mount: HTMLElement) {
+    const picked = this.activeTier;
+    const count = this.c.tiers.length;
+    if (picked < 0 || this.c.offersMode !== "auto") return;
+    window.clearInterval(this.pickTimer);
+    let tries = 0;
+    this.pickTimer = window.setInterval(() => {
+      const bars = mount.querySelectorAll<HTMLElement>("[data-bp-bar-id]");
+      if (!bars.length && ++tries < 60) return;
+      window.clearInterval(this.pickTimer);
+      if (bars.length === count && !bars[picked].classList.contains("bp-bar-selected")) bars[picked].click();
+    }, 150);
   }
 
   private bundleWatch = 0;
@@ -493,6 +552,7 @@ export default class Hero extends LitElement {
    */
   private watchBundleAdd(e: Event) {
     if (!(e.target as HTMLElement)?.closest?.(".wahaj-cta")) return;
+    repairSallaCart();
     this.armCheckout();
   }
 
@@ -507,16 +567,17 @@ export default class Hero extends LitElement {
     const bar = btn.closest("div.fixed");
     if (!bar?.querySelector("salla-quick-buy")) return;
     const cta = this.lightRoot?.querySelector<HTMLButtonElement>(".wahaj-buy .wahaj-cta");
-    if (!cta || !bundlesWidget()) return;
+    if (!cta || !bundlesReady()) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    repairSallaCart();
     this.armCheckout();
     cta.click();
   };
 
   private armCheckout() {
     const c = this.c;
-    if (c.ctaAction !== "buy_now" || !bundlesWidget()) return;
+    if (c.ctaAction !== "buy_now" || !bundlesReady()) return;
     const salla = (window as Dict).salla;
     // pointerdown and click both arrive for one press (the bundles app may stop the click itself).
     if (Date.now() - this.bundleArmedAt < 1500) return;
