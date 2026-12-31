@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (1.0.0)
+## 1.0.0 (2026-12-31)
 
 - Bundles app in the hero: one way to buy. While the app's offers show, Salla's quick-buy section and the Apple Pay button in Salla's sticky bar are hidden (they sell one piece without the bundle); they come back on pages without the offers.
 - The bundles app's own sticky bar ("أضف إلى السلة") now buys the chosen offer and goes straight to checkout, like the hero button.
