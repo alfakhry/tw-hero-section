@@ -2,7 +2,7 @@ import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing } from "lit";
 import { baseStyles } from "../../shared/styles";
 import { ctaBlock, readCta } from "../../shared/cta";
-import { PLACEHOLDER_IMAGE, color, direction, hexToRgba, isOn, item, list, option, safeUrl, t, text, textOr } from "../../shared/utils";
+import { PLACEHOLDER_IMAGE, color, direction, hexToRgba, isOn, item, list, option, safeUrl, t, text, textOr, brand } from "../../shared/utils";
 
 type Mark = "yes" | "no" | "partial";
 type Row = { feature: string; brand: Mark; c1: Mark; c2: Mark };
@@ -63,7 +63,7 @@ export default class LpComparison extends LitElement {
     const rows = list(cfg.rows);
     return {
       bg: color(cfg.bg_color, "#ffffff"),
-      accent: color(cfg.accent_color, "#1a8917"),
+      accent: brand(cfg.accent_color),
       title: textOr(cfg.heading, d("لماذا نحن الخيار الأفضل؟")),
       subtitle: textOr(cfg.subheading, d("قارن بنفسك بين منتجنا والبدائل المنتشرة في السوق.")),
       showImage: isOn(cfg.show_image, true),

@@ -1,6 +1,6 @@
 import { html, nothing } from "lit";
 import { PAYMENTS } from "./payments";
-import { color, contrastText, isOn, number, option, safeUrl, t, textOr } from "./utils";
+import { color, contrastText, isOn, number, option, safeUrl, t, textOr, brand } from "./utils";
 
 type Dict = Record<string, unknown>;
 
@@ -102,6 +102,46 @@ export function bundlesWidget(): HTMLElement | null {
   return w && w.childElementCount > 0 && w.offsetHeight > 0 ? w : null;
 }
 
+/** Quantity of the offer chosen in the bundles app ("×3" on the chosen card; a card without it is 1). */
+export function bundleChosenQty(): number {
+  const w = document.getElementById("bundle-pro-widget");
+  if (!w) return 0;
+  const picked =
+    w.querySelector<HTMLInputElement>('input[type="radio"]:checked') ??
+    w.querySelector<HTMLElement>('[aria-checked="true"],[aria-selected="true"]');
+  if (!picked) return 0;
+  const card = (picked.closest("label") as HTMLElement | null) ?? picked.parentElement ?? picked;
+  const digits = (s: string) => s.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660));
+  // The small "×3" badge on the card's picture: an element holding only that text.
+  for (const el of Array.from(card.querySelectorAll<HTMLElement>("*"))) {
+    if (el.children.length) continue;
+    const m = digits(el.textContent || "").match(/^\s*(?:[×x]\s*(\d{1,2})|(\d{1,2})\s*[×x])\s*$/i);
+    if (m) return Number(m[1] || m[2]);
+  }
+  return 1;
+}
+
+const HIDE_ID = "wahaj-bundles-mode";
+
+/**
+ * While the bundles app's offers show in the Hero, the page keeps one way to buy: the offer.
+ * Salla's quick-buy section (a second checkout that sells the product without the bundle) and the
+ * Apple Pay button in Salla's sticky bar (buys one piece) are hidden. Everything comes back as soon
+ * as the offers are gone, so pages without the app keep Salla's quick buy as it is.
+ */
+export function syncBundlesMode() {
+  const on = !!bundlesWidget();
+  const el = document.getElementById(HIDE_ID);
+  if (on && !el) {
+    const style = document.createElement("style");
+    style.id = HIDE_ID;
+    style.textContent =
+      "section.s-block--fast-checkout{display:none!important}" +
+      "div.fixed salla-quick-buy{display:none!important}";
+    document.head.appendChild(style);
+  } else if (!on && el) el.remove();
+}
+
 /**
  * Where every "buy" button on the landing page takes the customer, decided by the Hero's setup:
  * 1. Hero set to open a link → that link.
@@ -156,7 +196,7 @@ export function scrollToPurchase() {
 
 /** Normalised call-to-action settings read from a component config. */
 export function readCta(cfg: Dict, defaults: { text: string; enabled?: boolean }) {
-  const bg = color(cfg.cta_color, "#1a8917");
+  const bg = brand(cfg.cta_color);
   // One switch per logo: pay_mada, pay_applepay, ...
   const selected = PAYMENT_LABELS.map(([k]) => k).filter((k) => isOn(cfg[`pay_${k}`], DEFAULT_PAYMENTS.includes(k)));
   return {

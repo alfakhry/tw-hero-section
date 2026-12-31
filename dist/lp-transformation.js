@@ -1,10 +1,10 @@
-import { css as S, LitElement as C, html as a, nothing as o } from "lit";
+import { css as S, LitElement as z, html as o, nothing as a } from "lit";
 function m() {
   var i, n, r, c, d, y, b, p, x;
   const t = window, e = ((r = (n = (i = t.salla) == null ? void 0 : i.lang) == null ? void 0 : n.getLocale) == null ? void 0 : r.call(n)) || ((y = (d = (c = t.Salla) == null ? void 0 : c.lang) == null ? void 0 : d.getLocale) == null ? void 0 : y.call(d)) || ((x = (p = (b = t.salla) == null ? void 0 : b.config) == null ? void 0 : p.get) == null ? void 0 : x.call(p, "user.language_code"));
   return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
-function z() {
+function O() {
   var e;
   const t = (document.documentElement.getAttribute("dir") || ((e = document.body) == null ? void 0 : e.getAttribute("dir")) || "").toLowerCase();
   return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(m()) ? "rtl" : "ltr";
@@ -33,7 +33,8 @@ const f = {
     added: "تمت إضافة المنتج إلى السلة",
     outOfStock: "نفدت الكمية",
     choose: "اختر",
-    save: "وفّر"
+    save: "وفّر",
+    each: "للوحدة"
   },
   en: {
     previous: "Previous",
@@ -58,10 +59,11 @@ const f = {
     added: "Added to cart",
     outOfStock: "Out of stock",
     choose: "Choose",
-    save: "Save"
+    save: "Save",
+    each: "each"
   }
 };
-function O(t, e = {}) {
+function E(t, e = {}) {
   let n = (f[m()] || f.en)[t] ?? f.en[t] ?? t;
   return Object.entries(e).forEach(([r, c]) => n = n.replace(`{${r}}`, String(c))), n;
 }
@@ -81,11 +83,24 @@ function w(t, e) {
 function v(t, e) {
   return t == null || t === "" ? e : Array.isArray(t) ? t.length > 0 : !(t === !1 || t === 0 || t === "0" || t === "false");
 }
-function k(t, e) {
+function A(t, e) {
   const i = l(t).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(i) ? i : e;
 }
-function E(t) {
+const k = "#1a8917";
+function I() {
+  try {
+    const t = getComputedStyle(document.documentElement).getPropertyValue("--color-primary").trim();
+    return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(t) ? t : "";
+  } catch {
+    return "";
+  }
+}
+function j(t) {
+  const e = A(t, "");
+  return e && e.toLowerCase() !== k ? e : I() || k;
+}
+function F(t) {
   return Array.isArray(t) ? t.filter((e) => e && typeof e == "object") : [];
 }
 function g(t, e, i) {
@@ -99,15 +114,15 @@ function $(t, e) {
   const n = Number.parseInt(i, 16);
   return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${e})`;
 }
-const A = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
-function I() {
+const C = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
+function P() {
   if (Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(
     (i) => i.href.includes("sallaicons")
   )) return;
   const e = document.createElement("link");
-  e.rel = "stylesheet", e.href = A, document.head.appendChild(e);
+  e.rel = "stylesheet", e.href = C, document.head.appendChild(e);
 }
-const j = {
+const q = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -190,9 +205,9 @@ Elegant gift wrapping`,
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
 function s(t) {
-  return m() === "ar" ? t : j[t] ?? t;
+  return m() === "ar" ? t : q[t] ?? t;
 }
-const F = S`
+const L = S`
   :host {
     display: block;
     font-family: inherit;
@@ -204,10 +219,10 @@ const F = S`
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
 
-  .section { padding: 3.5rem 1rem; overflow-x: clip; }
+  .section { padding: 2.75rem 1rem; overflow-x: clip; }
   .container { max-width: 1140px; margin-inline: auto; }
 
-  .head { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
+  .head { text-align: center; max-width: 680px; margin: 0 auto 1.75rem; }
   .head h2 { margin: 0 0 0.5rem; font-size: 1.85rem; line-height: 1.35; font-weight: 700; color: var(--lp-heading); }
   .head p { margin: 0; color: var(--lp-muted); font-size: 1.05rem; line-height: 1.75; }
 
@@ -221,7 +236,7 @@ const F = S`
   .stars svg { width: 18px; height: 18px; display: block; }
 
   /* Call to action block */
-  .cta-block { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; margin-top: 2.5rem; text-align: center; }
+  .cta-block { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 1.75rem; text-align: center; }
   .cta-rating { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.45rem; font-size: 0.95rem; color: #374151; }
   .cta-rating strong { font-weight: 700; }
   .cta-btn {
@@ -262,8 +277,9 @@ const F = S`
   .nav:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
 
   @media (max-width: 768px) {
-    .section { padding: 2.5rem 1rem; }
-    .head { margin-bottom: 1.5rem; }
+    .section { padding: 1.75rem 1rem; }
+    .head { margin-bottom: 1.1rem; }
+    .cta-block { margin-top: 1.25rem; gap: 0.6rem; }
     .head h2 { font-size: 1.45rem; }
     .nav { display: none; }
     .cta-btn { width: 100%; }
@@ -273,23 +289,23 @@ const F = S`
     .track { scroll-behavior: auto; }
     .cta-btn { transition: none; }
   }
-`, P = () => [
+`, N = () => [
   { icon: "sicon-shopping-bag", title: s("اطلب بسهولة"), text: s("اختر الكمية المناسبة وأكمل الطلب خلال أقل من دقيقة.") },
   { icon: "sicon-shipping-fast", title: s("استلم بسرعة"), text: s("يصلك الطلب خلال يومين إلى باب بيتك مع إمكانية التتبّع.") },
   { icon: "sicon-smile", title: s("استمتع بالنتيجة"), text: s("لاحظ الفرق من أول استخدام، أو استرجع مبلغك بكل سهولة.") }
-], h = class h extends C {
+], h = class h extends z {
   connectedCallback() {
-    super.connectedCallback(), I();
+    super.connectedCallback(), P();
   }
   get data() {
-    const e = this.config || {}, i = E(e.steps), n = (e.steps !== void 0 && e.steps !== null ? i : P()).map((r) => ({
+    const e = this.config || {}, i = F(e.steps), n = (e.steps !== void 0 && e.steps !== null ? i : N()).map((r) => ({
       icon: l(g(r, "steps", "icon")).trim(),
       title: l(g(r, "steps", "title")).trim(),
       text: l(g(r, "steps", "text")).trim()
     })).filter((r) => r.title || r.text);
     return {
-      bg: k(e.bg_color, "#ffffff"),
-      accent: k(e.accent_color, "#1a8917"),
+      bg: A(e.bg_color, "#ffffff"),
+      accent: j(e.accent_color),
       title: w(e.heading, s("كيف يغيّر المنتج يومك؟")),
       subtitle: w(e.subheading, s("ثلاث خطوات بسيطة تفصلك عن النتيجة التي تبحث عنها.")),
       showNumbers: v(e.show_numbers, !0),
@@ -298,31 +314,31 @@ const F = S`
     };
   }
   renderIcon(e) {
-    return /^sicon-[a-z0-9-]+$/i.test(e) ? a`<i class="${e}" aria-hidden="true"></i>` : a`<span class="emoji" aria-hidden="true">${e || "✓"}</span>`;
+    return /^sicon-[a-z0-9-]+$/i.test(e) ? o`<i class="${e}" aria-hidden="true"></i>` : o`<span class="emoji" aria-hidden="true">${e || "✓"}</span>`;
   }
   render() {
     const e = this.data;
-    if (!e.steps.length) return o;
-    const i = z();
-    return a`
-      <link rel="stylesheet" href="${A}" />
-      <section class="section" dir="${i}" style="background:${e.bg}" aria-label="${e.title || o}">
+    if (!e.steps.length) return a;
+    const i = O();
+    return o`
+      <link rel="stylesheet" href="${C}" />
+      <section class="section" dir="${i}" style="background:${e.bg}" aria-label="${e.title || a}">
         <div class="container">
-          ${e.title || e.subtitle ? a`<div class="head">
-                ${e.title ? a`<h2>${e.title}</h2>` : o}
-                ${e.subtitle ? a`<p>${e.subtitle}</p>` : o}
-              </div>` : o}
+          ${e.title || e.subtitle ? o`<div class="head">
+                ${e.title ? o`<h2>${e.title}</h2>` : a}
+                ${e.subtitle ? o`<p>${e.subtitle}</p>` : a}
+              </div>` : a}
           <ol
             class="steps ${e.showConnector ? "connected" : ""}"
             style="--cols:${Math.min(e.steps.length, 4)};--line:${$(e.accent, 0.35)}"
           >
             ${e.steps.map(
-      (n, r) => a`<li class="step">
+      (n, r) => o`<li class="step">
                 <div class="icon" style="background:${$(e.accent, 0.1)};color:${e.accent}">${this.renderIcon(n.icon)}</div>
                 <div>
-                  ${e.showNumbers ? a`<div class="num" style="color:${e.accent}">${O("step", { n: r + 1 })}</div>` : o}
-                  ${n.title ? a`<h3>${n.title}</h3>` : o}
-                  ${n.text ? a`<p>${n.text}</p>` : o}
+                  ${e.showNumbers ? o`<div class="num" style="color:${e.accent}">${E("step", { n: r + 1 })}</div>` : a}
+                  ${n.title ? o`<h3>${n.title}</h3>` : a}
+                  ${n.text ? o`<p>${n.text}</p>` : a}
                 </div>
               </li>`
     )}
@@ -333,7 +349,7 @@ const F = S`
   }
 };
 h.properties = { config: { type: Object } }, h.styles = [
-  F,
+  L,
   S`
       .steps { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; counter-reset: step; }
       .step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 0.5rem; }

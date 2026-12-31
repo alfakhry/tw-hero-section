@@ -1174,6 +1174,24 @@
                             "operation": "="
                         }
                     ]
+                },
+                {
+                    "id": "advanced_heading",
+                    "type": "static",
+                    "format": "title",
+                    "value": "تنسيق متقدم (للمبرمجين)",
+                    "variant": "h6"
+                },
+                {
+                    "id": "custom_css",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "CSS مخصص للصفحة",
+                    "description": "يطبَّق على كل أقسام الصفحة. استخدم أسماء الأقسام مثل salla-lp-faq أو الكلاسات داخلها مثل .section و .cta-btn",
+                    "value": "",
+                    "required": false,
+                    "multilanguage": false,
+                    "placeholder": ".section { padding-block: 1.5rem; }"
                 }
             ]
         },

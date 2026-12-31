@@ -53,6 +53,7 @@ const STRINGS: Record<string, Record<string, string>> = {
     outOfStock: "نفدت الكمية",
     choose: "اختر",
     save: "وفّر",
+    each: "للوحدة",
   },
   en: {
     previous: "Previous",
@@ -78,6 +79,7 @@ const STRINGS: Record<string, Record<string, string>> = {
     outOfStock: "Out of stock",
     choose: "Choose",
     save: "Save",
+    each: "each",
   },
 };
 
@@ -114,6 +116,29 @@ export function isOn(value: unknown, fallback: boolean): boolean {
 export function color(value: unknown, fallback: string): string {
   const c = text(value).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : fallback;
+}
+
+/** The editor's untouched default for accent and button colours: means "use the store's colour". */
+const AUTO_COLOR = "#1a8917";
+
+/** The store's main colour from its theme (Salla sets --color-primary on the page), if readable. */
+export function storeColor(): string {
+  try {
+    const v = getComputedStyle(document.documentElement).getPropertyValue("--color-primary").trim();
+    return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Accent / button colour. A colour the merchant picked is kept; the untouched default follows the
+ * store's own brand colour, so a new page matches the store without any setup.
+ */
+export function brand(value: unknown): string {
+  const c = color(value, "");
+  if (c && c.toLowerCase() !== AUTO_COLOR) return c;
+  return storeColor() || AUTO_COLOR;
 }
 
 export function number(value: unknown, fallback: number, min = -Infinity, max = Infinity): number {

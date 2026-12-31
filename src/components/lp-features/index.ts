@@ -3,7 +3,7 @@ import { css, html, LitElement, nothing } from "lit";
 import { baseStyles } from "../../shared/styles";
 import { ctaBlock, readCta } from "../../shared/cta";
 import { firstImageSide, readRows, rowsStyles, rowsTemplate, type Row } from "../../shared/rows";
-import { PLACEHOLDER_IMAGE, color, direction, hexToRgba, isOn, safeUrl, text, textOr } from "../../shared/utils";
+import { PLACEHOLDER_IMAGE, color, direction, hexToRgba, isOn, safeUrl, text, textOr, brand } from "../../shared/utils";
 
 const DEFAULT_ROWS = (): Row[] => [
   {
@@ -49,7 +49,7 @@ export default class LpFeatures extends LitElement {
 
   private get data() {
     const cfg = this.config || {};
-    const accent = color(cfg.accent_color, "#1a8917");
+    const accent = brand(cfg.accent_color);
     return {
       bg: color(cfg.bg_color, "#ffffff"),
       accent,

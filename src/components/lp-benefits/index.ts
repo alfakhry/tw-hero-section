@@ -2,7 +2,7 @@ import { d } from "../../shared/defaults";
 import { html, LitElement, nothing } from "lit";
 import { baseStyles } from "../../shared/styles";
 import { firstImageSide, readRows, rowsStyles, rowsTemplate, type Row } from "../../shared/rows";
-import { color, direction, textOr } from "../../shared/utils";
+import { color, direction, textOr, brand } from "../../shared/utils";
 
 const DEFAULT_ROWS = (): Row[] => [
   {
@@ -30,7 +30,7 @@ export default class LpBenefits extends LitElement {
     const cfg = this.config || {};
     return {
       bg: color(cfg.bg_color, "#f4f4f5"),
-      accent: color(cfg.accent_color, "#1a8917"),
+      accent: brand(cfg.accent_color),
       title: textOr(cfg.heading, d("لماذا يحبّه عملاؤنا؟")),
       subtitle: textOr(cfg.subheading, d("فوائد حقيقية تلاحظها في حياتك اليومية.")),
       first: firstImageSide(cfg.first_image_side),

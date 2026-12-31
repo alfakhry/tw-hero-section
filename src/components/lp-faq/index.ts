@@ -2,7 +2,7 @@ import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing } from "lit";
 import { baseStyles } from "../../shared/styles";
 import { ctaBlock, readCta } from "../../shared/cta";
-import { color, direction, isOn, item, list, option, text, textOr } from "../../shared/utils";
+import { color, direction, isOn, item, list, option, text, textOr, brand } from "../../shared/utils";
 
 type Qa = { q: string; a: string };
 
@@ -68,7 +68,7 @@ export default class LpFaq extends LitElement {
     const rows = list(cfg.faq);
     return {
       bg: color(cfg.bg_color, "#ffffff"),
-      accent: color(cfg.accent_color, "#1a8917"),
+      accent: brand(cfg.accent_color),
       title: textOr(cfg.heading, d("الأسئلة الشائعة")),
       subtitle: textOr(cfg.subheading, d("جمعنا لك إجابات أكثر الأسئلة التي تصلنا. لم تجد إجابتك؟ تواصل معنا في أي وقت.")),
       stacked: option(cfg.layout) === "stacked",
