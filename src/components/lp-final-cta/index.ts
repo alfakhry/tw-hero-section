@@ -2,7 +2,7 @@ import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing } from "lit";
 import { baseStyles } from "../../shared/styles";
 import { ctaBlock, readCta } from "../../shared/cta";
-import { color, contrastText, direction, hexToRgba, number, safeUrl, textOr } from "../../shared/utils";
+import { color, contrastText, direction, hexToRgba, number, safeUrl, textOr, img, imgSet } from "../../shared/utils";
 
 /** Closing call to action: an emotive headline with the primary button, repeated at the end of the page. */
 export default class LpFinalCta extends LitElement {
@@ -45,7 +45,7 @@ export default class LpFinalCta extends LitElement {
     const d = this.data;
     const dark = d.textColor.toLowerCase() === "#ffffff" || d.textColor.toLowerCase() === "#fff";
     const style = d.image
-      ? `background-color:${d.bg};background-image:url('${d.image.replace(/['()\\\s"]/g, (ch) => "%" + ch.charCodeAt(0).toString(16).padStart(2, "0"))}')`
+      ? `background-color:${d.bg};background-image:url('${img(d.image, window.innerWidth <= 768 ? 900 : 1920).replace(/['()\\\s"]/g, (ch) => "%" + ch.charCodeAt(0).toString(16).padStart(2, "0"))}')`
       : `background:${d.bg}`;
     return html`
       <section class="section ${dark ? "on-dark" : ""}" dir="${direction()}" style="${style}" aria-label="${d.headline || nothing}">

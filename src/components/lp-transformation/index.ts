@@ -1,7 +1,7 @@
 import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing } from "lit";
 import { baseStyles } from "../../shared/styles";
-import { SALLA_ICONS_CSS, color, direction, ensureSallaIcons, hexToRgba, isOn, item, list, t, text, textOr } from "../../shared/utils";
+import { SALLA_ICONS_CSS, color, direction, ensureSallaIcons, hexToRgba, isOn, item, list, t, text, textOr, brand } from "../../shared/utils";
 
 const DEFAULT_STEPS = () => [
   { icon: "sicon-shopping-bag", title: d("اطلب بسهولة"), text: d("اختر الكمية المناسبة وأكمل الطلب خلال أقل من دقيقة.") },
@@ -68,7 +68,7 @@ export default class LpTransformation extends LitElement {
       .filter((s) => s.title || s.text);
     return {
       bg: color(cfg.bg_color, "#ffffff"),
-      accent: color(cfg.accent_color, "#1a8917"),
+      accent: brand(cfg.accent_color),
       title: textOr(cfg.heading, d("كيف يغيّر المنتج يومك؟")),
       subtitle: textOr(cfg.subheading, d("ثلاث خطوات بسيطة تفصلك عن النتيجة التي تبحث عنها.")),
       showNumbers: isOn(cfg.show_numbers, true),

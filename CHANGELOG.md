@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0 (2026-12-31)
+
+- Bundles app in the hero: one way to buy. While the app's offers show, Salla's quick-buy section and the Apple Pay button in Salla's sticky bar are hidden (they sell one piece without the bundle); they come back on pages without the offers.
+- The bundles app's own sticky bar ("أضف إلى السلة") now buys the chosen offer and goes straight to checkout, like the hero button.
+- Pressing again after coming back (Salla refuses the second add with "Invalid cart request"): the cart is set to exactly the chosen quantity and the customer goes on to checkout.
+- Quantity offers drawn like the bundles app's offers (radio, picture with ×qty, saving, struck price, price per piece).
+- Accent and button colours left at the default follow the store's own brand colour.
+- Tighter spacing between and inside sections, mostly on phones.
+- Hero setting "CSS مخصص للصفحة": the merchant's CSS reaches every section of the page.
+- Faster pages: pictures come resized from Salla's image CDN (AVIF/WebP, phone-sized on phones, small thumbnails); the first hero picture loads first; payment logos are smaller (component files about 11% lighter).
+- Every picture setting says the size, shape, format and file weight to use.
+
 ## 0.7.0 — 2026-11-09
 
 ### Changed

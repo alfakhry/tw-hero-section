@@ -1,7 +1,7 @@
 import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing, render, type TemplateResult } from "lit";
 import { PAYMENTS } from "../../shared/payments";
-import { bundlesWidget, chevron, chevronNext, goToPurchase, hasQuickBuy, stars } from "../../shared/cta";
+import { bundleChosenQty, bundlesWidget, chevron, chevronNext, goToPurchase, hasQuickBuy, stars, syncBundlesMode } from "../../shared/cta";
 import { TRUST_ICONS, personIcon } from "../../shared/icons";
 import {
   PLACEHOLDER_IMAGE,
@@ -19,6 +19,10 @@ import {
   safeUrl,
   t,
   text,
+  brand,
+  img,
+  imgSet,
+  storeColor,
 } from "../../shared/utils";
 
 type Dict = Record<string, any>;
@@ -50,16 +54,25 @@ const LIGHT_CSS = `
 .wahaj-buy .wahaj-form fieldset{border:0;margin:0;padding:0;min-width:0}
 .wahaj-buy{display:flex;flex-direction:column;gap:14px;font-family:inherit}
 .wahaj-buy .wahaj-label{font-weight:700;font-size:15px;color:#111827;margin:0}
-.wahaj-buy .wahaj-tiers{display:grid;grid-template-columns:repeat(var(--wahaj-cols,3),minmax(0,1fr));gap:10px;margin:0;padding:0;border:0}
-.wahaj-buy .wahaj-tier{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:12px 8px;border:2px solid #e5e7eb;border-radius:10px;background:#f3f4f6;cursor:pointer;text-align:center;font:inherit;color:#111827;transition:border-color .15s,background .15s}
+.wahaj-buy .wahaj-tiers{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;border:0}
+.wahaj-buy .wahaj-tier{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:14px;background:#fff;cursor:pointer;text-align:start;font:inherit;color:#111827;transition:border-color .15s,background .15s}
 .wahaj-buy .wahaj-tier:hover{border-color:#d1d5db}
-.wahaj-buy .wahaj-tier[aria-checked="true"]{border-color:var(--wahaj-accent);background:var(--wahaj-accent-soft)}
+.wahaj-buy .wahaj-tier[aria-checked="true"]{border:2px solid var(--wahaj-accent);background:var(--wahaj-accent-soft)}
 .wahaj-buy .wahaj-tier:focus-visible{outline:3px solid var(--wahaj-accent);outline-offset:2px}
-.wahaj-buy .wahaj-tier strong{font-size:15px}
-.wahaj-buy .wahaj-tier small{font-size:12px;color:#6b7280}
-.wahaj-buy .wahaj-tier .wahaj-tier-price{font-weight:700;font-size:14px;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 6px;align-items:baseline;white-space:nowrap}
-.wahaj-buy .wahaj-tier s{color:#9ca3af;font-size:12px;font-weight:500}
-.wahaj-buy .wahaj-badge{position:absolute;top:-10px;inset-inline-end:8px;background:var(--wahaj-accent);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.wahaj-buy .wahaj-tier-radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #c4c8cf;background:#fff}
+.wahaj-buy .wahaj-tier[aria-checked="true"] .wahaj-tier-radio{border-color:var(--wahaj-accent);background:var(--wahaj-accent);box-shadow:inset 0 0 0 4px #fff}
+.wahaj-buy .wahaj-tier-img{position:relative;flex:none;width:48px;height:48px}
+.wahaj-buy .wahaj-tier-img img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.wahaj-buy .wahaj-tier-img b{position:absolute;bottom:-6px;inset-inline-start:-6px;background:var(--wahaj-accent);color:#fff;font-size:11px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;direction:ltr}
+.wahaj-buy .wahaj-tier-name{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wahaj-buy .wahaj-tier-name strong{font-size:16px;font-weight:700;line-height:1.35}
+.wahaj-buy .wahaj-tier-name small{font-size:12px;color:#6b7280}
+.wahaj-buy .wahaj-tier-save{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--wahaj-accent);padding:2px 8px;border-radius:999px;margin-inline-start:4px;vertical-align:middle;white-space:nowrap}
+.wahaj-buy .wahaj-tier-price{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:end;white-space:nowrap}
+.wahaj-buy .wahaj-tier-now{font-weight:700;font-size:16px}
+.wahaj-buy .wahaj-tier-price s{color:#9ca3af;font-size:12px;font-weight:500}
+.wahaj-buy .wahaj-tier-price small{color:#6b7280;font-size:11px}
+.wahaj-buy .wahaj-badge{position:absolute;top:-11px;inset-inline-start:14px;background:var(--wahaj-accent);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
 .wahaj-buy .wahaj-row{display:flex;gap:12px;align-items:stretch}
 .wahaj-buy .wahaj-qty{flex:0 0 96px;min-height:54px;border:0;border-radius:10px;background:#f3f4f6;padding:0 12px;font:inherit;font-size:16px;color:#111827;cursor:pointer}
 .wahaj-buy .wahaj-cta{flex:1 1 auto;min-height:54px;border:0;border-radius:10px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;transition:filter .15s,transform .15s}
@@ -162,6 +175,13 @@ export default class Hero extends LitElement {
       if (n > 1 && window.matchMedia?.("(max-width: 820px)").matches) this.topIndex = (this.topIndex + 1) % n;
     }, 4000);
     document.addEventListener("click", this.onSallaBar, true);
+    // One way to buy while the bundles app's offers show (they render late and lazily): keep
+    // Salla's quick-buy section and sticky Apple Pay hidden only while the offers are there.
+    let checks = 0;
+    this.modeTimer = window.setInterval(() => {
+      syncBundlesMode();
+      if (++checks > 120) window.clearInterval(this.modeTimer);
+    }, 500);
     // The bundles app's script can load after this element first renders: look for it for a
     // while and render again (with its offers spot) once it is there.
     if (!bundlesAppInstalled()) {
@@ -176,11 +196,14 @@ export default class Hero extends LitElement {
   }
 
   private appTimer = 0;
+  private modeTimer = 0;
+  private cssLater = 0;
 
   disconnectedCallback() {
     super.disconnectedCallback();
     window.clearInterval(this.topTimer);
     window.clearInterval(this.appTimer);
+    window.clearInterval(this.modeTimer);
     document.removeEventListener("click", this.onSallaBar, true);
   }
 
@@ -205,7 +228,7 @@ export default class Hero extends LitElement {
     return {
       productId: /^\d+$/.test(productId) ? productId : "",
       bg: color(cfg.bg_color, "#ffffff"),
-      accent: color(cfg.accent_color, "#1a8917"),
+      accent: brand(cfg.accent_color),
       showTopBar: isOn(cfg.show_top_bar, true),
       topBar: rows(cfg.top_bar, "top_bar", ["icon", "text"]).filter((r) => r.text),
       gallery: rows(cfg.gallery, "gallery", ["image"]).map((r) => safeUrl(r.image)).filter(Boolean),
@@ -226,7 +249,7 @@ export default class Hero extends LitElement {
       defaultTier: Math.max(0, Math.round(number(cfg.default_tier, 2, 1, 6)) - 1),
       showQty: isOn(cfg.show_qty, true),
       ctaText: s(cfg.cta_text, d("اشترِ الآن")),
-      ctaColor: color(cfg.cta_color, "#1a8917"),
+      ctaColor: brand(cfg.cta_color),
       ctaAction: option(cfg.cta_action, "buy_now"),
       ctaLink: safeUrl(cfg.cta_link),
       showQuickOrder: isOn(cfg.show_quick_order, true),
@@ -242,6 +265,7 @@ export default class Hero extends LitElement {
       showLogos: isOn(cfg.show_logos, true),
       logosTitle: s(cfg.logos_title, t("recommendedBy")),
       logos: rows(cfg.logos, "logos", ["name", "image"]).filter((r) => r.name || r.image) as Dict[],
+      customCss: text(cfg.custom_css ?? "").trim(),
     };
   }
 
@@ -444,8 +468,34 @@ export default class Hero extends LitElement {
 
   /* ------------------------------------------------------- light DOM part */
 
+  /**
+   * The merchant's own CSS (hero setting "CSS مخصص للصفحة"). Each section draws inside its own
+   * shadow root, which page CSS cannot reach, so the same rules go into the page and into every
+   * section of this bundle. @import and closing tags are dropped.
+   */
+  private applyCustomCss(cssText: string) {
+    const clean = cssText.replace(/<\/?style[^>]*>/gi, "").replace(/@import[^;]*;?/gi, "");
+    const put = (root: Document | ShadowRoot, parent: Node) => {
+      let el = root.querySelector<HTMLStyleElement>("style[data-wahaj-custom]");
+      if (!clean) return el?.remove();
+      if (!el) {
+        el = document.createElement("style");
+        el.dataset.wahajCustom = "";
+        parent.appendChild(el);
+      }
+      if (el.textContent !== clean) el.textContent = clean;
+    };
+    put(document, document.head);
+    for (const host of Array.from(document.querySelectorAll<HTMLElement>("body *"))) {
+      if (/^SALLA-(HERO|LP-|STORE-FEATURES)/.test(host.tagName) && host.shadowRoot) put(host.shadowRoot, host.shadowRoot);
+    }
+  }
+
   protected updated() {
     const c = this.c;
+    this.applyCustomCss(c.customCss);
+    // Sections further down may draw after the hero: apply once more when the page has settled.
+    if (c.customCss && !this.cssLater) this.cssLater = window.setTimeout(() => this.applyCustomCss(this.c.customCss), 2500);
     // Read by the other sections' buttons (shared/cta.ts goToPurchase).
     this.dataset.wahajAction = c.ctaAction;
     if (c.ctaLink) this.dataset.wahajLink = c.ctaLink;
@@ -497,22 +547,51 @@ export default class Hero extends LitElement {
   }
 
   /**
-   * Salla's own sticky bar ("اطلبه الآن" / "اشتري الآن") sells the product alone. While the bundles
-   * app's offers show in the hero, a press on it buys the chosen offer instead, like the hero button.
-   * Apple Pay in the same bar is left alone.
+   * Sticky "buy" bars while the bundles app's offers show in the hero: Salla's own bar
+   * ("اطلبه الآن" / "اشتري الآن", which sells the product alone) and the bundles app's bar
+   * (.bp-sticky-atc, "أضف إلى السلة", which only adds to the cart). A press on either buys the
+   * chosen offer and goes on to checkout, exactly like the hero button.
    */
   private onSallaBar = (e: Event) => {
-    const btn = (e.target as HTMLElement)?.closest?.("button");
+    const btn = (e.target as HTMLElement)?.closest?.("button, a, [role='button']") as HTMLElement | null;
     if (!btn || btn.closest("salla-quick-buy")) return;
-    const bar = btn.closest("div.fixed");
-    if (!bar?.querySelector("salla-quick-buy")) return;
+    const sallaBar = btn.closest("div.fixed")?.querySelector("salla-quick-buy");
+    const appBar = btn.closest(".bp-sticky-atc");
+    if (!sallaBar && !appBar) return;
     const cta = this.lightRoot?.querySelector<HTMLButtonElement>(".wahaj-buy .wahaj-cta");
-    if (!cta || !bundlesWidget()) return;
+    if (!cta || !bundlesWidget() || this.c.ctaAction !== "buy_now") return;
     e.preventDefault();
     e.stopImmediatePropagation();
     this.armCheckout();
     cta.click();
   };
+
+  /**
+   * The app could not add the offer (a product already in the cart is refused by Salla with
+   * "Invalid cart request"): put exactly the chosen quantity in the cart, then go on to checkout.
+   * Never adds on top of what is there, so pressing again never changes the order.
+   */
+  private async recoverBundle(checkout: () => void) {
+    const salla = (window as Dict).salla;
+    const want = bundleChosenQty() || 1;
+    const pid = String(this.c.productId);
+    // The app may still be changing the cart after its error: let it finish first.
+    await new Promise((r) => window.setTimeout(r, 900));
+    try {
+      const res = await salla?.cart?.details?.();
+      const items: Dict[] = (res?.data?.cart?.items ?? res?.data?.items ?? res?.cart?.items ?? []) as Dict[];
+      const mine = items.filter((it) => String(it.product_id ?? it.product?.id) === pid);
+      if (mine.length && typeof salla.cart.updateItem === "function") {
+        for (const extra of mine.slice(1)) await salla.cart.deleteItem?.(extra.id);
+        if (Number(mine[0].quantity) !== want) await salla.cart.updateItem({ id: mine[0].id, quantity: want });
+      } else if (!mine.length) {
+        await salla?.cart?.addItem?.({ id: pid, quantity: want });
+      }
+    } catch {
+      // Whatever is in the cart, checkout shows it; the customer can still change it there.
+    }
+    checkout();
+  }
 
   private armCheckout() {
     const c = this.c;
@@ -536,7 +615,15 @@ export default class Hero extends LitElement {
       sawAppSignal = true;
       checkout();
     };
-    const onFailed = () => done();
+    const onFailed = () => {
+      if (id !== this.bundleWatch) return done();
+      sawAppSignal = true;
+      done();
+      this.recoverBundle(() => {
+        if (typeof salla?.cart?.submit === "function") salla.cart.submit();
+        else window.location.href = salla?.url?.get?.("cart") || "/cart";
+      });
+    };
     // Older versions of the app send no signal: then wait until cart items stop arriving.
     const onItem = () => {
       if (id !== this.bundleWatch) return done();
@@ -587,14 +674,7 @@ export default class Hero extends LitElement {
         ${tiers.length
           ? html`<p class="wahaj-label" id="${this.uid}-tiers">${c.offersTitle}</p>
               <div class="wahaj-tiers" role="radiogroup" aria-labelledby="${this.uid}-tiers" @keydown=${(e: KeyboardEvent) => this.arrowKeys(e, tiers.length, (i) => (this.activeTier = i), this.tierIndex())}>
-                ${tiers.map(
-                  (tier, i) => html`<button type="button" class="wahaj-tier" role="radio" aria-checked="${i === tierIndex}" tabindex="${i === tierIndex ? 0 : -1}" @click=${() => (this.activeTier = i)}>
-                    ${tier.badge ? html`<span class="wahaj-badge">${tier.badge}</span>` : nothing}
-                    <strong>${tier.title}</strong>
-                    ${this.tierPrice(tier) !== nothing ? html`<span class="wahaj-tier-price">${this.tierPrice(tier)}</span>` : nothing}
-                    ${tier.subtitle ? html`<small>${tier.subtitle}</small>` : nothing}
-                  </button>`
-                )}
+                ${tiers.map((tier, i) => this.tierCard(tier, i, i === tierIndex, "wahaj-"))}
               </div>`
           : nothing}
         <form class="wahaj-form product-form" @submit=${(e: Event) => this.submit(e)}>
@@ -638,7 +718,7 @@ export default class Hero extends LitElement {
     .top-nav { display: none; }
 
     /* Product area */
-    .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; padding-block: 2rem 3rem; align-items: start; }
+    .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; padding-block: 1.75rem 2.25rem; align-items: start; }
     .gallery { position: sticky; top: 1rem; }
     .main-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f3f4f6; border-radius: 4px; }
     .thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.25rem; }
@@ -672,15 +752,25 @@ export default class Hero extends LitElement {
 
     /* Offers + button (manual mode) */
     .label { font-weight: 700; color: #111827; margin: 0.2rem 0 -0.4rem; }
-    .tiers { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0.65rem; }
-    .tier { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 0.75rem 0.5rem; border: 2px solid #e5e7eb; border-radius: 10px; background: #f3f4f6; cursor: pointer; text-align: center; font: inherit; color: #111827; }
-    .tier[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
-    .tier:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .tier strong { font-size: 0.95rem; }
-    .tier small { font-size: 0.75rem; color: #6b7280; }
-    .tier .tp { font-weight: 700; font-size: 0.9rem; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; align-items: baseline; white-space: nowrap; }
-    .tier s { color: #9ca3af; font-size: 0.75rem; font-weight: 500; }
-    .tier .badge { position: absolute; top: -10px; inset-inline-end: 8px; background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .tiers{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;border:0}
+    .tier{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:14px;background:#fff;cursor:pointer;text-align:start;font:inherit;color:#111827;transition:border-color .15s,background .15s}
+    .tier:hover{border-color:#d1d5db}
+    .tier[aria-checked="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
+    .tier:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    .tier-radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #c4c8cf;background:#fff}
+    .tier[aria-checked="true"] .tier-radio{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 4px #fff}
+    .tier-img{position:relative;flex:none;width:48px;height:48px}
+    .tier-img img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+    .tier-img b{position:absolute;bottom:-6px;inset-inline-start:-6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;direction:ltr}
+    .tier-name{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .tier-name strong{font-size:16px;font-weight:700;line-height:1.35}
+    .tier-name small{font-size:12px;color:#6b7280}
+    .tier-save{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;border-radius:999px;margin-inline-start:4px;vertical-align:middle;white-space:nowrap}
+    .tier-price{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:end;white-space:nowrap}
+    .tier-now{font-weight:700;font-size:16px}
+    .tier-price s{color:#9ca3af;font-size:12px;font-weight:500}
+    .tier-price small{color:#6b7280;font-size:11px}
+    .badge{position:absolute;top:-11px;inset-inline-start:14px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
 
     .buy-row { display: flex; gap: 0.75rem; }
     .qty { flex: 0 0 96px; min-height: 54px; border: 0; border-radius: 10px; background: #f3f4f6; padding: 0 0.75rem; font: inherit; font-size: 1rem; }
@@ -732,11 +822,12 @@ export default class Hero extends LitElement {
       .top-list .top-item.on { display: flex; }
       .top-nav { display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; cursor: pointer; color: #111827; }
       .top-nav svg { width: 18px; height: 18px; }
-      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1rem 2rem; }
+      .wrap { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 0.75rem 1.25rem; }
+      .info { gap: 0.9rem; }
       .gallery { position: static; }
       .thumbs { gap: 0.55rem; }
       h1.title { font-size: 1.7rem; }
-      .review .avatar { width: 72px; height: 72px; }
+      .review .avatar { width: 52px; height: 52px; }
       .tabs { display: none; }
       .acc { display: block; }
       .logos-inner { justify-content: center; text-align: center; }
@@ -784,6 +875,54 @@ export default class Hero extends LitElement {
     return html`${main}${before ? html`<s>${before}</s>` : nothing}`;
   }
 
+  /** Numbers behind a quantity card (merchant values, or worked out from the linked product). */
+  private tierNums(tier: Tier): { price: number | null; compare: number | null } {
+    const p = this.product;
+    let price = parseAmount(tier.price);
+    let compare = parseAmount(tier.compare);
+    if (p && p.price) {
+      if (price === null) price = Math.round(p.price * tier.qty * 100) / 100;
+      if (compare === null) {
+        // Like the bundles app: a bigger pack is compared with buying the pieces one by one at
+        // today's price; a single piece shows its price before discount, if it has one.
+        const full = Math.round((tier.qty > 1 ? p.price : p.regular || p.price) * tier.qty * 100) / 100;
+        if (full > price) compare = full;
+      }
+    }
+    if (compare !== null && price !== null && compare <= price) compare = null;
+    return { price, compare };
+  }
+
+  /**
+   * One quantity card, drawn like the bundles app's offers (radio, picture with ×qty, name with
+   * the saving, price with the struck price and the price per piece), so a page looks the same
+   * with or without the app. `p` is the class prefix: "wahaj-" in the page DOM, "" in the shadow.
+   */
+  private tierCard(tier: Tier, i: number, on: boolean, p: string) {
+    const { price, compare } = this.tierNums(tier);
+    const pct = price !== null && compare ? Math.round((1 - price / compare) * 100) : 0;
+    const pic = this.product?.images?.[0] || this.c.gallery[0] || "";
+    const main = price !== null ? this.money(price) : tier.price;
+    const before = compare !== null ? this.money(compare) : price === null ? tier.compare : "";
+    const each = price !== null && tier.qty > 1 ? Math.round((price / tier.qty) * 100) / 100 : 0;
+    return html`<button type="button" class="${p}tier" role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}" @click=${() => (this.activeTier = i)}>
+      ${tier.badge ? html`<span class="${p}badge">${tier.badge}</span>` : nothing}
+      <span class="${p}tier-radio" aria-hidden="true"></span>
+      ${pic ? html`<span class="${p}tier-img" aria-hidden="true"><img src="${img(pic, 120)}" alt="" loading="lazy" decoding="async" />${tier.qty > 1 ? html`<b>×${tier.qty}</b>` : nothing}</span>` : nothing}
+      <span class="${p}tier-name">
+        <strong>${tier.title}${pct > 0 ? html` <em class="${p}tier-save">${t("save")} ${pct}%</em>` : nothing}</strong>
+        ${tier.subtitle ? html`<small>${tier.subtitle}</small>` : nothing}
+      </span>
+      ${main
+        ? html`<span class="${p}tier-price">
+            <span class="${p}tier-now">${main}</span>
+            ${before ? html`<s>${before}</s>` : nothing}
+            ${each ? html`<small>${this.money(each)} / ${t("each")}</small>` : nothing}
+          </span>`
+        : nothing}
+    </button>`;
+  }
+
   private renderTopBar(c: Dict, rtl: boolean) {
     if (!c.showTopBar || !c.topBar.length) return nothing;
     const n = c.topBar.length;
@@ -816,15 +955,8 @@ export default class Hero extends LitElement {
     return html`
       ${tiers.length
         ? html`<p class="label" id="tiers-label">${c.offersTitle}</p>
-            <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(e: KeyboardEvent) => this.arrowKeys(e, tiers.length, (i) => (this.activeTier = i), tierIndex)} style="--cols:${Math.min(tiers.length, 3)}">
-              ${tiers.map(
-                (tier, i) => html`<button type="button" class="tier" role="radio" aria-checked="${i === tierIndex}" tabindex="${i === tierIndex ? 0 : -1}" @click=${() => (this.activeTier = i)}>
-                  ${tier.badge ? html`<span class="badge">${tier.badge}</span>` : nothing}
-                  <strong>${tier.title}</strong>
-                  ${this.tierPrice(tier) !== nothing ? html`<span class="tp">${this.tierPrice(tier)}</span>` : nothing}
-                  ${tier.subtitle ? html`<small>${tier.subtitle}</small>` : nothing}
-                </button>`
-              )}
+            <div class="tiers" role="radiogroup" aria-labelledby="tiers-label" @keydown=${(e: KeyboardEvent) => this.arrowKeys(e, tiers.length, (i) => (this.activeTier = i), tierIndex)}>
+              ${tiers.map((tier, i) => this.tierCard(tier, i, i === tierIndex, ""))}
             </div>`
         : nothing}
       <div class="buy-row">
@@ -893,12 +1025,12 @@ export default class Hero extends LitElement {
         <div class="container">
           <div class="wrap">
             <div class="gallery">
-              <img class="main-img" src="${gallery[active]}" alt="${c.title}" />
+              <img class="main-img" src="${img(gallery[active], 1000)}" srcset="${imgSet(gallery[active], [480, 720, 900, 1000]) ?? nothing}" sizes="(max-width: 820px) 75vw, 600px" width="1000" height="1000" alt="${c.title}" fetchpriority="${active === 0 ? "high" : "auto"}" decoding="async" />
               ${gallery.length > 1
                 ? html`<div class="thumbs">
                     ${gallery.slice(0, 6).map(
                       (src, i) => html`<button class="thumb-btn" type="button" aria-label="${t("image", { n: i + 1 })}" aria-pressed="${i === active}" @click=${() => (this.activeImage = i)}>
-                        <img src="${src}" alt="" loading="lazy" decoding="async" />
+                        <img src="${img(src, 200)}" alt="" width="200" height="200" loading="lazy" decoding="async" />
                       </button>`
                     )}
                   </div>`
@@ -951,7 +1083,7 @@ export default class Hero extends LitElement {
               ${c.showReview && c.review
                 ? html`<div class="review">
                     ${avatar
-                      ? html`<img class="avatar" src="${avatar}" alt="${c.review.name}" loading="lazy" />`
+                      ? html`<img class="avatar" src="${img(avatar, 160)}" alt="${c.review.name}" loading="lazy" decoding="async" />`
                       : html`<span class="avatar" aria-hidden="true">${personIcon()}</span>`}
                     <div>
                       <p class="rtext">${c.review.text}</p>
@@ -972,7 +1104,7 @@ export default class Hero extends LitElement {
                 ${c.logosTitle ? html`<span class="logos-title">${c.logosTitle}</span>` : nothing}
                 ${c.logos.map((l: Dict) =>
                   safeUrl(l.image)
-                    ? html`<span class="logo"><img src="${safeUrl(l.image)}" alt="${l.name || ""}" loading="lazy" /></span>`
+                    ? html`<span class="logo"><img src="${img(safeUrl(l.image), 320)}" alt="${l.name || ""}" loading="lazy" decoding="async" /></span>`
                     : html`<span class="logo">${l.name}</span>`
                 )}
               </div>

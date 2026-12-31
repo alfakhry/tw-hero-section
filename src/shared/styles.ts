@@ -17,10 +17,10 @@ export const baseStyles = css`
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
 
-  .section { padding: 3.5rem 1rem; overflow-x: clip; }
+  .section { padding: 2.75rem 1rem; overflow-x: clip; }
   .container { max-width: 1140px; margin-inline: auto; }
 
-  .head { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
+  .head { text-align: center; max-width: 680px; margin: 0 auto 1.75rem; }
   .head h2 { margin: 0 0 0.5rem; font-size: 1.85rem; line-height: 1.35; font-weight: 700; color: var(--lp-heading); }
   .head p { margin: 0; color: var(--lp-muted); font-size: 1.05rem; line-height: 1.75; }
 
@@ -34,7 +34,7 @@ export const baseStyles = css`
   .stars svg { width: 18px; height: 18px; display: block; }
 
   /* Call to action block */
-  .cta-block { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; margin-top: 2.5rem; text-align: center; }
+  .cta-block { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 1.75rem; text-align: center; }
   .cta-rating { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.45rem; font-size: 0.95rem; color: #374151; }
   .cta-rating strong { font-weight: 700; }
   .cta-btn {
@@ -75,8 +75,9 @@ export const baseStyles = css`
   .nav:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
 
   @media (max-width: 768px) {
-    .section { padding: 2.5rem 1rem; }
-    .head { margin-bottom: 1.5rem; }
+    .section { padding: 1.75rem 1rem; }
+    .head { margin-bottom: 1.1rem; }
+    .cta-block { margin-top: 1.25rem; gap: 0.6rem; }
     .head h2 { font-size: 1.45rem; }
     .nav { display: none; }
     .cta-btn { width: 100%; }

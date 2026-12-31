@@ -9,15 +9,20 @@ function k() {
   const o = (document.documentElement.getAttribute("dir") || ((e = document.body) == null ? void 0 : e.getAttribute("dir")) || "").toLowerCase();
   return o === "rtl" || o === "ltr" ? o : ["ar", "he", "fa", "ur"].includes(m()) ? "rtl" : "ltr";
 }
-const x = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
-function b() {
+const x = /^(https:\/\/(?:cdn\.salla\.sa|cdn\.files\.salla\.network))\/(?!cdn-cgi\/)(.+)$/i;
+function b(o, e) {
+  const t = x.exec(o || "");
+  return t ? `${t[1]}/cdn-cgi/image/width=${Math.round(e)},format=auto/${t[2]}` : o;
+}
+const v = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
+function C() {
   if (Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(
     (t) => t.href.includes("sallaicons")
   )) return;
   const e = document.createElement("link");
-  e.rel = "stylesheet", e.href = x, document.head.appendChild(e);
+  e.rel = "stylesheet", e.href = v, document.head.appendChild(e);
 }
-const v = {
+const A = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -100,9 +105,9 @@ Elegant gift wrapping`,
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
 function n(o) {
-  return m() === "ar" ? o : v[o] ?? o;
+  return m() === "ar" ? o : A[o] ?? o;
 }
-const C = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5", f = {
+const $ = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5", f = {
   شحن: () => i`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
   توصيل: () => f.شحن(),
   استرجاع: () => i`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.3 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -111,7 +116,7 @@ const C = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5", f = {
   دفع: () => f.امان(),
   دعم: () => i`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="3.5" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
   تقييم: () => i`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19l1.3-6-4.5-4 6-.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
-}, A = () => [
+}, S = () => [
   {
     is_icon: !0,
     icon: "sicon-shipping-fast",
@@ -146,10 +151,10 @@ const C = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5", f = {
   }
 ], g = class g extends y {
   connectedCallback() {
-    super.connectedCallback(), b();
+    super.connectedCallback(), C();
   }
   get c() {
-    const e = this.config || {}, t = Array.isArray(e.features) ? e.features : A();
+    const e = this.config || {}, t = Array.isArray(e.features) ? e.features : S();
     return {
       bg_color: this.safeColor(e.bg_color, "#f4f4f5"),
       // "heading" replaced "title", which clashed with the features[].title field in the editor.
@@ -162,7 +167,7 @@ const C = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5", f = {
     const e = this.shadowRoot;
     if (!e || e.querySelector('link[data-salla-icons="true"]')) return;
     const t = document.createElement("link");
-    t.rel = "stylesheet", t.href = C, t.dataset.sallaIcons = "true", e.prepend(t);
+    t.rel = "stylesheet", t.href = $, t.dataset.sallaIcons = "true", e.prepend(t);
   }
   asText(e) {
     if (!e) return "";
@@ -208,7 +213,7 @@ const C = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5", f = {
   }
   renderMedia(e) {
     if (!e.isIcon && e.image)
-      return i`<img src="${e.image}" alt="" />`;
+      return i`<img src="${b(e.image, 250)}" alt="" loading="lazy" decoding="async" />`;
     const t = this.siconClass(e.icon);
     if (t)
       return i`<i class="${t}" style="color:${e.iconColor}" aria-hidden="true"></i>`;
