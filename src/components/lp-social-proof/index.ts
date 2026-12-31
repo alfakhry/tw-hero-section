@@ -13,8 +13,7 @@ import {
   safeUrl,
   t,
   text,
-  textOr,
-} from "../../shared/utils";
+  textOr, img, imgSet } from "../../shared/utils";
 import { parseVideo, videoMeta, type VideoInfo } from "../../shared/video";
 
 type Review = { avatar: string; name: string; rating: number; text: string; verified: boolean };
@@ -241,7 +240,7 @@ export default class LpSocialProof extends LitElement {
     return html`<article class="review">
       <div class="who">
         ${r.avatar
-          ? html`<img class="avatar" src="${r.avatar}" alt="${r.name}" loading="lazy" decoding="async" />`
+          ? html`<img class="avatar" src="${img(r.avatar, 160)}" alt="${r.name}" loading="lazy" decoding="async" />`
           : html`<span class="avatar initial" aria-hidden="true">${initial}</span>`}
         <div>
           ${r.name ? html`<div class="name">${r.name}</div>` : nothing}
@@ -356,7 +355,7 @@ export default class LpSocialProof extends LitElement {
                 ${d.photosTitle ? html`<h3 class="block-title">${d.photosTitle}</h3>` : nothing}
                 <div class="track">
                   ${d.photos.map(
-                    (src) => html`<img class="photo" src="${src || PLACEHOLDER_IMAGE}" alt="" loading="lazy" decoding="async" />`
+                    (src) => html`<img class="photo" src="${img(src || PLACEHOLDER_IMAGE, 600)}" alt="" loading="lazy" decoding="async" />`
                   )}
                 </div>
               </div>`

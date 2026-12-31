@@ -1,15 +1,15 @@
-import { css as v, nothing as o, html as a, LitElement as $ } from "lit";
+import { css as v, nothing as o, html as a, LitElement as S } from "lit";
 function g() {
-  var r, i, n, s, l, f, y, p, b;
-  const t = window, e = ((n = (i = (r = t.salla) == null ? void 0 : r.lang) == null ? void 0 : i.getLocale) == null ? void 0 : n.call(i)) || ((f = (l = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : l.getLocale) == null ? void 0 : f.call(l)) || ((b = (p = (y = t.salla) == null ? void 0 : y.config) == null ? void 0 : p.get) == null ? void 0 : b.call(p, "user.language_code"));
+  var r, i, n, s, l, f, y, u, b;
+  const t = window, e = ((n = (i = (r = t.salla) == null ? void 0 : r.lang) == null ? void 0 : i.getLocale) == null ? void 0 : n.call(i)) || ((f = (l = (s = t.Salla) == null ? void 0 : s.lang) == null ? void 0 : l.getLocale) == null ? void 0 : f.call(l)) || ((b = (u = (y = t.salla) == null ? void 0 : y.config) == null ? void 0 : u.get) == null ? void 0 : b.call(u, "user.language_code"));
   return String(e || document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
 }
-function A() {
+function C() {
   var e;
   const t = (document.documentElement.getAttribute("dir") || ((e = document.body) == null ? void 0 : e.getAttribute("dir")) || "").toLowerCase();
   return t === "rtl" || t === "ltr" ? t : ["ar", "he", "fa", "ur"].includes(g()) ? "rtl" : "ltr";
 }
-function c(t) {
+function d(t) {
   if (t == null) return "";
   if (typeof t == "string") return t;
   if (typeof t == "number") return String(t);
@@ -20,14 +20,23 @@ function c(t) {
   return "";
 }
 function w(t, e) {
-  return t == null ? e : c(t).trim();
+  return t == null ? e : d(t).trim();
 }
 function k(t, e) {
-  const r = c(t).trim();
+  const r = d(t).trim();
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(r) ? r : e;
 }
+const $ = /^(https:\/\/(?:cdn\.salla\.sa|cdn\.files\.salla\.network))\/(?!cdn-cgi\/)(.+)$/i;
+function A(t, e) {
+  const r = $.exec(t || "");
+  return r ? `${r[1]}/cdn-cgi/image/width=${Math.round(e)},format=auto/${r[2]}` : t;
+}
+function z(t, e) {
+  if ($.test(t || ""))
+    return e.map((r) => `${A(t, r)} ${r}w`).join(", ");
+}
 const x = "#1a8917";
-function S() {
+function E() {
   try {
     const t = getComputedStyle(document.documentElement).getPropertyValue("--color-primary").trim();
     return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(t) ? t : "";
@@ -35,11 +44,11 @@ function S() {
     return "";
   }
 }
-function C(t) {
+function O(t) {
   const e = k(t, "");
-  return e && e.toLowerCase() !== x ? e : S() || x;
+  return e && e.toLowerCase() !== x ? e : E() || x;
 }
-function z(t, e) {
+function j(t, e) {
   const r = Array.isArray(t) ? t[0] : t;
   if (r && typeof r == "object") {
     const i = r.value ?? r.key ?? r.id;
@@ -47,16 +56,16 @@ function z(t, e) {
   }
   return r ? String(r) : e;
 }
-function E(t) {
+function L(t) {
   return Array.isArray(t) ? t.filter((e) => e && typeof e == "object") : [];
 }
-function u(t, e, r) {
+function p(t, e, r) {
   if (t[r] !== void 0 && t[r] !== "") return t[r];
   const i = t[`${e}.${r}`];
   return i !== void 0 ? i : t[r];
 }
-function O(t) {
-  const e = c(t).trim();
+function I(t) {
+  const e = d(t).trim();
   if (!e) return "";
   if (e.startsWith("#")) return e;
   if (e.startsWith("/")) return /^\/[\/\\]/.test(e) ? "" : e;
@@ -67,13 +76,13 @@ function O(t) {
     return "";
   }
 }
-function j(t, e) {
+function T(t, e) {
   let r = t.replace("#", "");
   r.length === 3 && (r = r.split("").map((n) => n + n).join(""));
   const i = Number.parseInt(r, 16);
   return `rgba(${i >> 16 & 255},${i >> 8 & 255},${i & 255},${e})`;
 }
-const L = "https://cdn.salla.network/images/placeholder.png", T = {
+const W = "https://cdn.salla.network/images/placeholder.png", R = {
   "تصميم عملي يرافقك في كل مكان": "A practical design that goes everywhere with you",
   "حجم مناسب للحقيبة وعبوة محكمة تحافظ على جودة المنتج.": "Bag-friendly size and a sealed pack that keeps the product fresh.",
   "سهل الحمل والاستخدام": "Easy to carry and use",
@@ -155,10 +164,10 @@ Elegant gift wrapping`,
   "عبوة مقاومة للتسريب": "Leak-proof pack",
   "فحص جودة لكل دفعة": "Quality check on every batch"
 };
-function d(t) {
-  return g() === "ar" ? t : T[t] ?? t;
+function c(t) {
+  return g() === "ar" ? t : R[t] ?? t;
 }
-const W = v`
+const F = v`
   :host {
     display: block;
     font-family: inherit;
@@ -241,31 +250,31 @@ const W = v`
     .cta-btn { transition: none; }
   }
 `;
-function I(t, e, r) {
-  return t == null ? r : E(t).map((n) => ({
-    image: O(u(n, e, "image")),
-    title: c(u(n, e, "title")).trim(),
-    text: c(u(n, e, "text")).trim(),
-    points: c(u(n, e, "points")).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+function q(t, e, r) {
+  return t == null ? r : L(t).map((n) => ({
+    image: I(p(n, e, "image")),
+    title: d(p(n, e, "title")).trim(),
+    text: d(p(n, e, "text")).trim(),
+    points: d(p(n, e, "points")).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
   })).filter((n) => n.title || n.text || n.image);
 }
-function R(t) {
-  return z(t, "end") === "start" ? "start" : "end";
+function M(t) {
+  return j(t, "end") === "start" ? "start" : "end";
 }
-function F(t, e, r) {
+function P(t, e, r) {
   return a`<div class="rows">
     ${t.map((i, n) => {
     const s = n % 2 === 0 == (e === "start");
     return a`<article class="row ${s ? "img-start" : "img-end"}">
         <div class="row-media">
-          <img src="${i.image || L}" alt="${i.title}" loading="lazy" decoding="async" />
+          <img src="${A(i.image || W, 800)}" srcset="${z(i.image, [400, 600, 800, 1e3]) ?? o}" sizes="(max-width: 768px) 66vw, 560px" alt="${i.title}" loading="lazy" decoding="async" />
         </div>
         <div class="row-body">
           ${i.title ? a`<h3>${i.title}</h3>` : o}
           ${i.text ? a`<p>${i.text}</p>` : o}
           ${i.points.length ? a`<ul class="checks">
                 ${i.points.map(
-      (l) => a`<li><span class="tick" style="color:${r};background:${j(r, 0.12)}" aria-hidden="true">✓</span>${l}</li>`
+      (l) => a`<li><span class="tick" style="color:${r};background:${T(r, 0.12)}" aria-hidden="true">✓</span>${l}</li>`
     )}
               </ul>` : o}
         </div>
@@ -273,7 +282,7 @@ function F(t, e, r) {
   })}
   </div>`;
 }
-const q = v`
+const _ = v`
   .rows { display: flex; flex-direction: column; gap: 2.5rem; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
   .row.img-end .row-media { order: 2; }
@@ -293,47 +302,47 @@ const q = v`
     .row.img-end .row-media { order: 0; }
     .row-body h3 { font-size: 1.25rem; }
   }
-`, P = () => [
+`, H = () => [
   {
     image: "",
-    title: d("ثقة تدوم معك طوال اليوم"),
-    text: d("تركيبة مدروسة تمنحك نتيجة واضحة تلاحظها من أول استخدام، وتبقى معك من الصباح حتى المساء."),
+    title: c("ثقة تدوم معك طوال اليوم"),
+    text: c("تركيبة مدروسة تمنحك نتيجة واضحة تلاحظها من أول استخدام، وتبقى معك من الصباح حتى المساء."),
     points: []
   },
   {
     image: "",
-    title: d("مكوّنات طبيعية تناسب الجميع"),
-    text: d("اخترنا مكوّنات لطيفة وآمنة للاستخدام اليومي، بدون إضافات تزعجك."),
+    title: c("مكوّنات طبيعية تناسب الجميع"),
+    text: c("اخترنا مكوّنات لطيفة وآمنة للاستخدام اليومي، بدون إضافات تزعجك."),
     points: []
   }
-], m = class m extends $ {
+], m = class m extends S {
   get data() {
     const e = this.config || {};
     return {
       bg: k(e.bg_color, "#f4f4f5"),
-      accent: C(e.accent_color),
-      title: w(e.heading, d("لماذا يحبّه عملاؤنا؟")),
-      subtitle: w(e.subheading, d("فوائد حقيقية تلاحظها في حياتك اليومية.")),
-      first: R(e.first_image_side),
-      rows: I(e.benefits, "benefits", P())
+      accent: O(e.accent_color),
+      title: w(e.heading, c("لماذا يحبّه عملاؤنا؟")),
+      subtitle: w(e.subheading, c("فوائد حقيقية تلاحظها في حياتك اليومية.")),
+      first: M(e.first_image_side),
+      rows: q(e.benefits, "benefits", H())
     };
   }
   render() {
     const e = this.data;
     return e.rows.length ? a`
-      <section class="section" dir="${A()}" style="background:${e.bg}" aria-label="${e.title || o}">
+      <section class="section" dir="${C()}" style="background:${e.bg}" aria-label="${e.title || o}">
         <div class="container">
           ${e.title || e.subtitle ? a`<div class="head">
                 ${e.title ? a`<h2>${e.title}</h2>` : o}
                 ${e.subtitle ? a`<p>${e.subtitle}</p>` : o}
               </div>` : o}
-          ${F(e.rows, e.first, e.accent)}
+          ${P(e.rows, e.first, e.accent)}
         </div>
       </section>
     ` : o;
   }
 };
-m.properties = { config: { type: Object } }, m.styles = [W, q];
+m.properties = { config: { type: Object } }, m.styles = [F, _];
 let h = m;
 typeof h < "u" && h.registerSallaComponent("salla-lp-benefits");
 export {

@@ -20,6 +20,8 @@ import {
   t,
   text,
   brand,
+  img,
+  imgSet,
   storeColor,
 } from "../../shared/utils";
 
@@ -899,14 +901,14 @@ export default class Hero extends LitElement {
   private tierCard(tier: Tier, i: number, on: boolean, p: string) {
     const { price, compare } = this.tierNums(tier);
     const pct = price !== null && compare ? Math.round((1 - price / compare) * 100) : 0;
-    const img = this.product?.images?.[0] || this.c.gallery[0] || "";
+    const pic = this.product?.images?.[0] || this.c.gallery[0] || "";
     const main = price !== null ? this.money(price) : tier.price;
     const before = compare !== null ? this.money(compare) : price === null ? tier.compare : "";
     const each = price !== null && tier.qty > 1 ? Math.round((price / tier.qty) * 100) / 100 : 0;
     return html`<button type="button" class="${p}tier" role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}" @click=${() => (this.activeTier = i)}>
       ${tier.badge ? html`<span class="${p}badge">${tier.badge}</span>` : nothing}
       <span class="${p}tier-radio" aria-hidden="true"></span>
-      ${img ? html`<span class="${p}tier-img" aria-hidden="true"><img src="${img}" alt="" loading="lazy" decoding="async" />${tier.qty > 1 ? html`<b>×${tier.qty}</b>` : nothing}</span>` : nothing}
+      ${pic ? html`<span class="${p}tier-img" aria-hidden="true"><img src="${img(pic, 120)}" alt="" loading="lazy" decoding="async" />${tier.qty > 1 ? html`<b>×${tier.qty}</b>` : nothing}</span>` : nothing}
       <span class="${p}tier-name">
         <strong>${tier.title}${pct > 0 ? html` <em class="${p}tier-save">${t("save")} ${pct}%</em>` : nothing}</strong>
         ${tier.subtitle ? html`<small>${tier.subtitle}</small>` : nothing}
@@ -1023,12 +1025,12 @@ export default class Hero extends LitElement {
         <div class="container">
           <div class="wrap">
             <div class="gallery">
-              <img class="main-img" src="${gallery[active]}" alt="${c.title}" />
+              <img class="main-img" src="${img(gallery[active], 1000)}" srcset="${imgSet(gallery[active], [480, 720, 900, 1000]) ?? nothing}" sizes="(max-width: 820px) 75vw, 600px" width="1000" height="1000" alt="${c.title}" fetchpriority="${active === 0 ? "high" : "auto"}" decoding="async" />
               ${gallery.length > 1
                 ? html`<div class="thumbs">
                     ${gallery.slice(0, 6).map(
                       (src, i) => html`<button class="thumb-btn" type="button" aria-label="${t("image", { n: i + 1 })}" aria-pressed="${i === active}" @click=${() => (this.activeImage = i)}>
-                        <img src="${src}" alt="" loading="lazy" decoding="async" />
+                        <img src="${img(src, 200)}" alt="" width="200" height="200" loading="lazy" decoding="async" />
                       </button>`
                     )}
                   </div>`
@@ -1081,7 +1083,7 @@ export default class Hero extends LitElement {
               ${c.showReview && c.review
                 ? html`<div class="review">
                     ${avatar
-                      ? html`<img class="avatar" src="${avatar}" alt="${c.review.name}" loading="lazy" />`
+                      ? html`<img class="avatar" src="${img(avatar, 160)}" alt="${c.review.name}" loading="lazy" decoding="async" />`
                       : html`<span class="avatar" aria-hidden="true">${personIcon()}</span>`}
                     <div>
                       <p class="rtext">${c.review.text}</p>
@@ -1102,7 +1104,7 @@ export default class Hero extends LitElement {
                 ${c.logosTitle ? html`<span class="logos-title">${c.logosTitle}</span>` : nothing}
                 ${c.logos.map((l: Dict) =>
                   safeUrl(l.image)
-                    ? html`<span class="logo"><img src="${safeUrl(l.image)}" alt="${l.name || ""}" loading="lazy" /></span>`
+                    ? html`<span class="logo"><img src="${img(safeUrl(l.image), 320)}" alt="${l.name || ""}" loading="lazy" decoding="async" /></span>`
                     : html`<span class="logo">${l.name}</span>`
                 )}
               </div>

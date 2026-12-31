@@ -118,6 +118,23 @@ export function color(value: unknown, fallback: string): string {
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : fallback;
 }
 
+/**
+ * Smaller pictures from Salla's image CDN: cdn.salla.sa and cdn.files.salla.network resize on the fly and sends AVIF/WebP to
+ * browsers that take them. Other hosts (and already resized links) are returned unchanged.
+ */
+const SALLA_IMG = /^(https:\/\/(?:cdn\.salla\.sa|cdn\.files\.salla\.network))\/(?!cdn-cgi\/)(.+)$/i;
+
+export function img(url: string, width: number): string {
+  const m = SALLA_IMG.exec(url || "");
+  return m ? `${m[1]}/cdn-cgi/image/width=${Math.round(width)},format=auto/${m[2]}` : url;
+}
+
+/** srcset for img(): several widths, so a phone downloads a phone-sized picture. */
+export function imgSet(url: string, widths: number[]): string | undefined {
+  if (!SALLA_IMG.test(url || "")) return undefined;
+  return widths.map((w) => `${img(url, w)} ${w}w`).join(", ");
+}
+
 /** The editor's untouched default for accent and button colours: means "use the store's colour". */
 const AUTO_COLOR = "#1a8917";
 

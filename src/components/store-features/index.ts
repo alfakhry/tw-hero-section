@@ -1,6 +1,6 @@
 import { d } from "../../shared/defaults";
 import { css, html, LitElement } from "lit";
-import { direction, ensureSallaIcons, locale } from "../../shared/utils";
+import { direction, ensureSallaIcons, locale, img, imgSet } from "../../shared/utils";
 
 const SALLA_ICONS_HREF = "https://cdn.salla.network/fonts/sallaicons.css?v=2.0.5";
 
@@ -214,7 +214,7 @@ export default class StoreFeatures extends LitElement {
 
   private renderMedia(feature: Feature) {
     if (!feature.isIcon && feature.image) {
-      return html`<img src="${feature.image}" alt="" />`;
+      return html`<img src="${img(feature.image, 250)}" alt="" loading="lazy" decoding="async" />`;
     }
 
     const sicon = this.siconClass(feature.icon);

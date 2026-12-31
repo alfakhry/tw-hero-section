@@ -1,5 +1,5 @@
 import { css, html, nothing } from "lit";
-import { PLACEHOLDER_IMAGE, hexToRgba, item, list, option, safeUrl, text } from "./utils";
+import { PLACEHOLDER_IMAGE, hexToRgba, item, list, option, safeUrl, text, img, imgSet } from "./utils";
 
 type Dict = Record<string, unknown>;
 export type Row = { image: string; title: string; text: string; points: string[] };
@@ -34,7 +34,7 @@ export function rowsTemplate(rows: Row[], first: "start" | "end", accent: string
       const imageAtStart = (i % 2 === 0) === (first === "start");
       return html`<article class="row ${imageAtStart ? "img-start" : "img-end"}">
         <div class="row-media">
-          <img src="${r.image || PLACEHOLDER_IMAGE}" alt="${r.title}" loading="lazy" decoding="async" />
+          <img src="${img(r.image || PLACEHOLDER_IMAGE, 800)}" srcset="${imgSet(r.image, [400, 600, 800, 1000]) ?? nothing}" sizes="(max-width: 768px) 66vw, 560px" alt="${r.title}" loading="lazy" decoding="async" />
         </div>
         <div class="row-body">
           ${r.title ? html`<h3>${r.title}</h3>` : nothing}

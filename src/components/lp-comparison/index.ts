@@ -2,7 +2,7 @@ import { d } from "../../shared/defaults";
 import { css, html, LitElement, nothing } from "lit";
 import { baseStyles } from "../../shared/styles";
 import { ctaBlock, readCta } from "../../shared/cta";
-import { PLACEHOLDER_IMAGE, color, direction, hexToRgba, isOn, item, list, option, safeUrl, t, text, textOr, brand } from "../../shared/utils";
+import { PLACEHOLDER_IMAGE, color, direction, hexToRgba, isOn, item, list, option, safeUrl, t, text, textOr, brand, img, imgSet } from "../../shared/utils";
 
 type Mark = "yes" | "no" | "partial";
 type Row = { feature: string; brand: Mark; c1: Mark; c2: Mark };
@@ -112,14 +112,14 @@ export default class LpComparison extends LitElement {
               </div>`
             : nothing}
           <div class="layout ${d.showImage ? "" : "no-image"}" style="--brand:${d.accent};--brand-bg:${hexToRgba(d.accent, 0.09)}">
-            ${d.showImage ? html`<div class="media"><img src="${d.image}" alt="${d.brandName}" loading="lazy" decoding="async" /></div>` : nothing}
+            ${d.showImage ? html`<div class="media"><img src="${img(d.image, 800)}" srcset="${imgSet(d.image, [400, 600, 800]) ?? nothing}" sizes="(max-width: 768px) 46vw, 300px" alt="${d.brandName}" loading="lazy" decoding="async" /></div>` : nothing}
             <table>
               <thead>
                 <tr>
                   <th class="feature-h" scope="col"><span class="sr-only">${t("feature")}</span></th>
                   <th class="brand" scope="col">
                     ${d.brandLogo
-                      ? html`<img class="brand-logo" src="${d.brandLogo}" alt="${d.brandName}" />`
+                      ? html`<img class="brand-logo" src="${img(d.brandLogo, 320)}" alt="${d.brandName}" loading="lazy" decoding="async" />`
                       : html`<span class="brand-name">${d.brandName}</span>`}
                   </th>
                   <th scope="col">${d.c1}</th>

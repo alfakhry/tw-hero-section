@@ -9,6 +9,8 @@
 - Accent and button colours left at the default follow the store's own brand colour.
 - Tighter spacing between and inside sections, mostly on phones.
 - Hero setting "CSS مخصص للصفحة": the merchant's CSS reaches every section of the page.
+- Faster pages: pictures come resized from Salla's image CDN (AVIF/WebP, phone-sized on phones, small thumbnails); the first hero picture loads first; payment logos are smaller (component files about 11% lighter).
+- Every picture setting says the size, shape, format and file weight to use.
 
 ## 0.7.0 — 2026-11-09
 
